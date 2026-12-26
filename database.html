@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>MySQL 数据库 · 期末复习速通</title>
+<style>
+:root{
+  --bg:#11131a; --bg2:#181b24; --card:#1d2130; --line:#2b3245;
+  --fg:#e6e9f2; --fg2:#9aa3b8; --acc:#5eead4; --acc2:#38bdf8;
+  --ok:#34d399; --warn:#fbbf24; --pink:#f472b6; --radius:14px;
+  --codebg:#0d1017; --codefg:#a7f3d0;
+}
+html[data-theme="light"]{
+  --bg:#f3f5f9; --bg2:#ffffff; --card:#ffffff; --line:#dfe4ee;
+  --fg:#131722; --fg2:#5b6478; --acc:#0f766e; --acc2:#0369a1;
+  --ok:#047857; --warn:#b45309; --pink:#be185d;
+  --codebg:#f0f7f6; --codefg:#0b5d54;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:15.5px;line-height:1.75;padding-bottom:40px;-webkit-text-size-adjust:100%;
+}
+header{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px 9px;
+}
+.tbar{display:flex;align-items:center;gap:10px}
+.title{font-size:17px;font-weight:800;flex:1;letter-spacing:.2px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--fg);
+  width:38px;height:38px;border-radius:11px;font-size:17px;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.sub{font-size:12px;color:var(--fg2);margin-top:2px}
+.searchwrap{margin-top:9px;position:relative}
+.searchwrap input{width:100%;border:1px solid var(--line);background:var(--bg2);color:var(--fg);
+  border-radius:12px;padding:11px 38px 11px 13px;font-size:15px;outline:none}
+.searchwrap input:focus{border-color:var(--acc)}
+.searchwrap .sicon{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--fg2)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--fg2);
+  padding:8px 13px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.active{background:var(--acc);border-color:var(--acc);color:#04211c;font-weight:700}
+html[data-theme="light"] .chip.active{color:#fff}
+main{padding:14px 12px 10px;max-width:860px;margin:0 auto}
+.sec{margin-bottom:26px;scroll-margin-top:170px}
+.sechead{display:flex;align-items:baseline;gap:10px;margin:4px 4px 10px}
+.sechead h2{font-size:18px;margin:0;font-weight:800}
+.sechead .cnt{font-size:12.5px;color:var(--fg2)}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px;margin-bottom:11px;overflow-wrap:anywhere}
+.kcard h3{font-size:15.5px;margin:2px 0 8px;font-weight:800}
+.kcard p{margin:6px 0}
+.kcard ul,.kcard ol{margin:6px 0;padding-left:22px}
+.kcard li{margin:3px 0}
+code{font-family:Consolas,Menlo,"Courier New",monospace;font-size:.92em}
+p code,li code,td code,summary code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--acc)}
+html[data-theme="light"] p code,html[data-theme="light"] li code,html[data-theme="light"] td code{color:var(--acc)}
+.codewrap{position:relative;margin:8px 0}
+.codewrap pre{margin:0;background:var(--codebg);border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;overflow-x:auto;font-size:13px;line-height:1.55;color:var(--codefg)}
+.codewrap pre code{white-space:pre;background:none;border:none;padding:0;color:inherit;font-size:13px}
+.codewrap .copy{position:absolute;right:7px;top:7px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--fg2);border-radius:8px;padding:5px 8px;font-size:11.5px;cursor:pointer;opacity:.9}
+.tblwrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:700;white-space:nowrap}
+.note{margin:9px 0;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card));
+  border-radius:8px;padding:9px 11px;font-size:14px}
+.note b{color:var(--warn)}
+details.qa{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:8px 0;background:var(--bg2)}
+details.qa summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"▸ ";color:var(--acc)}
+details.qa[open] summary::before{content:"▾ "}
+details.qa .ans{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:14.5px}
+details.qa .ans p{margin:5px 0}
+details.qa .ans ul{margin:4px 0;padding-left:20px}
+.crumb{display:inline-flex;align-items:center;gap:6px;color:var(--fg2);font-size:12.5px;text-decoration:none;margin-bottom:6px}
+.crumb:hover{color:var(--acc)}
+.foot{margin:24px 4px 8px;color:var(--fg2);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="tbar">
+    <div style="flex:1">
+      <div class="title">MySQL 数据库 · 期末复习速通</div>
+      <div class="sub">基础概念 / DDL / DML / 查询 / 连接 / 索引视图 / 存储过程 / 事务权限 · 共 11 部分 · 点题目看答案</div>
+    </div>
+    <button class="iconbtn" id="themeBtn" title="切换深浅色">◐</button>
+  </div>
+  <div class="searchwrap">
+    <input id="search" type="search" placeholder="搜索知识点、代码、题目…" autocomplete="off">
+    <span class="sicon">⌕</span>
+  </div>
+  <div class="chips" id="chips"><button class="chip active" data-sec="sec-basic">数据库基础概念</button><button class="chip" data-sec="sec-ddl">DDL 建库建表与约束</button><button class="chip" data-sec="sec-dml">DML 增删改</button><button class="chip" data-sec="sec-select">查询基础与聚合</button><button class="chip" data-sec="sec-join">多表连接与子查询</button><button class="chip" data-sec="sec-index">索引与视图</button><button class="chip" data-sec="sec-proc">存储过程与触发器</button><button class="chip" data-sec="sec-txn">事务 / 锁 / 备份 / 权限</button><button class="chip" data-sec="sec-sqlqa">高频 SQL 题（带答案）</button><button class="chip" data-sec="sec-mock">模拟选择题</button><button class="chip" data-sec="sec-short">高频简答题（必背）</button></div>
+</header>
+<main>
+<section class="sec" id="sec-basic"><div class="sechead"><h2>数据库基础概念</h2><span class="cnt">7 张卡片</span></div><div class="kcard"><h3>数据库基本术语</h3><div class="tblwrap"><table><thead><tr><th>术语</th><th>含义</th></tr></thead><tbody><tr><td>数据 Data</td><td>描述事物的符号记录</td></tr><tr><td>数据库 DB</td><td>长期存储在计算机内、有组织的、可共享的数据集合</td></tr><tr><td>DBMS</td><td>数据库管理系统，如 MySQL、Oracle、SQL Server</td></tr><tr><td>DBS</td><td>数据库系统 = DB + DBMS + 应用 + DBA</td></tr><tr><td>关系（表）</td><td>一张二维表</td></tr><tr><td>元组（行）</td><td>表中的一条记录</td></tr><tr><td>属性（列）</td><td>表中的一个字段</td></tr><tr><td>域</td><td>属性的取值范围</td></tr><tr><td>主键 PK</td><td>唯一标识一行，非空且唯一；一个表只能有一个主键</td></tr><tr><td>候选键</td><td>能唯一标识元组的最小属性组，主键从候选键中选</td></tr><tr><td>外键 FK</td><td>引用另一张表主键的列，实现参照完整性</td></tr><tr><td>主属性</td><td>包含在任何一个候选键中的属性</td></tr></tbody></table></div><p>SQL 分类：**DDL**（定义：CREATE/ALTER/DROP/TRUNCATE）、**DML**（操作：INSERT/UPDATE/DELETE）、**DQL**（查询：SELECT）、**DCL**（控制：GRANT/REVOKE）、**TCL**（事务：COMMIT/ROLLBACK）。</p></div><div class="kcard"><h3>三类完整性约束</h3><div class="tblwrap"><table><thead><tr><th>完整性</th><th>含义</th><th>实现</th></tr></thead><tbody><tr><td>实体完整性</td><td>主键唯一且非空</td><td>PRIMARY KEY</td></tr><tr><td>参照完整性</td><td>外键值必须是另一表主键值或为 NULL</td><td>FOREIGN KEY</td></tr><tr><td>用户定义完整性</td><td>针对具体业务的约束</td><td>NOT NULL、UNIQUE、DEFAULT、CHECK、AUTO_INCREMENT</td></tr></tbody></table></div><div class="note"><b>常考</b> 外键所在表叫从表（子表），被引用表叫主表（父表）；从表外键列必须先建主表再建；删除主表记录时受外键约束限制（除非 ON DELETE CASCADE）。</div></div><div class="kcard"><h3>三范式（必考）</h3><div class="tblwrap"><table><thead><tr><th>范式</th><th>要求</th></tr></thead><tbody><tr><td>第一范式 1NF</td><td>属性不可再分（每个字段都是原子值，不能存数组/逗号拼接）</td></tr><tr><td>第二范式 2NF</td><td>在 1NF 基础上，非主属性完全依赖于主键（消除**部分依赖**）</td></tr><tr><td>第三范式 3NF</td><td>在 2NF 基础上，非主属性不传递依赖于主键（消除**传递依赖**）</td></tr><tr><td>BCNF</td><td>每个决定因素都包含候选键（消除主属性对码的部分和传递依赖）</td></tr></tbody></table></div><div class="note"><b>例子</b> 学生表(学号, 姓名, 系号, 系名, 系电话)：学号→系号→系名、系电话，是传递依赖，不满足 3NF。拆分：学生表(学号,姓名,系号) + 系表(系号,系名,系电话)。</div></div><div class="kcard"><h3>E-R 图与关系模式转换</h3><ul><li>E-R 图三要素：**实体（矩形）、属性（椭圆）、联系（菱形）**</li><li>**1:1 联系**：可以在任意一方加另一方的主键作为外键（或合并成一张表）</li><li>**1:N 联系**：在 **N 方**加 1 方的主键作为外键</li><li>**M:N 联系**：**必须新建一张中间表**，包含两方主键作为联合主键，外加联系自身的属性</li><li>E-R 图转关系模式后，再去满足范式、选主键</li></ul></div><div class="kcard"><h3>事务 ACID 与并发问题</h3><div class="tblwrap"><table><thead><tr><th>特性</th><th>含义</th><th>实现</th></tr></thead><tbody><tr><td>原子性 A</td><td>要么全成功，要么全回滚</td><td>undo log</td></tr><tr><td>一致性 C</td><td>数据从合法状态到另一个合法状态</td><td>约束 + 事务机制</td></tr><tr><td>隔离性 I</td><td>并发事务互不干扰</td><td>锁 + MVCC</td></tr><tr><td>持久性 D</td><td>提交后永久保存，崩溃不丢</td><td>redo log</td></tr></tbody></table></div><div class="tblwrap"><table><thead><tr><th>隔离级别</th><th>脏读</th><th>不可重复读</th><th>幻读</th></tr></thead><tbody><tr><td>READ UNCOMMITTED 读未提交</td><td>会</td><td>会</td><td>会</td></tr><tr><td>READ COMMITTED 读已提交</td><td>不会</td><td>会</td><td>会</td></tr><tr><td>REPEATABLE READ 可重复读（MySQL 默认）</td><td>不会</td><td>不会</td><td>MySQL 部分不会（间隙锁）</td></tr><tr><td>SERIALIZABLE 串行化</td><td>不会</td><td>不会</td><td>不会</td></tr></tbody></table></div><div class="note"><b>三种读问题</b> **脏读**：读到未提交的数据；**不可重复读**：同一事务两次读同一行结果不同（别人 update）；**幻读**：两次查询行数不同（别人 insert/delete）。级别越高越安全但并发性能越低。</div></div><div class="kcard"><h3>SQL 执行顺序（常考）</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>书写顺序：SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
+执行顺序：FROM / JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</code></pre></div><p>所以：WHERE 不能用聚合函数（分组前），HAVING 可以用聚合函数（分组后）；ORDER BY 可以使用 SELECT 的别名；LIMIT 最后执行。</p></div><div class="kcard"><h3>数据库设计步骤</h3><ol><li>需求分析</li><li>概念结构设计（E-R 图）</li><li>逻辑结构设计（E-R 转关系模式、范式化）</li><li>物理结构设计（存储引擎、索引、数据类型）</li><li>数据库实施（建库建表、导入数据）</li><li>运行与维护（备份、优化、安全）</li></ol></div></section><section class="sec" id="sec-ddl"><div class="sechead"><h2>DDL 建库建表与约束</h2><span class="cnt">6 张卡片</span></div><div class="kcard"><h3>建库 / 查看 / 删库</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>CREATE DATABASE IF NOT EXISTS db_student
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE db_student;                -- 切换数据库
+SHOW DATABASES;                -- 查看所有库
+SHOW TABLES;                   -- 查看当前库的表
+DESC student;                  -- 查看表结构
+SHOW CREATE TABLE student;     -- 查看建表语句
+SHOW VARIABLES LIKE 'character_set%';  -- 字符集
+DROP DATABASE IF EXISTS db_student;</code></pre></div><p>SQL 注释：<code>-- 注释</code>（-- 后要有空格）、<code># 注释</code>、<code>/* 注释 */</code>。</p></div><div class="kcard"><h3>常用数据类型</h3><div class="tblwrap"><table><thead><tr><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td>INT / BIGINT / TINYINT</td><td>整数</td><td>age INT</td></tr><tr><td>DECIMAL(m,d)</td><td>定点小数，精度高，适合金额</td><td>price DECIMAL(10,2)</td></tr><tr><td>FLOAT / DOUBLE</td><td>浮点数（有精度误差）</td><td>rate DOUBLE</td></tr><tr><td>CHAR(n)</td><td>定长字符串，不足补空格，速度快</td><td>sex CHAR(1)</td></tr><tr><td>VARCHAR(n)</td><td>变长字符串，省空间</td><td>name VARCHAR(20)</td></tr><tr><td>TEXT</td><td>长文本</td><td>content TEXT</td></tr><tr><td>DATE / DATETIME / TIMESTAMP</td><td>日期 / 日期时间 / 时间戳</td><td>create_time DATETIME</td></tr><tr><td>TIME / YEAR</td><td>时间 / 年份</td><td>year YEAR</td></tr><tr><td>ENUM</td><td>枚举，只能取指定值</td><td>status ENUM('正常','停用')</td></tr><tr><td>BLOB / JSON / BOOLEAN</td><td>二进制 / JSON / 布尔（TINYINT(1)）</td><td>male BOOLEAN</td></tr></tbody></table></div></div><div class="kcard"><h3>建表与约束</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>CREATE TABLE student (
+  id      INT PRIMARY KEY AUTO_INCREMENT,       -- 主键、自增
+  sno     VARCHAR(10) NOT NULL UNIQUE,          -- 非空、唯一
+  name    VARCHAR(20) NOT NULL,
+  sex     CHAR(1) DEFAULT '男',                 -- 默认值
+  age     INT CHECK (age &gt;= 0 AND age &lt;= 150),  -- 检查约束
+  dept_no INT,
+  CONSTRAINT fk_dept FOREIGN KEY (dept_no) REFERENCES dept(dno)
+      ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</code></pre></div><div class="tblwrap"><table><thead><tr><th>约束</th><th>作用</th></tr></thead><tbody><tr><td>PRIMARY KEY</td><td>主键：唯一非空，每表一个，可多列联合主键</td></tr><tr><td>UNIQUE</td><td>唯一，允许多个 NULL</td></tr><tr><td>NOT NULL</td><td>不能为空</td></tr><tr><td>DEFAULT</td><td>默认值</td></tr><tr><td>AUTO_INCREMENT</td><td>自增，必须是主键/唯一键，一表一个</td></tr><tr><td>CHECK</td><td>条件检查（MySQL 8.0 生效）</td></tr><tr><td>FOREIGN KEY</td><td>外键，可加 ON DELETE/UPDATE CASCADE / SET NULL / RESTRICT / NO ACTION</td></tr></tbody></table></div></div><div class="kcard"><h3>修改表结构 ALTER TABLE</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>ALTER TABLE student ADD COLUMN phone VARCHAR(11) AFTER name;   -- 加列
+ALTER TABLE student MODIFY COLUMN age SMALLINT NOT NULL;        -- 改类型
+ALTER TABLE student CHANGE COLUMN phone mobile VARCHAR(15);     -- 改列名
+ALTER TABLE student DROP COLUMN mobile;                         -- 删列
+ALTER TABLE student ADD UNIQUE (sno);
+ALTER TABLE student ADD CONSTRAINT uk_sno UNIQUE (sno);
+ALTER TABLE student DROP INDEX uk_sno;
+ALTER TABLE student ADD PRIMARY KEY (id);
+ALTER TABLE student DROP PRIMARY KEY;
+ALTER TABLE student RENAME TO stu;                              -- 改表名
+ALTER TABLE student RENAME COLUMN name TO sname;
+TRUNCATE TABLE student;                                         -- 清空表数据
+DROP TABLE IF EXISTS student;                                   -- 删表</code></pre></div></div><div class="kcard"><h3>DELETE / TRUNCATE / DROP 对比</h3><div class="tblwrap"><table><thead><tr><th>对比</th><th>DELETE</th><th>TRUNCATE</th><th>DROP</th></tr></thead><tbody><tr><td>作用</td><td>删行（可带 WHERE）</td><td>清空全表数据</td><td>删表结构+数据</td></tr><tr><td>是否可回滚</td><td>可以（事务内）</td><td>隐式提交，不可回滚</td><td>不可回滚</td></tr><tr><td>是否逐行</td><td>是，写日志慢</td><td>否，速度快</td><td>—</td></tr><tr><td>自增列</td><td>不重置</td><td>重置为初始值</td><td>—</td></tr><tr><td>触发触发器</td><td>会</td><td>不会</td><td>—</td></tr></tbody></table></div></div><div class="kcard"><h3>InnoDB vs MyISAM</h3><div class="tblwrap"><table><thead><tr><th>对比</th><th>InnoDB</th><th>MyISAM</th></tr></thead><tbody><tr><td>事务</td><td>支持</td><td>不支持</td></tr><tr><td>外键</td><td>支持</td><td>不支持</td></tr><tr><td>锁粒度</td><td>行锁</td><td>表锁</td></tr><tr><td>崩溃恢复</td><td>支持（redo/undo）</td><td>不支持</td></tr><tr><td>全文索引</td><td>MySQL 5.6+ 支持</td><td>支持</td></tr><tr><td>适用</td><td>OLTP、需要事务（MySQL 5.5+ 默认）</td><td>只读为主、旧场景</td></tr></tbody></table></div></div></section><section class="sec" id="sec-dml"><div class="sechead"><h2>DML 增删改</h2><span class="cnt">3 张卡片</span></div><div class="kcard"><h3>INSERT 插入</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>INSERT INTO student (sno, name, sex, age) VALUES ('2024001', '张三', '男', 20);
+INSERT INTO student VALUES (NULL, '2024002', '李四', '女', 19, 1);   -- 省略列名要按顺序给全
+INSERT INTO student (sno, name) VALUES ('2024003','王五'), ('2024004','赵六');  -- 一次多行
+INSERT INTO stu2 (sno, name) SELECT sno, name FROM student;         -- 从查询结果插入
+INSERT IGNORE INTO student (id, sno) VALUES (1, '2024001');          -- 忽略重复
+REPLACE INTO student (id, sno) VALUES (2, '2024002');                -- 存在则替换</code></pre></div><div class="note"><b>易错</b> 自增列可以写 NULL 或省略；字符串用单引号；字符串里含单引号要转义成 <code>''</code> 或 <code>\'</code>。</div></div><div class="kcard"><h3>UPDATE 更新</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>UPDATE student SET age = age + 1, sex = '男' WHERE sno = '2024001';
+UPDATE student SET age = age + 1;                 -- 不加 WHERE 会改全表，危险！
+
+-- 多表更新
+UPDATE student s JOIN dept d ON s.dept_no = d.dno
+SET s.dept_no = d.dno
+WHERE d.dname = '计算机系';
+
+-- 用子查询更新
+UPDATE student SET age = 20
+WHERE sno IN (SELECT sno FROM score WHERE cno = 'C01');</code></pre></div></div><div class="kcard"><h3>DELETE 删除</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>DELETE FROM student WHERE sno = '2024001';
+DELETE FROM student;                    -- 删全部行（可回滚，保留自增计数）
+
+-- 删除重复的，只留 id 最小的
+DELETE s1 FROM student s1
+JOIN student s2 ON s1.sno = s2.sno AND s1.id &gt; s2.id;
+
+-- 删除没有成绩的学生
+DELETE FROM student
+WHERE id NOT IN (SELECT DISTINCT student_id FROM score);</code></pre></div></div></section><section class="sec" id="sec-select"><div class="sechead"><h2>查询基础与聚合</h2><span class="cnt">5 张卡片</span></div><div class="kcard"><h3>SELECT 基本语法与执行顺序</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>SELECT DISTINCT 列1 AS 别名, 聚合函数
+FROM 表
+WHERE 条件
+GROUP BY 分组列
+HAVING 分组后条件
+ORDER BY 排序列 ASC|DESC
+LIMIT 偏移量, 条数;
+
+-- 书写顺序 ≠ 执行顺序：
+-- FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</code></pre></div><p>**分页**：第 page 页、每页 size 条 → <code>LIMIT (page-1)*size, size</code>；<code>LIMIT n</code> 等价 <code>LIMIT 0, n</code>。</p></div><div class="kcard"><h3>WHERE 条件运算符</h3><div class="tblwrap"><table><thead><tr><th>类型</th><th>写法</th><th>注意</th></tr></thead><tbody><tr><td>比较</td><td>=、!=、<>、>、<、>=、<=</td><td>不能用 == 比较字符串/数字</td></tr><tr><td>逻辑</td><td>AND、OR、NOT</td><td>AND 优先级高于 OR，混用要加括号</td></tr><tr><td>范围</td><td>BETWEEN a AND b</td><td>包含边界；NOT BETWEEN</td></tr><tr><td>集合</td><td>IN (a, b, c)、NOT IN</td><td>NOT IN 里若有 NULL 结果为空</td></tr><tr><td>模糊</td><td>LIKE '%张%'、'_三'</td><td>% 任意多个字符，_ 一个字符</td></tr><tr><td>空值</td><td>IS NULL / IS NOT NULL</td><td>不能用 = NULL</td></tr><tr><td>正则</td><td>REGEXP '^1[3-9]'、RLIKE</td><td>MySQL 8 可用</td></tr><tr><td>存在</td><td>EXISTS (子查询)</td><td>相关子查询常用</td></tr></tbody></table></div><div class="note"><b>必考</b> NULL 参与任何比较运算结果为 NULL（不成立），必须用 <code>IS NULL</code> / <code>IS NOT NULL</code>；聚合函数忽略 NULL，<code>COUNT(*)</code> 不忽略。</div></div><div class="kcard"><h3>聚合函数与分组</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>SELECT dept_id, COUNT(*) AS 人数, AVG(age) AS 平均年龄,
+       SUM(salary) AS 总工资, MAX(age), MIN(age)
+FROM student
+WHERE age IS NOT NULL
+GROUP BY dept_id
+HAVING COUNT(*) &gt; 5
+ORDER BY 人数 DESC;</code></pre></div><div class="tblwrap"><table><thead><tr><th>函数</th><th>作用</th></tr></thead><tbody><tr><td>COUNT(*)</td><td>统计行数（包括 NULL 行）</td></tr><tr><td>COUNT(col)</td><td>统计该列非 NULL 值的个数</td></tr><tr><td>COUNT(DISTINCT col)</td><td>去重计数</td></tr><tr><td>SUM / AVG</td><td>求和 / 平均（忽略 NULL）</td></tr><tr><td>MAX / MIN</td><td>最大 / 最小</td></tr><tr><td>GROUP_CONCAT(col SEPARATOR ',')</td><td>把一组值拼成一个字符串</td></tr></tbody></table></div><div class="note"><b>WHERE 与 HAVING 区别</b> WHERE 作用于行（分组前，不能用聚合函数）；HAVING 作用于分组（分组后，可以用聚合函数）。</div></div><div class="kcard"><h3>常用函数速查</h3><div class="tblwrap"><table><thead><tr><th>类别</th><th>函数</th><th>示例</th></tr></thead><tbody><tr><td>字符串</td><td>CONCAT(s1,s2)、CONCAT_WS(sep,...)</td><td>CONCAT('a','b') → 'ab'</td></tr><tr><td></td><td>LENGTH(s) / CHAR_LENGTH(s)</td><td>字节数 / 字符数（中文不同）</td></tr><tr><td></td><td>SUBSTRING(s, pos, len)、LEFT(s,n)、RIGHT(s,n)</td><td>SUBSTRING('hello',2,3) → 'ell'</td></tr><tr><td></td><td>UPPER / LOWER / TRIM / LTRIM / RTRIM</td><td>TRIM('  a  ') → 'a'</td></tr><tr><td></td><td>REPLACE(s, 旧, 新)、INSTR(s, 子串)、LOCATE</td><td>返回位置 / 替换</td></tr><tr><td>数值</td><td>ROUND(x,n)、FLOOR、CEIL、ABS、MOD(a,b)、RAND()</td><td>ROUND(3.14159,2) → 3.14</td></tr><tr><td>日期</td><td>NOW() / CURDATE() / CURTIME()</td><td>当前时间 / 日期 / 时间</td></tr><tr><td></td><td>DATE_FORMAT(d,'%Y-%m-%d %H:%i:%s')</td><td>格式化</td></tr><tr><td></td><td>YEAR(d)、MONTH(d)、DAY(d)、DATEDIFF(d1,d2)</td><td>取年月日 / 相差天数</td></tr><tr><td></td><td>DATE_ADD(d, INTERVAL 1 DAY)</td><td>日期加一天</td></tr><tr><td>流程</td><td>IFNULL(a,b)、NULLIF(a,b)、COALESCE(a,b,...)</td><td>空值处理</td></tr><tr><td></td><td>IF(条件,a,b)、CASE WHEN ... THEN ... ELSE ... END</td><td>条件判断</td></tr></tbody></table></div></div><div class="kcard"><h3>CASE WHEN 与空值处理</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>SELECT name, salary,
+  CASE
+    WHEN salary &lt; 3000 THEN '低'
+    WHEN salary &lt; 8000 THEN '中'
+    ELSE '高'
+  END AS level
+FROM employee;
+
+SELECT IFNULL(commission, 0) AS comm FROM employee;   -- 为 NULL 时用 0
+SELECT COALESCE(a, b, 0) FROM t;                       -- 返回第一个非空值
+SELECT COUNT(IFNULL(score,0)) FROM score;</code></pre></div></div></section><section class="sec" id="sec-join"><div class="sechead"><h2>多表连接与子查询</h2><span class="cnt">4 张卡片</span></div><div class="kcard"><h3>多表连接</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>-- 内连接：两表都匹配才出现
+SELECT s.name, c.cname, sc.grade
+FROM student s
+JOIN course c ON c.cno = sc.cno
+JOIN score sc ON sc.sno = s.sno;
+
+-- 左连接：左表全部保留，右表没匹配则为 NULL
+SELECT s.name, sc.grade
+FROM student s
+LEFT JOIN score sc ON sc.sno = s.sno;
+
+-- 右连接 / 自连接（同一张表起两个别名）
+SELECT e.name, m.name AS boss FROM employee e LEFT JOIN employee m ON e.mgr = m.id;
+
+-- 找没有选课的学生（左连接 + IS NULL）
+SELECT s.sno, s.name FROM student s
+LEFT JOIN score sc ON sc.sno = s.sno
+WHERE sc.sno IS NULL;</code></pre></div><div class="note"><b>重点</b> LEFT JOIN 后如果 WHERE 里对右表字段做条件（如 <code>WHERE sc.grade &gt; 60</code>），会把左表中没匹配的行过滤掉，效果变成内连接；想保留左表，条件要写在 <code>ON</code> 里。</div></div><div class="kcard"><h3>UNION 与子查询</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>SELECT name FROM student WHERE age &lt; 20
+UNION
+SELECT name FROM student WHERE dept = '计算机';   -- UNION 会去重；UNION ALL 不去重
+
+-- 子查询（IN / 比较 / EXISTS / FROM 派生表）
+SELECT name FROM student
+WHERE dept_id IN (SELECT id FROM dept WHERE dept_name = '计算机系');
+
+SELECT name FROM student
+WHERE EXISTS (SELECT 1 FROM score WHERE score.sno = student.sno AND grade &lt; 60);
+
+SELECT AVG(age) FROM (SELECT age FROM student WHERE sex = '女') t;   -- 派生表必须有别名
+SELECT sno, (SELECT COUNT(*) FROM score sc WHERE sc.sno = s.sno) AS 门数 FROM student s;  -- 相关子查询</code></pre></div></div><div class="kcard"><h3>分组取每组前 N 条（窗口函数）</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>SELECT * FROM (
+  SELECT s.name, d.dname, s.salary,
+         ROW_NUMBER() OVER (PARTITION BY s.dept_id ORDER BY s.salary DESC) AS rn
+  FROM employee s JOIN dept d ON s.dept_id = d.id
+) t WHERE rn &lt;= 3;
+
+-- ROW_NUMBER 不重复行号；RANK 名次相同会跳号；DENSE_RANK 不跳号
+SELECT name, score,
+       RANK() OVER (ORDER BY score DESC) AS rk
+FROM score;</code></pre></div><div class="tblwrap"><table><thead><tr><th>函数</th><th>作用</th></tr></thead><tbody><tr><td>ROW_NUMBER()</td><td>连续编号，不重复</td></tr><tr><td>RANK()</td><td>并列同名次，后续跳号</td></tr><tr><td>DENSE_RANK()</td><td>并列同名次，不跳号</td></tr><tr><td>SUM() OVER (ORDER BY ...)</td><td>累计求和</td></tr><tr><td>LEAD / LAG</td><td>取前后一行</td></tr></tbody></table></div></div><div class="kcard"><h3>SQL 高频题型模板</h3><div class="tblwrap"><table><thead><tr><th>需求</th><th>写法要点</th></tr></thead><tbody><tr><td>每个部门人数</td><td>GROUP BY dept_id, COUNT(*)</td></tr><tr><td>平均分超过 80 的学生</td><td>GROUP BY sno HAVING AVG(score) > 80</td></tr><tr><td>没有选课的学生</td><td>LEFT JOIN ... WHERE 右表主键 IS NULL 或 NOT IN</td></tr><tr><td>选了 2 门以上的学生</td><td>GROUP BY sno HAVING COUNT(DISTINCT cno) >= 2</td></tr><tr><td>选了所有课程的学生</td><td>HAVING COUNT(DISTINCT cno) = (SELECT COUNT(*) FROM course)</td></tr><tr><td>每门课最高分的学生</td><td>子查询取 MAX 再连接，或用窗口函数 RANK</td></tr><tr><td>两表交集</td><td>INNER JOIN 或 IN</td></tr><tr><td>两表差集</td><td>NOT IN / NOT EXISTS / LEFT JOIN ... IS NULL</td></tr><tr><td>每科及格率</td><td>SUM(grade>=60)/COUNT(*)</td></tr><tr><td>统计 2024 年每月订单数</td><td>GROUP BY YEAR(dt), MONTH(dt)</td></tr><tr><td>查找重复数据</td><td>GROUP BY 列 HAVING COUNT(*) > 1</td></tr><tr><td>与某个值比较</td><td>WHERE grade > (SELECT AVG(grade) FROM score)</td></tr></tbody></table></div></div></section><section class="sec" id="sec-index"><div class="sechead"><h2>索引与视图</h2><span class="cnt">3 张卡片</span></div><div class="kcard"><h3>索引</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>CREATE INDEX idx_name ON student(name);                  -- 普通索引
+CREATE UNIQUE INDEX uk_sno ON student(sno);                -- 唯一索引
+CREATE INDEX idx_dept_age ON student(dept_id, age);       -- 复合索引
+ALTER TABLE student ADD INDEX idx_name (name);
+ALTER TABLE student DROP INDEX idx_name;
+SHOW INDEX FROM student;                                   -- 查看索引
+EXPLAIN SELECT * FROM student WHERE name = '张三';         -- 看是否走索引</code></pre></div><ul><li>作用：提高查询速度（相当于目录），会降低写入速度、占存储空间</li><li>类型：普通索引、唯一索引、主键索引、复合索引、全文索引、前缀索引</li><li>数据结构：MySQL InnoDB 使用 **B+Tree**（叶子节点存数据/主键，非叶子只存索引）</li><li>聚簇索引（主键索引）叶子存整行；二级索引叶子存主键值，查非索引列要**回表**</li><li>**最左前缀原则**：复合索引 (a,b,c) 能命中 a、a+b、a+b+c，不能只命中 b 或 c</li><li>**索引失效**：LIKE 以 % 开头、对索引列做运算/函数、隐式类型转换、OR 有不含索引的条件、！=、IS NULL/IS NOT NULL、复合索引不满足最左前缀</li></ul></div><div class="kcard"><h3>视图</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>CREATE VIEW v_stu_cs AS
+SELECT sno, name, age FROM student WHERE dept = '计算机系';
+
+SELECT * FROM v_stu_cs;
+CREATE OR REPLACE VIEW v_stu_cs AS SELECT sno, name FROM student WHERE dept = '计算机系';
+DROP VIEW IF EXISTS v_stu_cs;
+SHOW CREATE VIEW v_stu_cs;
+
+-- 带检查选项，通过视图插入的数据必须满足 WHERE 条件
+CREATE VIEW v_subject AS SELECT * FROM student WHERE age &gt; 18 WITH CHECK OPTION;</code></pre></div><ul><li>视图是**虚拟表**，只存查询定义，不存数据；真实数据在基表中</li><li>作用：简化查询、隐藏敏感字段（安全）、屏蔽表结构变化、表现逻辑独立</li><li>通过视图也能做增删改，但有限制：必须一对一映射、不能包含聚合/分组/去重/函数表达式、不能有多个表复杂连接等</li><li>视图不能有真实索引（物化视图除外）；视图不存储数据，每次查询都会重新执行</li></ul></div><div class="kcard"><h3>视图 vs 表 对比</h3><div class="tblwrap"><table><thead><tr><th>对比</th><th>表</th><th>视图</th></tr></thead><tbody><tr><td>是否存数据</td><td>存</td><td>不存，只存定义</td></tr><tr><td>是否占物理空间</td><td>占</td><td>基本不占（只存定义）</td></tr><tr><td>能否建索引</td><td>能</td><td>普通视图不能</td></tr><tr><td>能否增删改</td><td>能</td><td>有限制</td></tr><tr><td>查询性能</td><td>直接</td><td>每次执行视图定义</td></tr></tbody></table></div></div></section><section class="sec" id="sec-proc"><div class="sechead"><h2>存储过程与触发器</h2><span class="cnt">5 张卡片</span></div><div class="kcard"><h3>存储过程基础</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>DELIMITER $$
+CREATE PROCEDURE p_get_avg(
+  IN p_sno VARCHAR(20),
+  OUT p_avg DECIMAL(5,2)
+)
+BEGIN
+  SELECT AVG(grade) INTO p_avg
+  FROM score WHERE sno = p_sno;
+END$$
+DELIMITER ;
+
+CALL p_get_avg('2024001', @avg);
+SELECT @avg;
+DROP PROCEDURE IF EXISTS p_get_avg;</code></pre></div><ul><li><code>DELIMITER</code> 修改语句结束符，过程体里分号才不会提前结束语句；结束后改回 <code>;</code></li><li>参数：<code>IN</code>（传入，默认）、<code>OUT</code>（传出）、<code>INOUT</code>（传进传出）</li><li>完整三要素：参数列表、过程体、BEGIN...END</li><li>用 <code>CALL 过程名(参数)</code> 调用；查看：<code>SHOW PROCEDURE STATUS LIKE 'p_%'</code>、<code>SHOW CREATE PROCEDURE p_get_avg</code></li><li>优点：减少网络传输、复用、封装逻辑、提高性能；缺点：调试难、移植性差</li></ul></div><div class="kcard"><h3>存储过程流程控制</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>CREATE PROCEDURE p_demo(IN n INT, OUT result INT)
+BEGIN
+  DECLARE i INT DEFAULT 1;
+  DECLARE sum INT DEFAULT 0;
+  IF n &lt;= 0 THEN SET result = 0;
+  ELSEIF n = 1 THEN SET result = 1;
+  ELSE SET result = 2;
+  END IF;
+
+  WHILE i &lt;= n DO
+    SET sum = sum + i;
+    SET i = i + 1;
+  END WHILE;
+
+  SET result = sum;
+END$$</code></pre></div><ul><li>局部变量 <code>DECLARE x INT DEFAULT 0;</code>（必须写在 BEGIN 最前面）</li><li>IF ... THEN ... ELSEIF ... THEN ... ELSE ... END IF;</li><li>CASE ... WHEN ... THEN ... ELSE ... END CASE;</li><li>WHILE 条件 DO ... END WHILE;  LOOP ... LEAVE label; END LOOP;  REPEAT ... UNTIL 条件 END REPEAT;</li></ul></div><div class="kcard"><h3>存储函数</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>DELIMITER $$
+CREATE FUNCTION f_add(a INT, b INT) RETURNS INT
+DETERMINISTIC
+BEGIN
+  RETURN a + b;
+END$$
+DELIMITER ;
+
+SELECT f_add(1, 2);
+DROP FUNCTION IF EXISTS f_add;</code></pre></div><p>与存储过程区别：函数用 <code>RETURNS</code> 声明返回值、用 <code>RETURN</code> 返回、可写在 SELECT 中；一般 DETERMINISTIC / NO SQL 声明，否则可能报错（log_bin_trust_function_creators）。</p></div><div class="kcard"><h3>触发器</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>DELIMITER $$
+CREATE TRIGGER tr_score_check
+BEFORE INSERT ON score
+FOR EACH ROW
+BEGIN
+  IF NEW.grade &lt; 0 THEN
+    SET NEW.grade = 0;       -- BEFORE 触发器可以用 SET NEW.列 修改新值
+  END IF;
+END$$
+
+CREATE TRIGGER tr_log_insert
+AFTER INSERT ON student
+FOR EACH ROW
+BEGIN
+  INSERT INTO log_tb(msg, msg_time) VALUES (CONCAT('新增学生:', NEW.name), NOW());
+END$$
+DELIMITER ;</code></pre></div><div class="tblwrap"><table><thead><tr><th>触发时机</th><th>NEW / OLD</th></tr></thead><tbody><tr><td>BEFORE / AFTER INSERT</td><td>NEW：新插入的数据</td></tr><tr><td>BEFORE / AFTER UPDATE</td><td>NEW：新值；OLD：旧值</td></tr><tr><td>BEFORE / AFTER DELETE</td><td>OLD：被删除的数据</td></tr></tbody></table></div><div class="note"><b>注意</b> 触发器里不能对本表再执行增删改（避免递归/死循环）；一条 SQL 影响多行时触发器会逐行执行（FOR EACH ROW）；查看：<code>SHOW TRIGGERS</code>、<code>DROP TRIGGER IF EXISTS tr_score_check</code>。</div></div><div class="kcard"><h3>变量与游标（了解）</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>-- 用户变量（会话级）
+SET @x = 10;
+SELECT @x;
+SELECT @x := 20;          -- 用 := 赋值
+
+-- 系统变量
+SELECT @@version;         -- 查看版本
+SHOW VARIABLES LIKE 'datadir';
+
+-- 游标
+DECLARE done INT DEFAULT 0;
+DECLARE cur CURSOR FOR SELECT sno FROM student;
+DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+OPEN cur; FETCH cur INTO v_sno; ... CLOSE cur;</code></pre></div></div></section><section class="sec" id="sec-txn"><div class="sechead"><h2>事务 / 锁 / 备份 / 权限</h2><span class="cnt">5 张卡片</span></div><div class="kcard"><h3>事务语法</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>START TRANSACTION;            -- 开启事务（或 BEGIN）
+UPDATE account SET money = money - 100 WHERE name = 'A';
+UPDATE account SET money = money + 100 WHERE name = 'B';
+COMMIT;                       -- 提交
+-- 出错时 ROLLBACK;            -- 回滚
+
+SELECT @@autocommit;          -- 1 自动提交（默认），0 手动
+SET autocommit = 0;
+START TRANSACTION;
+SAVEPOINT sp1;
+ROLLBACK TO sp1;              -- 回滚到保存点</code></pre></div><p>事务隔离级别：<code>SELECT @@transaction_isolation;</code>（8.0）/ <code>SELECT @@tx_isolation;</code>（5.7）；设置：<code>SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;</code></p></div><div class="kcard"><h3>锁（了解）</h3><div class="tblwrap"><table><thead><tr><th>锁</th><th>说明</th></tr></thead><tbody><tr><td>共享锁 S</td><td>读锁；<code>SELECT ... LOCK IN SHARE MODE</code>（8.0: <code>FOR SHARE</code>）</td></tr><tr><td>排他锁 X</td><td>写锁；<code>SELECT ... FOR UPDATE</code></td></tr><tr><td>行锁</td><td>InnoDB 按索引加锁，没走索引会锁全表</td></tr><tr><td>表锁</td><td>锁定整张表，MyISAM 默认</td></tr><tr><td>意向锁</td><td>IS/IX 表级意向，配合行锁</td></tr><tr><td>间隙锁/临键锁</td><td>防止幻读，在可重复读级别下生效</td></tr><tr><td>乐观锁/悲观锁</td><td>乐观锁用版本号字段，悲观锁用 FOR UPDATE</td></tr></tbody></table></div><p>**死锁**：两个事务互相等待对方持有的锁；解决：按统一顺序加锁、缩短事务、超时回滚、减少 no index update；MySQL 会自动检测并回滚一个事务。</p></div><div class="kcard"><h3>用户与权限</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>CREATE USER 'tom'@'localhost' IDENTIFIED BY '123456';
+ALTER USER 'tom'@'localhost' IDENTIFIED BY '654321';
+DROP USER 'tom'@'localhost';
+
+GRANT SELECT, INSERT ON db_student.* TO 'tom'@'localhost';
+GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION;  -- % 允许任意主机
+REVOKE INSERT ON db_student.* FROM 'tom'@'localhost';
+FLUSH PRIVILEGES;                       -- 刷新权限
+SHOW GRANTS FOR 'tom'@'localhost';      -- 查看权限
+SELECT user, host FROM mysql.user;</code></pre></div><div class="note"><b>注意</b> <code>localhost</code> 只能本机登录，<code>%</code> 任意主机；<code>WITH GRANT OPTION</code> 表示可以把权限再授予别人；权限修改后一般 FLUSH PRIVILEGES；GRANT 时权限表不存在会自动创建。</div></div><div class="kcard"><h3>备份与恢复</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>-- 命令行（不是 mysql 里面）
+mysqldump -u root -p db_student &gt; D:\backup.sql        -- 备份整个库（含表结构和数据）
+mysqldump -u root -p db_student student &gt; student.sql   -- 备份单表
+mysqldump -u root -p --all-databases &gt; all.sql          -- 备份所有库
+mysqldump -u root -p --no-data db_student &gt; struct.sql  -- 只要表结构
+
+-- 恢复（命令行）
+mysql -u root -p db_student &lt; D:\backup.sql
+-- 或在 mysql 里
+source D:/backup.sql;
+
+-- SQL 语句级备份
+CREATE TABLE stu_bak AS SELECT * FROM student;   -- 备份表
+RENAME TABLE student TO student_old, stu_bak TO student;</code></pre></div><ul><li>备份类型：完全备份、增量备份、差异备份；冷备份/热备份；逻辑备份（mysqldump）/物理备份（拷贝文件）</li><li>日志：错误日志、通用查询日志、慢查询日志、二进制日志（binlog）、中继日志</li></ul></div><div class="kcard"><h3>索引优化 / 慢查询（简答）</h3><ul><li>先定位慢 SQL：慢查询日志 <code>SELECT @@slow_query_log;</code>、<code>EXPLAIN</code> 分析执行计划</li><li>给 WHERE、JOIN、ORDER BY、GROUP BY 常用列加索引；复合索引遵循最左前缀</li><li>避免 <code>SELECT *</code>，只查需要的列</li><li>避免在索引列上做运算/函数/隐式类型转换</li><li>避免 <code>LIKE '%xxx'</code> 前导模糊</li><li>批量插入用一条多值 INSERT 或事务包裹</li><li>分页太深时用“延迟关联”或记录上次最大 id（<code>WHERE id &gt; ? LIMIT n</code>）</li><li>适度冗余（反范式）减少多表 join；拆分大表、读写分离、缓存 redis（了解）</li><li>索引不是越多越好：影响写入性能、占用空间</li></ul></div></section><section class="sec" id="sec-sqlqa"><div class="sechead"><h2>高频 SQL 题（带答案）</h2><span class="cnt">31 张卡片</span></div><div class="kcard"><details class="qa"><summary>建表：学生表 student(id, sno, name, sex, age, dept)、课程表 course(id, cno, cname)、选课表 score(sno, cno, grade)，要求主键、外键、非空、成绩 0-100。</summary><div class="ans"><pre><code>CREATE TABLE student (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  sno VARCHAR(20) NOT NULL UNIQUE,
+  name VARCHAR(20) NOT NULL,
+  sex CHAR(1) DEFAULT '男',
+  age INT,
+  dept VARCHAR(30)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE course (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  cno VARCHAR(10) NOT NULL UNIQUE,
+  cname VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE score (
+  sno VARCHAR(20) NOT NULL,
+  cno VARCHAR(10) NOT NULL,
+  grade DECIMAL(5,2) CHECK (grade IS NULL OR (grade >= 0 AND grade <= 100)),
+  PRIMARY KEY (sno, cno),
+  CONSTRAINT fk_sno FOREIGN KEY (sno) REFERENCES student(sno),
+  CONSTRAINT fk_cno FOREIGN KEY (cno) REFERENCES course(cno)
+);</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询年龄大于 20 的男生。</summary><div class="ans"><pre><code>SELECT * FROM student WHERE age > 20 AND sex = '男';</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询每个系的学生人数。</summary><div class="ans"><pre><code>SELECT dept, COUNT(*) AS cnt FROM student GROUP BY dept;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询平均分大于 80 的学生。</summary><div class="ans"><pre><code>SELECT sno, AVG(grade) AS avg_grade FROM score GROUP BY sno HAVING AVG(grade) &gt; 80;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询没有选课的学生。</summary><div class="ans"><pre><code>SELECT s.* FROM student s LEFT JOIN score sc ON s.sno = sc.sno WHERE sc.sno IS NULL;
+-- 或 SELECT * FROM student WHERE sno NOT IN (SELECT DISTINCT sno FROM score);</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询选了 2 门及以上课程的学生。</summary><div class="ans"><pre><code>SELECT sno FROM score GROUP BY sno HAVING COUNT(DISTINCT cno) &gt;= 2;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询每门课程的平均分和选课人数。</summary><div class="ans"><pre><code>SELECT cno, AVG(grade) avg_grade, COUNT(*) cnt FROM score GROUP BY cno;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询每门课程的最高分对应的学生。</summary><div class="ans"><pre><code>SELECT sc.cno, sc.sno, sc.grade FROM score sc
+JOIN (SELECT cno, MAX(grade) mx FROM score GROUP BY cno) t
+ON sc.cno = t.cno AND sc.grade = t.mx;
+-- 或用窗口函数 RANK() OVER (PARTITION BY cno ORDER BY grade DESC)</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询每个学生的总分，按总分从高到低。</summary><div class="ans"><pre><code>SELECT sno, SUM(grade) total FROM score GROUP BY sno ORDER BY total DESC;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询与“张三”同系的学生（不含张三本人）。</summary><div class="ans"><pre><code>SELECT * FROM student WHERE dept = (SELECT dept FROM student WHERE name='张三') AND name &lt;&gt; '张三';</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询选了“数据库”课程的学生姓名。</summary><div class="ans"><pre><code>SELECT DISTINCT s.name FROM student s
+JOIN score sc ON s.sno = sc.sno
+JOIN course c ON sc.cno = c.cno
+WHERE c.cname = '数据库';</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询不及格的学生姓名（去重）。</summary><div class="ans"><pre><code>SELECT DISTINCT s.name FROM student s JOIN score sc ON s.sno = sc.sno WHERE sc.grade &lt; 60;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询成绩高于该课程平均分的学生。</summary><div class="ans"><pre><code>SELECT * FROM score sc
+WHERE grade &gt; (SELECT AVG(grade) FROM score sc2 WHERE sc2.cno = sc.cno);</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询没有成绩记录的学生学号。</summary><div class="ans"><pre><code>SELECT sno FROM student WHERE sno NOT IN (SELECT DISTINCT sno FROM score WHERE sno IS NOT NULL);</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>把所有年龄加 1。</summary><div class="ans"><pre><code>UPDATE student SET age = age + 1;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>删除成绩为 NULL 的记录。</summary><div class="ans"><pre><code>DELETE FROM score WHERE grade IS NULL;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>给学生表添加 phone 列。</summary><div class="ans"><pre><code>ALTER TABLE student ADD COLUMN phone VARCHAR(11);</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>给 student(name) 建索引。</summary><div class="ans"><pre><code>CREATE INDEX idx_name ON student(name);</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>创建视图 v_cs，只包含计算机系学生。</summary><div class="ans"><pre><code>CREATE VIEW v_cs AS SELECT sno, name, age FROM student WHERE dept = '计算机系';</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>创建触发器：插入成绩时若 grade &lt; 0 就改成 0。</summary><div class="ans"><pre><code>DELIMITER $$
+CREATE TRIGGER tr_check BEFORE INSERT ON score FOR EACH ROW
+BEGIN
+  IF NEW.grade &lt; 0 THEN SET NEW.grade = 0; END IF;
+END$$
+DELIMITER ;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>创建存储过程：输入学号，输出该学生平均分。</summary><div class="ans"><pre><code>DELIMITER $$
+CREATE PROCEDURE p_avg(IN p_sno VARCHAR(20), OUT p_avg DECIMAL(5,2))
+BEGIN
+  SELECT AVG(grade) INTO p_avg FROM score WHERE sno = p_sno;
+END$$
+DELIMITER ;
+CALL p_avg('2024001', @a); SELECT @a;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>事务：A 给 B 转账 200。</summary><div class="ans"><pre><code>START TRANSACTION;
+UPDATE account SET money = money - 200 WHERE name = 'A';
+UPDATE account SET money = money + 200 WHERE name = 'B';
+COMMIT;
+-- 出错则 ROLLBACK;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>创建用户 tom 并授予 db_student 库的查询权限。</summary><div class="ans"><pre><code>CREATE USER 'tom'@'localhost' IDENTIFIED BY '123456';
+GRANT SELECT ON db_student.* TO 'tom'@'localhost';
+FLUSH PRIVILEGES;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>备份 db_student 库并恢复。</summary><div class="ans"><pre><code>mysqldump -u root -p db_student &gt; backup.sql
+mysql -u root -p db_student &lt; backup.sql</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询每个系年龄最大的学生。</summary><div class="ans"><pre><code>SELECT * FROM student s
+WHERE age = (SELECT MAX(age) FROM student s2 WHERE s2.dept = s.dept);</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询每门课程成绩前 2 名。</summary><div class="ans"><pre><code>SELECT * FROM (
+  SELECT sco.*, RANK() OVER (PARTITION BY cno ORDER BY grade DESC) rk FROM score sco
+) t WHERE rk &lt;= 2;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询重复的学号。</summary><div class="ans"><pre><code>SELECT sno, COUNT(*) FROM score GROUP BY sno HAVING COUNT(*) &gt; 1;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询本月新增的学生。</summary><div class="ans"><pre><code>SELECT * FROM student
+WHERE DATE_FORMAT(create_time, '%Y-%m') = DATE_FORMAT(NOW(), '%Y-%m');</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询姓名第二个字为“三”的学生。</summary><div class="ans"><pre><code>SELECT * FROM student WHERE name LIKE '_三%';</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>按成绩等级统计人数：>=90 优秀、>=75 良好、>=60 及格、其余不及格。</summary><div class="ans"><pre><code>SELECT
+  SUM(grade >= 90) AS 优秀,
+  SUM(grade >= 75 AND grade &lt; 90) AS 良好,
+  SUM(grade >= 60 AND grade &lt; 75) AS 及格,
+  SUM(grade &lt; 60) AS 不及格
+FROM score;</code></pre></div></details></div><div class="kcard"><details class="qa"><summary>查询每门课的及格率（百分比保留 2 位）。</summary><div class="ans"><pre><code>SELECT cno,
+  ROUND(SUM(grade >= 60) / COUNT(*) * 100, 2) AS pass_rate
+FROM score GROUP BY cno;</code></pre></div></details></div></section><section class="sec" id="sec-mock"><div class="sechead"><h2>模拟选择题</h2><span class="cnt">22 张卡片</span></div><div class="kcard"><details class="qa"><summary>1. 下列不属于 DDL 的是（　）<br><span style="font-weight:400;color:var(--fg2)">A. CREATE　B. ALTER　C. DELETE　D. DROP</span></summary><div class="ans"><b>答案：C（DELETE 属于 DML）</b></div></details></div><div class="kcard"><details class="qa"><summary>2. 用于唯一标识表中一行的约束是（　）<br><span style="font-weight:400;color:var(--fg2)">A. UNIQUE　B. PRIMARY KEY　C. FOREIGN KEY　D. CHECK</span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>3. 下列哪个聚合函数会统计 NULL 值？（　）<br><span style="font-weight:400;color:var(--fg2)">A. COUNT(*)　B. COUNT(列)　C. SUM　D. AVG</span></summary><div class="ans"><b>答案：A</b></div></details></div><div class="kcard"><details class="qa"><summary>4. SELECT 语句的执行顺序中，HAVING 在（　）之后执行<br><span style="font-weight:400;color:var(--fg2)">A. WHERE　B. GROUP BY　C. ORDER BY　D. LIMIT</span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>5. 想查询姓“张”的同学，正确的条件是（　）<br><span style="font-weight:400;color:var(--fg2)">A. <code>name LIKE '张%'</code>　B. <code>name = '张%'</code>　C. <code>name LIKE '%张'</code>　D. <code>name IN '张'</code></span></summary><div class="ans"><b>答案：A</b></div></details></div><div class="kcard"><details class="qa"><summary>6. 判断某列是否为空，正确的是（　）<br><span style="font-weight:400;color:var(--fg2)">A. <code>= NULL</code>　B. <code>IS NULL</code>　C. <code>== NULL</code>　D. <code>IS EMPTY</code></span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>7. 用于消除查询结果中的重复行的关键字是（　）<br><span style="font-weight:400;color:var(--fg2)">A. DISTINCT　B. UNIQUE　C. GROUP　D. ONLY</span></summary><div class="ans"><b>答案：A</b></div></details></div><div class="kcard"><details class="qa"><summary>8. 外键约束属于哪种完整性？（　）<br><span style="font-weight:400;color:var(--fg2)">A. 实体完整性　B. 参照完整性　C. 用户定义完整性　D. 域完整性</span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>9. 若一个关系满足 2NF，则它（　）<br><span style="font-weight:400;color:var(--fg2)">A. 一定满足 1NF　B. 一定满足 3NF　C. 一定满足 BCNF　D. 一定不满足 1NF</span></summary><div class="ans"><b>答案：A</b></div></details></div><div class="kcard"><details class="qa"><summary>10. MySQL 默认的存储引擎是（　）<br><span style="font-weight:400;color:var(--fg2)">A. MyISAM　B. InnoDB　C. Memory　D. Archive</span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>11. 事务的隔离性、原子性、一致性、持久性简称为（　）<br><span style="font-weight:400;color:var(--fg2)">A. ACID　B. CAP　C. BASE　D. SQL</span></summary><div class="ans"><b>答案：A</b></div></details></div><div class="kcard"><details class="qa"><summary>12. 可以删除表中全部数据且保留表结构的是（　）<br><span style="font-weight:400;color:var(--fg2)">A. DROP TABLE　B. TRUNCATE TABLE　C. DELETE FROM　D. ALTER TABLE</span></summary><div class="ans"><b>答案：B（DELETE FROM 也可但 TRUNCATE 更快）</b></div></details></div><div class="kcard"><details class="qa"><summary>13. 关于索引的说法错误的是（　）<br><span style="font-weight:400;color:var(--fg2)">A. 索引能加快查询　B. 索引越多越好　C. 索引占空间　D. 影响写入速度</span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>14. 下列哪个不是事务的隔离级别？（　）<br><span style="font-weight:400;color:var(--fg2)">A. READ UNCOMMITTED　B. READ COMMITTED　C. REPEATABLE READ　D. READ INCLUDE</span></summary><div class="ans"><b>答案：D</b></div></details></div><div class="kcard"><details class="qa"><summary>15. 视图的特点是（　）<br><span style="font-weight:400;color:var(--fg2)">A. 存储真实数据　B. 是虚拟表，只存定义　C. 不能查询　D. 与表没有区别</span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>16. 求每个部门平均工资的 SQL 正确写法是（　）<br><span style="font-weight:400;color:var(--fg2)">A. <code>SELECT dept, AVG(sal) FROM emp GROUP BY dept;</code>　B. <code>SELECT dept, AVG(sal) FROM emp;</code>　C. <code>SELECT AVG(sal) FROM emp WHERE dept;</code>　D. <code>SELECT dept FROM emp ORDER BY AVG(sal);</code></span></summary><div class="ans"><b>答案：A</b></div></details></div><div class="kcard"><details class="qa"><summary>17. 删除表结构及其数据的命令是（　）<br><span style="font-weight:400;color:var(--fg2)">A. DELETE　B. TRUNCATE　C. DROP　D. REMOVE</span></summary><div class="ans"><b>答案：C</b></div></details></div><div class="kcard"><details class="qa"><summary>18. 修改表结构用的语句是（　）<br><span style="font-weight:400;color:var(--fg2)">A. UPDATE　B. MODIFY TABLE　C. ALTER TABLE　D. CHANGE TABLE</span></summary><div class="ans"><b>答案：C</b></div></details></div><div class="kcard"><details class="qa"><summary>19. 在 GRANT 语句中，表示所有权限的是（　）<br><span style="font-weight:400;color:var(--fg2)">A. ALL　B. EVERY　C. FULL　D. SUPER</span></summary><div class="ans"><b>答案：A</b></div></details></div><div class="kcard"><details class="qa"><summary>20. 下列哪个关键字用于分页？（　）<br><span style="font-weight:400;color:var(--fg2)">A. TOP　B. LIMIT　C. ROWNUM　D. OFFSET</span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>21. 删除触发器用的语句是（　）<br><span style="font-weight:400;color:var(--fg2)">A. DELETE TRIGGER　B. DROP TRIGGER　C. REMOVE TRIGGER　D. ALTER TRIGGER</span></summary><div class="ans"><b>答案：B</b></div></details></div><div class="kcard"><details class="qa"><summary>22. 存储过程中声明输出参数的关键字是（　）<br><span style="font-weight:400;color:var(--fg2)">A. IN　B. OUT　C. REF　D. VAR</span></summary><div class="ans"><b>答案：B</b></div></details></div></section><section class="sec" id="sec-short"><div class="sechead"><h2>高频简答题（必背）</h2><span class="cnt">15 张卡片</span></div><div class="kcard"><details class="qa"><summary>什么是主键、外键、候选键？</summary><div class="ans">主键：能唯一标识表中每一行，非空且唯一，一个表只能有一个（可以是多个列组成的联合主键）。候选键：能唯一标识元组的最小属性集合，主键从其中选出。外键：一张表中的列引用另一张表的主键，用来建立表间联系并保证参照完整性。</div></details></div><div class="kcard"><details class="qa"><summary>三范式分别是什么？举例说明。</summary><div class="ans">1NF：每个字段不可再分。2NF：在 1NF 基础上，非主属性完全函数依赖于主键（消除部分依赖）。3NF：在 2NF 基础上，非主属性不传递依赖于主键。例如 学生(学号, 姓名, 系号, 系名)，学号→系号→系名 存在传递依赖，不满足 3NF，应拆分出 系表(系号, 系名)。</div></details></div><div class="kcard"><details class="qa"><summary>事务的 ACID 是什么？</summary><div class="ans">原子性：事务中操作要么全部成功，要么全部失败回滚；一致性：事务前后数据都处于合法状态；隔离性：并发事务互不影响，通过锁和 MVCC 实现；持久性：事务提交后对数据库的修改永久保存，由 redo 日志保证。</div></details></div><div class="kcard"><details class="qa"><summary>脏读、不可重复读、幻读分别是什么？</summary><div class="ans">脏读：一个事务读到另一个事务未提交的数据；不可重复读：同一事务中两次读同一行，结果不同（别人 UPDATE）；幻读：同一事务两次查询，行数不同（别人 INSERT/DELETE）。</div></details></div><div class="kcard"><details class="qa"><summary>什么是视图？有什么作用？</summary><div class="ans">视图是由查询语句定义的虚拟表，只存放查询定义而不存放数据。作用：简化复杂查询、隐藏敏感数据提高安全性、屏蔽表结构变化使应用与底层表结构解耦。</div></details></div><div class="kcard"><details class="qa"><summary>索引的作用和优缺点？</summary><div class="ans">作用：加快查询和排序速度（类似目录）。优点：提高检索效率、加速连接与分组。缺点：占用额外存储空间；增加列后 INSERT/UPDATE/DELETE 需维护索引，降低写入性能；对索引列做运算会失效。</div></details></div><div class="kcard"><details class="qa"><summary>存储过程和函数的区别？</summary><div class="ans">存储过程用 CREATE PROCEDURE 定义，可以有 IN/OUT/INOUT 参数，用 CALL 调用，不返回值（但可返回结果集），可包含多条语句和事务控制；函数用 CREATE FUNCTION 定义，必须用 RETURNS 声明返回类型，用 RETURN 返回值，可出现在 SELECT 表达式中，参数只有 IN。</div></details></div><div class="kcard"><details class="qa"><summary>触发器是什么？使用场景？</summary><div class="ans">触发器是与表相关的特殊存储过程，在 INSERT/UPDATE/DELETE 之前或之后自动执行，用 NEW 访问新数据、OLD 访问旧数据。常见场景：数据校验、自动记录日志、级联更新、库存自动扣减。注意不能对本表再执行增删改，以免递归。</div></details></div><div class="kcard"><details class="qa"><summary>DELETE、TRUNCATE、DROP 的区别？</summary><div class="ans">DELETE 是 DML，逐行删除，可带 WHERE，可回滚，触发触发器；TRUNCATE 是 DDL，清空全表数据、保留结构，速度快，不能回滚，不触发触发器，重置自增；DROP 删除表结构及全部数据，不可回滚。</div></details></div><div class="kcard"><details class="qa"><summary>数据库设计的步骤？</summary><div class="ans">需求分析 → 概念结构设计（E-R 图）→ 逻辑结构设计（E-R 转关系模式、满足范式）→ 物理结构设计（存储结构、索引）→ 数据库实施 → 运行与维护。</div></details></div><div class="kcard"><details class="qa"><summary>为什么 MySQL 默认用 InnoDB 而不是 MyISAM？</summary><div class="ans">InnoDB 支持事务、外键、行级锁、崩溃恢复、MVCC，适合高并发、需要数据一致性的 OLTP 场景；MyISAM 不支持事务和外键，表锁，只适合读多写少的场景。</div></details></div><div class="kcard"><details class="qa"><summary>什么是慢查询？如何优化？</summary><div class="ans">执行时间超过 slow_query_log_time 的 SQL。优化：开启慢查询日志找出慢 SQL；EXPLAIN 分析是否走索引；给 WHERE/JOIN/ORDER BY 列加合适索引并遵循最左前缀；避免 SELECT *、前导模糊 LIKE '%x'、对索引列做运算；小表驱动大表（JOIN 时用小结果集）；批量操作；深度分页用延迟关联。</div></details></div><div class="kcard"><details class="qa"><summary>什么是死锁？如何避免？</summary><div class="ans">两个或多个事务互相持有对方需要的锁，彼此等待无法继续。避免：按固定顺序访问表和行、缩短事务、尽早提交、避免大事务/长事务、减少未走索引的更新（会锁全表）、设置锁超时。MySQL InnoDB 会自动检测并回滚其中一个事务。</div></details></div><div class="kcard"><details class="qa"><summary>什么是聚簇索引和回表？</summary><div class="ans">InnoDB 主键索引的叶子节点存整行数据（聚簇索引）；二级索引叶子节点存主键值，用二级索引查非索引列时需要再通过主键查一次表，叫做回表；若二级索引已包含所需列则不用回表，称为覆盖索引。</div></details></div><div class="kcard"><details class="qa"><summary>Explain 中各字段的含义？</summary><div class="ans">id：执行顺序；type：访问类型（system>const>eq_ref>ref>range>index>ALL，越靠前越好）；key：实际使用的索引；key_len：索引长度；rows：预估扫描行数；Extra：额外信息（如 Using index、Using where、Using filesort、Using temporary）。</div></details></div></section>
+<div class="empty" id="empty" style="display:none;padding:40px 10px;text-align:center;color:var(--fg2);font-size:14px">没有找到相关内容，换个关键词试试</div>
+</main>
+
+<script>
+(function(){
+  var theme = localStorage.getItem('study-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  if (theme === 'light') document.documentElement.setAttribute('data-theme','light');
+  var btn = document.getElementById('themeBtn');
+  if (btn) btn.onclick = function(){
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = cur === 'light' ? 'dark' : 'light';
+    if (next === 'light') document.documentElement.setAttribute('data-theme','light');
+    else document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('study-theme', next);
+  };
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.copy');
+    if (!b) return;
+    var pre = b.parentElement.querySelector('pre');
+    var txt = pre ? pre.textContent : '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){ b.textContent='已复制'; setTimeout(function(){b.textContent='复制';},900); }, function(){ fb(); });
+    } else fb();
+    function fb(){
+      var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); b.textContent='已复制'; setTimeout(function(){b.textContent='复制';},900); }catch(err){}
+      document.body.removeChild(ta);
+    }
+  });
+  var chips = document.getElementById('chips');
+  if (chips) {
+    chips.addEventListener('click', function(e){
+      var c = e.target.closest('.chip'); if (!c) return;
+      var sec = document.getElementById(c.dataset.sec);
+      if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+      Array.prototype.forEach.call(chips.children, function(x){ x.classList.toggle('active', x===c); });
+      c.scrollIntoView({inline:'center', block:'nearest'});
+    });
+  }
+  var search = document.getElementById('search');
+  if (search) {
+    search.addEventListener('input', function(){
+      var q = search.value.trim().toLowerCase();
+      document.querySelectorAll('.sec').forEach(function(sec){
+        var cards = sec.querySelectorAll('.kcard');
+        var visible = 0;
+        cards.forEach(function(card){
+          var hit = !q || card.textContent.toLowerCase().indexOf(q) >= 0;
+          card.style.display = hit ? '' : 'none';
+          if (hit) visible++;
+        });
+        sec.style.display = visible ? '' : 'none';
+      });
+      var empty = document.getElementById('empty');
+      if (empty) {
+        var any = Array.prototype.some.call(document.querySelectorAll('.sec'), function(s){ return s.style.display !== 'none'; });
+        empty.style.display = any ? 'none' : '';
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

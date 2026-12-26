@@ -4,353 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
-<title>Linux 单元练习 · 答案复习</title>
+<title>期末复习站 · Linux / 前端 / 数据库</title>
 <style>
 :root{
   --bg:#11131a; --bg2:#181b24; --card:#1d2130; --line:#2b3245;
   --fg:#e6e9f2; --fg2:#9aa3b8; --acc:#5eead4; --acc2:#38bdf8;
-  --ok:#34d399; --warn:#fbbf24; --radius:14px;
+  --ok:#34d399; --warn:#fbbf24; --pink:#f472b6; --radius:14px;
+  --codebg:#0d1017; --codefg:#a7f3d0;
 }
 html[data-theme="light"]{
   --bg:#f3f5f9; --bg2:#ffffff; --card:#ffffff; --line:#dfe4ee;
   --fg:#131722; --fg2:#5b6478; --acc:#0f766e; --acc2:#0369a1;
-  --ok:#047857; --warn:#b45309;
+  --ok:#047857; --warn:#b45309; --pink:#be185d;
+  --codebg:#f0f7f6; --codefg:#0b5d54;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:var(--bg); color:var(--fg);
+  background:var(--bg);color:var(--fg);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
-  font-size:16px; line-height:1.55;
-  padding-bottom:calc(96px + env(safe-area-inset-bottom));
-  -webkit-text-size-adjust:100%;
+  font-size:15.5px;line-height:1.75;padding-bottom:40px;-webkit-text-size-adjust:100%;
 }
 header{
-  position:sticky; top:0; z-index:30;
-  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
   backdrop-filter:saturate(160%) blur(12px);
-  border-bottom:1px solid var(--line);
-  padding:10px 14px 8px;
+  border-bottom:1px solid var(--line);padding:10px 14px 9px;
 }
 .tbar{display:flex;align-items:center;gap:10px}
 .title{font-size:17px;font-weight:800;flex:1;letter-spacing:.2px}
-.iconbtn{
-  border:1px solid var(--line); background:var(--card); color:var(--fg);
-  width:38px;height:38px;border-radius:11px;font-size:17px;display:grid;place-items:center;cursor:pointer;
-}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--fg);
+  width:38px;height:38px;border-radius:11px;font-size:17px;display:grid;place-items:center;cursor:pointer;text-decoration:none}
 .sub{font-size:12px;color:var(--fg2);margin-top:2px}
 .searchwrap{margin-top:9px;position:relative}
-.searchwrap input{
-  width:100%;border:1px solid var(--line);background:var(--bg2);color:var(--fg);
-  border-radius:12px;padding:11px 38px 11px 13px;font-size:15px;outline:none;
-}
+.searchwrap input{width:100%;border:1px solid var(--line);background:var(--bg2);color:var(--fg);
+  border-radius:12px;padding:11px 38px 11px 13px;font-size:15px;outline:none}
 .searchwrap input:focus{border-color:var(--acc)}
-.searchwrap .sicon{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--fg2);font-size:15px}
-.chips{
-  display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none;
-}
+.searchwrap .sicon{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--fg2)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{
-  flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--fg2);
-  padding:8px 13px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer;
-  display:flex;align-items:center;gap:6px;
-}
-.chip b{font-weight:600}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--fg2);
+  padding:8px 13px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer}
 .chip.active{background:var(--acc);border-color:var(--acc);color:#04211c;font-weight:700}
 html[data-theme="light"] .chip.active{color:#fff}
-.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--line);display:inline-block}
-.chip.done .dot{background:var(--ok)}
-.chip.active .dot{background:rgba(0,0,0,.45)}
-.modes{display:flex;gap:8px;margin-top:10px}
-.mode{
-  flex:1;border:1px solid var(--line);background:var(--card);color:var(--fg2);
-  padding:9px 6px;border-radius:11px;font-size:13.5px;cursor:pointer;font-weight:600;
-}
-.mode.active{background:var(--acc2);border-color:var(--acc2);color:#fff}
-main{padding:14px 12px 8px;max-width:860px;margin:0 auto}
-.unithead{margin:2px 4px 10px;display:flex;align-items:baseline;gap:10px}
-.unithead h1{font-size:17px;margin:0;font-weight:800}
-.unithead span{font-size:12.5px;color:var(--fg2)}
-.progresswrap{display:flex;align-items:center;gap:10px;margin:0 4px 14px}
-.bar{flex:1;height:8px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .25s}
-.pct{font-size:12.5px;color:var(--fg2);font-variant-numeric:tabular-nums}
-.empty{padding:46px 16px;text-align:center;color:var(--fg2);font-size:14px}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:13px 14px;margin-bottom:11px;scroll-margin-top:150px;
-}
-.qhead{display:flex;gap:10px;align-items:flex-start}
-.qnum{
-  flex:0 0 auto;min-width:30px;height:26px;padding:0 7px;border-radius:8px;
-  background:var(--bg2);border:1px solid var(--line);color:var(--fg2);
-  font-size:12.5px;font-weight:700;display:grid;place-items:center;margin-top:1px;
-}
-.qtext{flex:1;font-size:15.5px;font-weight:600;word-break:break-word}
-.qmeta{font-size:11.5px;color:var(--fg2);margin:5px 0 0 40px}
-.qmeta .tag{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;font-family:Consolas,Menlo,monospace}
-.answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-.answer.hidden{display:none}
-.cmdrow{display:flex;align-items:flex-start;gap:8px;margin:6px 0}
-.cmd{
-  flex:1;background:#0d1017;border:1px solid #263046;border-radius:9px;
-  padding:8px 10px;font-family:Consolas,Menlo,"Courier New",monospace;
-  font-size:14px;color:#a7f3d0;white-space:pre-wrap;word-break:break-all;line-height:1.45;
-}
-html[data-theme="light"] .cmd{background:#f0f7f6;border-color:#c9e2dd;color:#0b5d54}
-.copy{
-  flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--fg2);
-  border-radius:9px;padding:8px 9px;font-size:12px;cursor:pointer;
-}
-.copy:active{transform:scale(.96)}
-.keys{margin:7px 0 2px;font-size:13.5px;color:var(--fg2);line-height:1.7}
-.keys .seq{
-  display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:8px;
-  padding:3px 8px;margin:2px 0;color:var(--fg);font-family:Consolas,Menlo,monospace;font-size:13.5px;
-}
-.keys .lbl{color:var(--warn);font-weight:700;margin-right:4px}
-.showbtn{
-  border:1px dashed var(--line);background:transparent;color:var(--acc);
-  width:100%;padding:10px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px;
-}
-.card .mark{
-  flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
-  background:var(--bg2);color:var(--fg2);font-size:16px;cursor:pointer;display:grid;place-items:center;
-}
-.card.mastered .mark{background:var(--ok);border-color:var(--ok);color:#03251a}
-.card.mastered .qnum{background:color-mix(in srgb,var(--ok) 22%,var(--bg2));border-color:var(--ok);color:var(--ok)}
-.footer{
-  position:fixed;left:0;right:0;bottom:0;z-index:30;
-  background:color-mix(in srgb,var(--bg) 90%,transparent);
-  backdrop-filter:saturate(160%) blur(12px);
-  border-top:1px solid var(--line);
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  display:flex;gap:10px;align-items:center;
-}
-.footer .info{flex:1;font-size:12.5px;color:var(--fg2);line-height:1.35}
-.footer button{
-  border:1px solid var(--line);background:var(--card);color:var(--fg);
-  border-radius:11px;padding:10px 12px;font-size:13px;font-weight:700;cursor:pointer;
-}
-.footer button.warn{color:var(--warn)}
-.toast{
-  position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(12px);
-  background:#0b1220;color:#e6e9f2;border:1px solid #2b3245;border-radius:999px;
-  padding:8px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:50;
-  max-width:70vw;text-align:center;
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media (min-width:640px){ body{font-size:16.5px} .qtext{font-size:16px} }
+main{padding:14px 12px 10px;max-width:860px;margin:0 auto}
+.sec{margin-bottom:26px;scroll-margin-top:170px}
+.sechead{display:flex;align-items:baseline;gap:10px;margin:4px 4px 10px}
+.sechead h2{font-size:18px;margin:0;font-weight:800}
+.sechead .cnt{font-size:12.5px;color:var(--fg2)}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px;margin-bottom:11px;overflow-wrap:anywhere}
+.kcard h3{font-size:15.5px;margin:2px 0 8px;font-weight:800}
+.kcard p{margin:6px 0}
+.kcard ul,.kcard ol{margin:6px 0;padding-left:22px}
+.kcard li{margin:3px 0}
+code{font-family:Consolas,Menlo,"Courier New",monospace;font-size:.92em}
+p code,li code,td code,summary code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--acc)}
+html[data-theme="light"] p code,html[data-theme="light"] li code,html[data-theme="light"] td code{color:var(--acc)}
+.codewrap{position:relative;margin:8px 0}
+.codewrap pre{margin:0;background:var(--codebg);border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;overflow-x:auto;font-size:13px;line-height:1.55;color:var(--codefg)}
+.codewrap pre code{white-space:pre;background:none;border:none;padding:0;color:inherit;font-size:13px}
+.codewrap .copy{position:absolute;right:7px;top:7px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--fg2);border-radius:8px;padding:5px 8px;font-size:11.5px;cursor:pointer;opacity:.9}
+.tblwrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:700;white-space:nowrap}
+.note{margin:9px 0;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card));
+  border-radius:8px;padding:9px 11px;font-size:14px}
+.note b{color:var(--warn)}
+details.qa{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:8px 0;background:var(--bg2)}
+details.qa summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"▸ ";color:var(--acc)}
+details.qa[open] summary::before{content:"▾ "}
+details.qa .ans{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:14.5px}
+details.qa .ans p{margin:5px 0}
+details.qa .ans ul{margin:4px 0;padding-left:20px}
+.crumb{display:inline-flex;align-items:center;gap:6px;color:var(--fg2);font-size:12.5px;text-decoration:none;margin-bottom:6px}
+.crumb:hover{color:var(--acc)}
+.foot{margin:24px 4px 8px;color:var(--fg2);font-size:12px;text-align:center}
+
+.hero{padding:26px 16px 10px;max-width:860px;margin:0 auto}
+.hero h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+.hero p{margin:0;color:var(--fg2);font-size:14px;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;padding:16px 12px 30px;max-width:860px;margin:0 auto}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:18px 18px 16px;color:var(--fg);transition:.15s}
+.tile:hover{border-color:var(--acc);transform:translateY(-1px)}
+.tile .ico{font-size:26px;margin-bottom:8px}
+.tile h2{font-size:18px;margin:0 0 6px}
+.tile p{margin:0;color:var(--fg2);font-size:13.5px;line-height:1.65}
+.tile .go{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--acc)}
+.tile small{display:block;margin-top:8px;color:var(--fg2);font-size:12px}
+.links{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--fg2);font-size:12.5px;line-height:2}
+.links a{color:var(--acc)}
 </style>
 </head>
 <body>
-<header>
-  <div class="tbar">
-    <div style="flex:1">
-      <div class="title">Linux 单元练习 · 答案复习</div>
-      <div class="sub" id="sub"></div>
-    </div>
+<header style="position:static;background:none;border:0;backdrop-filter:none">
+  <div class="tbar" style="max-width:860px;margin:0 auto">
+    <div style="flex:1"><div class="title">期末复习站</div>
+    <div class="sub">刷题 + 速通讲义 · 手机直接打开</div></div>
     <button class="iconbtn" id="themeBtn" title="切换深浅色">◐</button>
   </div>
-  <div class="searchwrap">
-    <input id="search" type="search" placeholder="搜索题目或命令，如 ps、useradd、vim" autocomplete="off">
-    <span class="sicon">⌕</span>
-  </div>
-  <div class="chips" id="chips"></div>
-  <div class="modes">
-    <button class="mode active" id="modeShow">看答案</button>
-    <button class="mode" id="modeQuiz">自测（先想再看）</button>
-  </div>
 </header>
-<main id="list"></main>
-<div class="toast" id="toast"></div>
-<div class="footer">
-  <div class="info" id="footInfo"></div>
-  <button id="resetBtn" class="warn">重置进度</button>
+<div class="hero">
+  <h1>期末复习站</h1>
+  <p>Linux · Web 前端 · MySQL 数据库，一套链接全搞定。点开即用，支持搜索、深浅色，进度存在本机。</p>
 </div>
+<div class="grid">
+  <a class="tile" href="linux-practice.html">
+    <div class="ico">🐧</div>
+    <h2>Linux 单元练习</h2>
+    <p>11 个单元、448 题，模拟器实测通过的标准答案，支持自测模式与掌握进度。</p>
+    <span class="go">进入练习 →</span>
+    <small>命令速查 · 自测 · 已掌握标记</small>
+  </a>
+  <a class="tile" href="frontend.html">
+    <div class="ico">🌐</div>
+    <h2>Web 前端 · 期末复习速通</h2>
+    <p>HTML / CSS / JavaScript / DOM / ES6 / jQuery / Vue 高频考点 + 代码题 + 模拟题，按点检索引擎。</p>
+    <span class="go">进入讲义 →</span>
+    <small>11 部分 · 速查表 · 带答案例题</small>
+  </a>
+  <a class="tile" href="database.html">
+    <div class="ico">🗄️</div>
+    <h2>MySQL 数据库 · 期末复习速通</h2>
+    <p>基础概念 / DDL / DML / 查询 / 连接 / 索引视图 / 存储过程 / 事务权限，高频 SQL 题带答案。</p>
+    <span class="go">进入讲义 →</span>
+    <small>11 部分 · SQL 题解 · 模拟选择题</small>
+  </a>
+  <a class="tile" href="https://github.com/wy550/WY550.github.io" target="_blank" rel="noopener">
+    <div class="ico">⭐</div>
+    <h2>GitHub 仓库</h2>
+    <p>wy550/WY550.github.io —— 页面源码都在这里，可收藏、可分享。</p>
+    <span class="go">打开仓库 →</span>
+    <small>wy550.github.io</small>
+  </a>
+</div>
+<div class="links">
+  链接分享：把这个页面地址发给同学即可，手机微信/浏览器直接打开。<br>
+  建议：在手机浏览器里「添加到主屏幕」，下次点图标就能复习。
+</div>
+
 <script>
-const DATA = {"units": [{"id": "u1", "name": "文件和文件夹管理1", "short": "文件管理 1", "num": "一", "items": [{"id": "1", "q": "在 /root 目录下创建一个名为 exam_dir 的目录", "c": ["mkdir /root/exam_dir"], "k": [], "cmd": "mkdir"}, {"id": "2", "q": "在 /root 目录下创建一个名为 exam_file.txt 的空文件", "c": ["touch /root/exam_file.txt"], "k": [], "cmd": "touch"}, {"id": "3", "q": "/etc/hostname 文件复制到 /root 目录下", "c": ["cp /etc/hostname /root/"], "k": [], "cmd": "cp"}, {"id": "4", "q": "/root/moveme.txt 文件移动到 /tmp 目录下", "c": ["mv /root/moveme.txt /tmp/"], "k": [], "cmd": "mv"}, {"id": "5", "q": "删除 /tmp 目录下的 deleteme.txt 文件", "c": ["rm /tmp/deleteme.txt"], "k": [], "cmd": "rm"}, {"id": "7", "q": "查看文件/etc/hostname 的内容", "c": ["cat /etc/hostname"], "k": [], "cmd": "cat"}, {"id": "8", "q": "在 /tmp 下创建多级目录 /tmp/a/b/c (使用 -p 参数)", "c": ["mkdir -p /tmp/a/b/c"], "k": [], "cmd": "mkdir"}, {"id": "9", "q": "/root 目录下的 readme.txt 复制为 /root/readme_backup.txt", "c": ["cp /root/readme.txt /root/readme_backup.txt"], "k": [], "cmd": "cp"}, {"id": "10", "q": "/root/hello.sh 重命名为 /root/hi.sh", "c": ["mv /root/hello.sh /root/hi.sh"], "k": [], "cmd": "mv"}, {"id": "11", "q": "删除 /root/exam_dir 目录及其所有内容 (使用 -rf)", "c": ["rm -rf /root/exam_dir"], "k": [], "cmd": "rm"}, {"id": "12", "q": "使用 find 命令查找 /etc 目录下名为 passwd 的文件", "c": ["find /etc -name passwd"], "k": [], "cmd": "find"}, {"id": "13", "q": "使用 ls 列出 /root 目录所有文件(含隐藏)", "c": ["ls -a /root"], "k": [], "cmd": "ls"}, {"id": "14", "q": "使用 tree 命令查看 /root 目录结构", "c": ["tree /root"], "k": [], "cmd": "tree"}, {"id": "82", "q": "查看当前工作目录", "c": ["pwd"], "k": [], "cmd": "pwd"}, {"id": "83", "q": "首先通过命令切换到当前登录用户主目录，然后显示当前目录", "c": ["cd", "pwd"], "k": [], "cmd": "cd"}, {"id": "84", "q": "首先切换到/tmp目录, 然后显示当前路径", "c": ["cd /tmp", "pwd"], "k": [], "cmd": "cd"}, {"id": "86", "q": "长格式查看 /etc/passwd ", "c": ["ls -l /etc/passwd"], "k": [], "cmd": "ls"}, {"id": "87", "q": "查看文件 /etc/passwd 的 inode 号", "c": ["ls -i /etc/passwd"], "k": [], "cmd": "ls"}, {"id": "88", "q": "查看/etc目录详情(人类可读大小)", "c": ["ls -lh /etc"], "k": [], "cmd": "ls"}, {"id": "90", "q": "使用 mkdir 命令一次性创建多级目录 /root/a/b/c/d ", "c": ["mkdir -p /root/a/b/c/d"], "k": [], "cmd": "mkdir"}, {"id": "91", "q": "创建目录 /root/verbose_dir 并显示创建信息", "c": ["mkdir -v /root/verbose_dir"], "k": [], "cmd": "mkdir"}, {"id": "92", "q": "将普通文件 /etc/passwd 复制到目录 /root/passwd_dir_cp/中", "c": ["mkdir /root/passwd_dir_cp", "cp /etc/passwd /root/passwd_dir_cp/"], "k": [], "cmd": "cp"}, {"id": "98", "q": "重命名普通文件/root/mvit.txt 为普通文件 /root/mvit_dest.txt 并有提示信息", "c": ["mv -i /root/mvit.txt /root/mvit_dest.txt"], "k": [], "cmd": "mv"}, {"id": "99", "q": "强制移动普通文件 /root/mvf.txt  到普通文件 /root/mvf_dest.txt", "c": ["mv -f /root/mvf.txt /root/mvf_dest.txt"], "k": [], "cmd": "mv"}, {"id": "100", "q": "查看/etc/yum.conf，对所有行显示行号", "c": ["cat -n /etc/yum.conf"], "k": [], "cmd": "cat"}, {"id": "101", "q": "查看/etc/yum.conf，仅对非空行显示行号", "c": ["cat -b /etc/yum.conf"], "k": [], "cmd": "cat"}, {"id": "102", "q": "使用more命令分页查看文件/etc/passwd", "c": ["more /etc/passwd"], "k": [], "cmd": "more"}, {"id": "103", "q": "分页查看/etc/passwd", "c": ["less /etc/passwd"], "k": [], "cmd": "less"}, {"id": "104", "q": "查看/etc/passwd前 5 行", "c": ["head -n 5 /etc/passwd"], "k": [], "cmd": "head"}, {"id": "105", "q": "查看/etc/passwd前 100 字节", "c": ["head -c 100 /etc/passwd"], "k": [], "cmd": "head"}, {"id": "106", "q": "查看文件/etc/passwd最后3行", "c": ["tail -n 3 /etc/passwd"], "k": [], "cmd": "tail"}, {"id": "107", "q": "查看文件/etc/passwd最后50字节", "c": ["tail -c 50 /etc/passwd"], "k": [], "cmd": "tail"}, {"id": "108", "q": "使用统计命令统计文件/etc/passwd行数", "c": ["wc -l /etc/passwd"], "k": [], "cmd": "wc"}, {"id": "109", "q": "使用统计命令统计文件/etc/passwd单词数", "c": ["wc -w /etc/passwd"], "k": [], "cmd": "wc"}, {"id": "110", "q": "使用统计命令统计文件/etc/passwd字节数", "c": ["wc -c /etc/passwd"], "k": [], "cmd": "wc"}, {"id": "111", "q": "查找 ls 命令的路径", "c": ["which ls"], "k": [], "cmd": "which"}, {"id": "112", "q": "查找 cat 命令的路径", "c": ["which cat"], "k": [], "cmd": "which"}, {"id": "113", "q": "查找 /etc 目录下 passwd 文件", "c": ["find /etc -name passwd"], "k": [], "cmd": "find"}, {"id": "114", "q": "使用find命令在/etc目录中查找以sys开头的目录", "c": ["find /etc -type d -name \"sys*\""], "k": [], "cmd": "find"}, {"id": "115", "q": "使用find命令在整个磁盘查找名为hostname的文件位置", "c": ["find / -name hostname"], "k": [], "cmd": "find"}, {"id": "116", "q": "快速查找passwd文件的路径", "c": ["locate passwd"], "k": [], "cmd": "locate"}, {"id": "117", "q": "使用grep命令在文件/etc/passwd中反向查找不含 root 的行", "c": ["grep -v root /etc/passwd"], "k": [], "cmd": "grep"}, {"id": "118", "q": "使用grep命令统计/etc/passwd中root 出现次数", "c": ["grep -c root /etc/passwd"], "k": [], "cmd": "grep"}, {"id": "119", "q": "使用grep命令在文件/etc/passwd查找带行号的 root 行", "c": ["grep -n root /etc/passwd"], "k": [], "cmd": "grep"}, {"id": "120", "q": "使用grep命令在文件/etc/passwd中忽略大小写查找 ROOT", "c": ["grep -i ROOT /etc/passwd"], "k": [], "cmd": "grep"}, {"id": "30", "q": "在 /etc/passwd 文件中查找包含 \"root\" 的行", "c": ["grep root /etc/passwd"], "k": [], "cmd": "grep"}, {"id": "31", "q": "查看 /etc/passwd 文件的前 3 行", "c": ["head -n 3 /etc/passwd"], "k": [], "cmd": "head"}, {"id": "32", "q": "查看 /etc/passwd 文件的最后 2 行", "c": ["tail -n 2 /etc/passwd"], "k": [], "cmd": "tail"}, {"id": "39", "q": "显示当前所在目录的完整路径", "c": ["pwd"], "k": [], "cmd": "pwd"}, {"id": "43", "q": "查看 /root/readme.txt 文件的内容", "c": ["cat /root/readme.txt"], "k": [], "cmd": "cat"}]}, {"id": "u2", "name": "用户和组操作命令1", "short": "用户和组 1", "num": "二", "items": [{"id": "15", "q": "创建一个名为 examuser 的用户", "c": ["useradd examuser"], "k": [], "cmd": "useradd"}, {"id": "16", "q": "创建一个名为 examgroup 的用户组", "c": ["groupadd examgroup"], "k": [], "cmd": "groupadd"}, {"id": "17", "q": "删除用户 examuser", "c": ["userdel examuser"], "k": [], "cmd": "userdel"}, {"id": "18", "q": "删除用户组 examgroup", "c": ["groupdel examgroup"], "k": [], "cmd": "groupdel"}, {"id": "19", "q": "使用命令查看当前用户", "c": ["whoami"], "k": [], "cmd": "whoami"}, {"id": "20", "q": "使用命令查看 root 用户的 ID 信息", "c": ["id root"], "k": [], "cmd": "id"}, {"id": "21", "q": "使用命令查看 root 用户所属组", "c": ["groups root"], "k": [], "cmd": "groups"}, {"id": "22", "q": "使用gpasswd命令将用户 examuser 添加到 examgroup 组", "c": ["gpasswd -a examuser examgroup"], "k": [], "cmd": "gpasswd"}, {"id": "44", "q": "创建用户 examuser2 并同时创建家目录", "c": ["useradd -m examuser2"], "k": [], "cmd": "useradd"}, {"id": "45", "q": "创建用户 examuser3 并指定登录 shell 为 /bin/sh", "c": ["useradd -s /bin/sh examuser3"], "k": [], "cmd": "useradd"}, {"id": "46", "q": "创建用户 examuser4 并指定家目录为 /home/examuser4", "c": ["useradd -d /home/examuser4 examuser4"], "k": [], "cmd": "useradd"}, {"id": "47", "q": "创建用户 examuser5 并指定 UID 为 2000", "c": ["useradd -u 2000 examuser5"], "k": [], "cmd": "useradd"}, {"id": "48", "q": "创建用户 examuser6 并添加备注信息 exam user six", "c": ["useradd -c \"exam user six\" examuser6"], "k": [], "cmd": "useradd"}, {"id": "49", "q": "先创建组examgrp1, 再创建用户 examuser7 同时添加附加组 examgrp1", "c": ["groupadd examgrp1", "useradd -G examgrp1 examuser7"], "k": [], "cmd": "useradd"}, {"id": "50", "q": "先创建组maingroup, 再创建用户 examuser8并设置主组为maingroup", "c": ["groupadd maingroup", "useradd -g maingroup examuser8"], "k": [], "cmd": "useradd"}, {"id": "51", "q": "创建用户 examuser9, 同时创建家目录并指定UID为2008 指定shell为/bin/bash", "c": ["useradd -m -u 2008 -s /bin/bash examuser9"], "k": [], "cmd": "useradd"}, {"id": "52", "q": "给用户 examuser10 设置密码 Pass123", "c": ["echo Pass123 | passwd --stdin examuser10"], "k": [], "cmd": "passwd"}, {"id": "53", "q": "使用 passwd 锁定用户 examuser11, 再用 passwd 查看状态", "c": ["passwd -l examuser11", "passwd -S examuser11"], "k": [], "cmd": "passwd"}, {"id": "54", "q": "先用 passwd 锁定 examuser12, 再用 passwd 解锁, 然后 passwd 查状态", "c": ["passwd -l examuser12", "passwd -u examuser12", "passwd -S examuser12"], "k": [], "cmd": "passwd"}, {"id": "55", "q": "先设置用户 examuser13 的密码，密码任意。使用 passwd 删除用户 examuser13 的密码, 然后 passwd -S 查状态", "c": ["passwd examuser13", "passwd -d examuser13", "passwd -S examuser13"], "k": [{"t": "in", "v": "123"}, {"t": "in", "v": "123"}], "cmd": "passwd"}, {"id": "56", "q": "查看 root 密码状态", "c": ["passwd -S root"], "k": [], "cmd": "passwd"}, {"id": "57", "q": "删除用户 examuser14 及其家目录", "c": ["userdel -r examuser14"], "k": [], "cmd": "userdel"}, {"id": "58", "q": "修改用户 examuser15 的备注为 modified user", "c": ["usermod -c \"modified user\" examuser15"], "k": [], "cmd": "usermod"}, {"id": "59", "q": "修改用户 examuser16 的家目录为 /home/examuser16new", "c": ["usermod -d /home/examuser16new examuser16"], "k": [], "cmd": "usermod"}, {"id": "60", "q": "修改用户 examuser17 的登录 shell 为 /bin/sh", "c": ["usermod -s /bin/sh examuser17"], "k": [], "cmd": "usermod"}, {"id": "61", "q": "修改用户 examuser18 的 UID 为 2017", "c": ["usermod -u 2017 examuser18"], "k": [], "cmd": "usermod"}, {"id": "62", "q": "将用户 examuser19 重命名为 examuser19new", "c": ["usermod -l examuser19new examuser19"], "k": [], "cmd": "usermod"}, {"id": "63", "q": "使用 usermod 锁定用户 examuser20 的密码", "c": ["usermod -L examuser20"], "k": [], "cmd": "usermod"}, {"id": "64", "q": "使用 cat  查看所有用户信息", "c": ["cat /etc/passwd"], "k": [], "cmd": "cat"}, {"id": "65", "q": "查看 /etc/passwd 最后 2 行", "c": ["tail -n 2 /etc/passwd"], "k": [], "cmd": "tail"}, {"id": "66", "q": "使用 cat /etc/shadow 查看 shadow 内容", "c": ["cat /etc/shadow"], "k": [], "cmd": "cat"}, {"id": "67", "q": "创建用户组 examgrp2 并指定 GID 为 3000", "c": ["groupadd -g 3000 examgrp2"], "k": [], "cmd": "groupadd"}, {"id": "68", "q": "创建系统组 sysexamgrp (GID < 1000)", "c": ["groupadd -r sysexamgrp"], "k": [], "cmd": "groupadd"}, {"id": "69", "q": "删除组 examgrp3", "c": ["groupdel examgrp3"], "k": [], "cmd": "groupdel"}, {"id": "70", "q": "将组 examgrp4 的 GID 修改为 4000", "c": ["groupmod -g 4000 examgrp4"], "k": [], "cmd": "groupmod"}, {"id": "71", "q": "将组 examgrp5 改名为 examgrp5new", "c": ["groupmod -n examgrp5new examgrp5"], "k": [], "cmd": "groupmod"}, {"id": "72", "q": "将用户 examuser21 的附属组设置为 examgrp6 ", "c": ["gpasswd -a examuser21 examgrp6"], "k": [], "cmd": "gpasswd"}, {"id": "73", "q": "将用户 examuser22 从组 examgrp7 中移除", "c": ["gpasswd -d examuser22 examgrp7"], "k": [], "cmd": "gpasswd"}, {"id": "74", "q": "设置 examuser23 为组 examgrp8 的管理员", "c": ["gpasswd -A examuser23 examgrp8"], "k": [], "cmd": "gpasswd"}, {"id": "75", "q": "切换当前账号主组到 examgrp9", "c": ["newgrp examgrp9"], "k": [], "cmd": "newgrp"}, {"id": "76", "q": "使用 su 切换到 root 用户", "c": ["su root"], "k": [], "cmd": "su"}, {"id": "78", "q": "使用 sudo 执行 whoami", "c": ["sudo whoami"], "k": [], "cmd": "sudo"}, {"id": "79", "q": "通过一条命令查看 root 用户的 ID 信息", "c": ["id root"], "k": [], "cmd": "id"}, {"id": "80", "q": "查看当前用户所属组(主组)", "c": ["groups"], "k": [], "cmd": "groups"}, {"id": "81", "q": "将组 examgrp10 的 GID 修改为 5001（允许重复）", "c": ["groupmod -g 5001 -o examgrp10"], "k": [], "cmd": "groupmod"}, {"id": "33", "q": "统计 /etc/passwd 文件共有多少行", "c": ["wc -l /etc/passwd"], "k": [], "cmd": "wc"}]}, {"id": "u3", "name": "文件和文件夹管理2", "short": "文件管理 2", "num": "三", "items": [{"id": "245", "q": "当前位于 /root 目录，请用相对路径（不要写绝对路径）进入 Documents 目录，并在其中创建子目录 archive。", "c": ["cd Documents", "mkdir archive"], "k": [], "cmd": "cd"}, {"id": "246", "q": "先切换到 /var/log 目录，再用相对路径（..）返回它的上一级目录 /var，然后在 /var 下创建目录 backup_log。", "c": ["cd /var/log", "cd ..", "mkdir backup_log"], "k": [], "cmd": "cd"}, {"id": "247", "q": "进入 /root/Downloads 目录，用“..”表示父目录，把其中的 install.sh 复制到上一级目录（即 /root），文件名保持不变。", "c": ["cd /root/Downloads", "cp install.sh .."], "k": [], "cmd": "cd"}, {"id": "248", "q": "进入 /etc/yum.repos.d 目录，然后只列出该目录下所有以 .repo 结尾的文件（使用通配符）。", "c": ["cd /etc/yum.repos.d", "ls *.repo"], "k": [], "cmd": "cd"}, {"id": "249", "q": "以长格式查看 /root/fruits.txt 这一个文件的详细信息，要求能看到权限、属主、文件大小和修改时间。", "c": ["ls -l /root/fruits.txt"], "k": [], "cmd": "ls"}, {"id": "250", "q": "用人类易读的大小单位（K/M）显示 /var/log 目录下各文件的详细信息。", "c": ["ls -lh /var/log"], "k": [], "cmd": "ls"}, {"id": "251", "q": "查看 /root/Documents 目录下每个文件的 inode 号（inode 号显示在输出的第一列）。", "c": ["ls -i /root/Documents"], "k": [], "cmd": "ls"}, {"id": "252", "q": "用一条 ls 命令列出 /root 目录下所有以 .txt 结尾的文件（借助通配符，不要逐个写出文件名）。", "c": ["ls /root/*.txt"], "k": [], "cmd": "ls"}, {"id": "253", "q": "用一条命令同时以长格式查看 /etc/passwd 和 /etc/group 两个文件的详细信息。", "c": ["ls -l /etc/passwd /etc/group"], "k": [], "cmd": "ls"}, {"id": "254", "q": "以长格式列出 /root/Documents 目录下所有 .md 文件（用通配符筛选），并核对每个文件的大小。", "c": ["ls -l /root/Documents/*.md"], "k": [], "cmd": "ls"}, {"id": "255", "q": "在 /root 下用一条命令同时创建 project1 和 project2 两个目录。", "c": ["mkdir /root/project1 /root/project2"], "k": [], "cmd": "mkdir"}, {"id": "256", "q": "在 /root 下创建三级目录 work/src/lib（work 和 work/src 原先都不存在），要求用一条命令完成。", "c": ["mkdir -p /root/work/src/lib"], "k": [], "cmd": "mkdir"}, {"id": "257", "q": "在 /root/Documents 目录下用一条命令同时创建三个空文件：a.txt、b.txt、c.txt。", "c": ["touch /root/Documents/a.txt /root/Documents/b.txt /root/Documents/c.txt"], "k": [], "cmd": "touch"}, {"id": "258", "q": "不改变 /root/todo.txt 的文件内容，只把它的修改时间更新为当前时间。", "c": ["touch /root/todo.txt"], "k": [], "cmd": "touch"}, {"id": "259", "q": "在 /tmp 下创建目录 shop，并在其中创建一个名为 .gitkeep 的空隐藏文件（常用于占位）。", "c": ["mkdir /tmp/shop", "touch /tmp/shop/.gitkeep"], "k": [], "cmd": "mkdir"}, {"id": "260", "q": "用一条 touch 命令同时完成两件事：把已存在的 /root/readme.txt 修改时间更新为当前时间，并新建空文件 /root/flag.txt。", "c": ["touch /root/readme.txt /root/flag.txt"], "k": [], "cmd": "touch"}, {"id": "261", "q": "把 /etc/passwd 复制到 /root/Documents 目录下，文件名改为 passwd.bak。", "c": ["cp /etc/passwd /root/Documents/passwd.bak"], "k": [], "cmd": "cp"}, {"id": "262", "q": "把整个 /root/projects 目录连同其中的所有子目录和文件，复制为 /root/projects_bak。", "c": ["cp -r /root/projects /root/projects_bak"], "k": [], "cmd": "cp"}, {"id": "263", "q": "先在 /root 下创建 backup 目录，然后把 /root/Documents 下所有 .md 文件复制到 backup 中（原文件保留）。", "c": ["mkdir /root/backup", "cp /root/Documents/*.md /root/backup/"], "k": [], "cmd": "cp"}, {"id": "264", "q": "把 /root/fruits.txt 复制一份为 /root/fruits_copy.txt，要求两个文件内容完全一致。", "c": ["cp /root/fruits.txt /root/fruits_copy.txt"], "k": [], "cmd": "cp"}, {"id": "265", "q": "把 /root/hello.sh 复制到 /root/Downloads 目录中（文件名不变），要求复制后仍保留它原来的可执行权限。", "c": ["cp /root/hello.sh /root/Downloads/"], "k": [], "cmd": "cp"}, {"id": "266", "q": "/root/note.txt 已经存在且内容是旧内容，请用 /root/readme.txt 强制覆盖它，覆盖时不要出现确认提示。", "c": ["cp -f /root/readme.txt /root/note.txt"], "k": [], "cmd": "cp"}, {"id": "267", "q": "/root/note2.txt 已经存在，请把 /root/readme.txt 复制为 /root/note2.txt，并要求在覆盖前出现是否覆盖的确认提示。", "c": ["cp -i /root/readme.txt /root/note2.txt"], "k": [], "cmd": "cp"}, {"id": "268", "q": "把 /root/Documents/notes.txt 移动到 /root 目录下（文件名保持不变）。", "c": ["mv /root/Documents/notes.txt /root/"], "k": [], "cmd": "mv"}, {"id": "269", "q": "把目录 /root/Music 改名为 /root/audio，目录中的文件要一起保留。", "c": ["mv /root/Music /root/audio"], "k": [], "cmd": "mv"}, {"id": "270", "q": "先在 /root 下创建 iso 目录，再把 /root/Downloads 中的 CentOS-7.iso 和 package.tar.gz 一起移动进 iso 目录（一条 mv 命令完成移动）。", "c": ["mkdir /root/iso", "mv /root/Downloads/CentOS-7.iso /root/Downloads/package.tar.gz /root/iso/"], "k": [], "cmd": "mv"}, {"id": "271", "q": "把 /root/fruits.txt 移动到 /var/tmp 目录下，并改名为 fruit_list.txt。", "c": ["mv /root/fruits.txt /var/tmp/fruit_list.txt"], "k": [], "cmd": "mv"}, {"id": "272", "q": "/root/todo.txt 已有内容，/root/a_new.txt 中是整理后的新版待办。请用 a_new.txt 强制覆盖 todo.txt（覆盖时不提示），覆盖后 a_new.txt 不再存在。", "c": ["mv -f /root/a_new.txt /root/todo.txt"], "k": [], "cmd": "mv"}, {"id": "273", "q": "把子目录 /root/projects/web-app 移动到 /root 下（移动后路径为 /root/web-app），原先的 /root/projects 目录仍需保留。", "c": ["mv /root/projects/web-app /root/"], "k": [], "cmd": "mv"}, {"id": "274", "q": "在 /root/Documents 目录下，用一条命令删除 meeting.md 和 todo.md 两个文件，保留 notes.txt 与 resume.md。", "c": ["rm /root/Documents/meeting.md /root/Documents/todo.md"], "k": [], "cmd": "rm"}, {"id": "275", "q": "删除目录 /root/projects 以及其中包含的所有子目录和文件。", "c": ["rm -r /root/projects"], "k": [], "cmd": "rm"}, {"id": "276", "q": "强制彻底删除目录 /root/Videos 及其中的内容，删除过程中不要出现任何确认提示。", "c": ["rm -rf /root/Videos"], "k": [], "cmd": "rm"}, {"id": "277", "q": "用一条命令按照顺序删除 /root/d1、/root/d2、/root/d3 三个空目录。", "c": ["rmdir /root/d1 /root/d2 /root/d3"], "k": [], "cmd": "rmdir"}, {"id": "278", "q": "/tmp 下有三个临时文件 t1.tmp、t2.tmp、t3.tmp，请用通配符一条命令把它们全部删除，同时保留 /tmp/keep.log。", "c": ["rm /tmp/*.tmp"], "k": [], "cmd": "rm"}, {"id": "279", "q": "用一条命令同时删除 /tmp/keep.log 文件和 /tmp/shop 目录（shop 目录非空，其中有一个 a.txt）。", "c": ["rm -rf /tmp/keep.log /tmp/shop"], "k": [], "cmd": "rm"}, {"id": "281", "q": "查看 /root/hello.sh 的全部内容，并为每一行显示行号（空行也要编号）。", "c": ["cat -n /root/hello.sh"], "k": [], "cmd": "cat"}, {"id": "285", "q": "用分页方式查看 /var/log/messages 文件的内容。", "c": ["more /var/log/messages"], "k": [], "cmd": "more"}, {"id": "286", "q": "用 less 命令分页查看 /var/log/secure 的内容（less 支持上下翻页，按 q 退出）。", "c": ["less /var/log/secure"], "k": [], "cmd": "less"}, {"id": "287", "q": "用一条命令一次统计 /root/todo.txt 的行数、单词数和字节数（不加任何选项，输出三个数字）。", "c": ["wc /root/todo.txt"], "k": [], "cmd": "wc"}, {"id": "289", "q": "用一条 which 命令同时查看 mkdir 和 rm 两个命令对应的可执行文件路径。", "c": ["which mkdir rm"], "k": [], "cmd": "which"}, {"id": "290", "q": "用 locate 从文件数据库中查找路径名包含 repos 的所有文件或目录。", "c": ["locate repos"], "k": [], "cmd": "locate"}, {"id": "291", "q": "用 find 在 /root 目录下查找所有以 .md 结尾的文件（包括各级子目录中的文件）。", "c": ["find /root -name \"*.md\""], "k": [], "cmd": "find"}, {"id": "292", "q": "用 find 在 /etc 目录下查找所有以 .repo 结尾的文件。", "c": ["find /etc -name \"*.repo\""], "k": [], "cmd": "find"}]}, {"id": "u4", "name": "用户和组操作命令2", "short": "用户和组 2", "num": "四", "items": [{"id": "195", "q": "创建用户 examu01，不创建家目录", "c": ["useradd -M examu01"], "k": [], "cmd": "useradd"}, {"id": "196", "q": "先创建组 admin02，再创建用户 examu02：UID 为 5602、主组为 admin02、登录 shell 为 /bin/bash、备注为 Ops Account", "c": ["groupadd admin02", "useradd -u 5602 -g admin02 -s /bin/bash -c \"Ops Account\" examu02"], "k": [], "cmd": "useradd"}, {"id": "197", "q": "创建用户 examu03，指定登录 shell 为 /sbin/nologin（禁止登录）", "c": ["useradd -s /sbin/nologin examu03"], "k": [], "cmd": "useradd"}, {"id": "198", "q": "创建用户 examu04，指定家目录为 /home/examu04data（不要创建该目录）", "c": ["useradd -M -d /home/examu04data examu04"], "k": [], "cmd": "useradd"}, {"id": "199", "q": "创建用户 examu05，同时创建家目录及初始配置文件", "c": ["useradd -m examu05"], "k": [], "cmd": "useradd"}, {"id": "200", "q": "创建用户 examu06，家目录指定为 /home/examu06 但不自动创建；随后手动创建该目录，并把它的属主改为 examu06", "c": ["useradd -M -d /home/examu06 examu06", "mkdir -p /home/examu06", "chown examu06 /home/examu06"], "k": [], "cmd": "useradd"}, {"id": "201", "q": "创建组 g07，再创建用户 examu07 并指定其主组为 g07", "c": ["groupadd g07", "useradd -g g07 examu07"], "k": [], "cmd": "useradd"}, {"id": "202", "q": "创建组 g08a 和 g08b，创建用户 examu08 同时加入这两个附加组", "c": ["groupadd g08a", "groupadd g08b", "useradd -G g08a,g08b examu08"], "k": [], "cmd": "useradd"}, {"id": "203", "q": "创建组 g09（GID 为 2000），再创建用户 examu09，指定 UID 为 2000、主组为 g09", "c": ["groupadd -g 2000 g09", "useradd -u 2000 -g g09 examu09"], "k": [], "cmd": "useradd"}, {"id": "204", "q": "创建 /data 目录，再创建用户 examu10，家目录设为 /data/examu10 并同时创建", "c": ["mkdir -p /data", "useradd -m -d /data/examu10 examu10"], "k": [], "cmd": "useradd"}, {"id": "205", "q": "创建系统服务账户 examu11：UID 为 999，登录 shell 为 /sbin/nologin", "c": ["useradd -u 999 -s /sbin/nologin examu11"], "k": [], "cmd": "useradd"}, {"id": "206", "q": "创建用户 examu12（不指定主组），验证系统自动创建了同名组 examu12", "c": ["useradd examu12", "grep examu12 /etc/group"], "k": [], "cmd": "useradd"}, {"id": "207", "q": "删除用户 examu13，但保留其家目录", "c": ["userdel examu13"], "k": [], "cmd": "userdel"}, {"id": "208", "q": "删除用户 examu14 及其家目录", "c": ["userdel -r examu14"], "k": [], "cmd": "userdel"}, {"id": "209", "q": "删除用户 examu15，并确认它已从附加组 g15 中移除（组 g15 本身保留）", "c": ["userdel examu15", "grep g15 /etc/group"], "k": [], "cmd": "userdel"}, {"id": "210", "q": "删除用户 examu16，然后用它释放出来的 UID 5016 创建新用户 examu17", "c": ["userdel examu16", "useradd -u 5016 examu17"], "k": [], "cmd": "userdel"}, {"id": "211", "q": "尝试删除不存在的用户 examu18，命令应当报错提示用户不存在", "c": ["userdel examu18"], "k": [], "cmd": "userdel"}, {"id": "212", "q": "给用户 examu19 设置密码 P@ssw0rd", "c": ["echo \"P@ssw0rd\" | passwd --stdin examu19"], "k": [], "cmd": "passwd"}, {"id": "213", "q": "把用户 examu20 的密码修改为 Linux@2026（原密码为 oldpass）", "c": ["echo \"Linux@2026\" | passwd --stdin examu20"], "k": [], "cmd": "passwd"}, {"id": "214", "q": "强制用户 examu21 下次登录时必须修改密码（口令立即过期）", "c": ["passwd -e examu21"], "k": [], "cmd": "passwd"}, {"id": "215", "q": "查看用户 examu22 的密码状态，确认其密码已设置（PS）", "c": ["passwd -S examu22"], "k": [], "cmd": "passwd"}, {"id": "216", "q": "把用户 examu23 的密码设为 Abc@1234，并用 passwd -S 确认状态为 PS", "c": ["echo \"Abc@1234\" | passwd --stdin examu23", "passwd -S examu23"], "k": [], "cmd": "passwd"}, {"id": "217", "q": "设置用户 examu24 的密码最长有效期为 30 天", "c": ["passwd -x 30 examu24"], "k": [], "cmd": "passwd"}, {"id": "218", "q": "设置用户 examu25 的密码最短使用期限为 7 天", "c": ["passwd -n 7 examu25"], "k": [], "cmd": "passwd"}, {"id": "219", "q": "设置用户 examu26 的密码在过期前 14 天开始提醒", "c": ["passwd -w 14 examu26"], "k": [], "cmd": "passwd"}, {"id": "220", "q": "把用户 examu28 重命名为 examu28new", "c": ["usermod -l examu28new examu28"], "k": [], "cmd": "usermod"}, {"id": "221", "q": "创建组 g29，并把用户 examu29 的主组修改为 g29", "c": ["groupadd g29", "usermod -g g29 examu29"], "k": [], "cmd": "usermod"}, {"id": "222", "q": "把用户 examu30 的附加组设置为 g30a 和 g30b", "c": ["usermod -G g30a,g30b examu30"], "k": [], "cmd": "usermod"}, {"id": "223", "q": "用户 examu31 原属于附加组 g31old，现要求只把它的附加组改为 g31new（不再属于 g31old）", "c": ["usermod -G g31new examu31"], "k": [], "cmd": "usermod"}, {"id": "224", "q": "把用户 examu32 的 shell 改为 /bin/sh，备注改为 Backup Operator", "c": ["usermod -s /bin/sh -c \"Backup Operator\" examu32"], "k": [], "cmd": "usermod"}, {"id": "225", "q": "尝试把用户 examu33 的 UID 改为 0（该 UID 已被 root 占用，命令应失败且 UID 保持 5033）", "c": ["usermod -u 0 examu33"], "k": [], "cmd": "usermod"}, {"id": "226", "q": "系统中已存在 GID 为 7001 的组 g34，尝试再创建组 g35x 并指定相同 GID（应失败，g35x 不应被创建）", "c": ["groupadd -g 7001 g35x"], "k": [], "cmd": "groupadd"}, {"id": "227", "q": "创建组 ops35，把它的 GID 改为 7350，再把用户 examu35 的主组设置为 ops35", "c": ["groupadd ops35", "groupmod -g 7350 ops35", "usermod -g ops35 examu35"], "k": [], "cmd": "groupmod"}, {"id": "228", "q": "组 ops36 中有成员 examu36，先将该用户从组中移除，再删除这个已空的组（用户本身必须保留）", "c": ["gpasswd -d examu36 ops36", "groupdel ops36"], "k": [], "cmd": "groupdel"}, {"id": "229", "q": "组 ops37 中有成员 examu37b，把组名改为 devops37，确认原组名已不存在、新组名存在且成员 examu37b 仍在组中", "c": ["groupmod -n devops37 ops37", "grep devops37 /etc/group"], "k": [], "cmd": "groupmod"}, {"id": "230", "q": "用户 examu38 同时属于附加组 ops38a 和 ops38b，现要求清空它的所有附加组：不再属于这两个组，主组保持不变", "c": ["usermod -G \"\" examu38"], "k": [], "cmd": "usermod"}, {"id": "231", "q": "组 g39 是用户 examu39 的主组，尝试删除它（命令应被拒绝，组仍然存在）", "c": ["groupdel g39"], "k": [], "cmd": "groupdel"}, {"id": "232", "q": "用 gpasswd 把用户 examu40 加入组 g40", "c": ["gpasswd -a examu40 g40"], "k": [], "cmd": "gpasswd"}, {"id": "233", "q": "组 g41 中已有成员 examu41a 和 examu41b，用 gpasswd 把 g41 的成员列表一次性改为只有 examu41c（原有成员全部移出）", "c": ["gpasswd -M examu41c g41"], "k": [], "cmd": "gpasswd"}, {"id": "234", "q": "把用户 examu42a 和 examu42b 一次都加入组 g42", "c": ["gpasswd -M examu42a,examu42b g42"], "k": [], "cmd": "gpasswd"}, {"id": "235", "q": "把当前登录账号的主组临时切换到 g43，并用 id 验证", "c": ["newgrp g43", "id"], "k": [], "cmd": "newgrp"}, {"id": "236", "q": "先把当前主组临时切换到 g44，再恢复原来的主组，并用 id 验证", "c": ["newgrp g44", "newgrp -", "id"], "k": [], "cmd": "newgrp"}, {"id": "237", "q": "用 su 以登录方式切换到普通用户 examu45", "c": ["su - examu45"], "k": [], "cmd": "su"}, {"id": "238", "q": "用 su 切换到普通用户 examu46（不使用 - 登录选项）", "c": ["su examu46"], "k": [], "cmd": "su"}, {"id": "239", "q": "查看用户 examu47 的 UID 和组信息", "c": ["id examu47"], "k": [], "cmd": "id"}, {"id": "240", "q": "查看用户 examu48 所属的所有组（它同时属于主组 examu48 和附加组 g48）", "c": ["groups examu48"], "k": [], "cmd": "groups"}, {"id": "241", "q": "在 /etc/group 中查找组 g49 的记录", "c": ["grep g49 /etc/group"], "k": [], "cmd": "grep"}, {"id": "242", "q": "查看 /etc/passwd 文件的前 5 行", "c": ["head -n 5 /etc/passwd"], "k": [], "cmd": "head"}, {"id": "243", "q": "查看 /etc/gshadow 中组 g50 的记录", "c": ["grep g50 /etc/gshadow"], "k": [], "cmd": "grep"}, {"id": "244", "q": "查看 /etc/group 文件的最后 3 行", "c": ["tail -3 /etc/group"], "k": [], "cmd": "tail"}]}, {"id": "u5", "name": "权限操作命令1", "short": "权限 1", "num": "五", "items": [{"id": "23", "q": "将 /root/perm_file.txt 文件权限设置为 644", "c": ["chmod 644 /root/perm_file.txt"], "k": [], "cmd": "chmod"}, {"id": "24", "q": "将 /root/owner_file.txt 文件的属主修改为 examuser", "c": ["chown examuser /root/owner_file.txt"], "k": [], "cmd": "chown"}, {"id": "25", "q": "为 /root/exec_file.txt 增加所有用户可执行权限", "c": ["chmod a+x /root/exec_file.txt"], "k": [], "cmd": "chmod"}, {"id": "26", "q": "将 /root/perm_dir 目录权限设置为 755", "c": ["chmod 755 /root/perm_dir"], "k": [], "cmd": "chmod"}, {"id": "121", "q": "将 /root/perm700.txt 文件权限设为 700", "c": ["chmod 700 /root/perm700.txt"], "k": [], "cmd": "chmod"}, {"id": "122", "q": "给 /root/perm_ux.txt 文件的属主增加执行权限", "c": ["chmod u+x /root/perm_ux.txt"], "k": [], "cmd": "chmod"}, {"id": "123", "q": "给 /root/perm_gw.txt 文件的属组增加写权限", "c": ["chmod g+w /root/perm_gw.txt"], "k": [], "cmd": "chmod"}, {"id": "124", "q": "移除 /root/perm_or.txt 文件中其他用户的读权限", "c": ["chmod o-r /root/perm_or.txt"], "k": [], "cmd": "chmod"}, {"id": "125", "q": "为 /root/suid_test.txt 文件设置 SUID 权限", "c": ["chmod u+s /root/suid_test.txt"], "k": [], "cmd": "chmod"}, {"id": "126", "q": "为 /root/sgid_test.txt 文件设置 SGID 权限", "c": ["chmod g+s /root/sgid_test.txt"], "k": [], "cmd": "chmod"}, {"id": "127", "q": "为 /root/sticky_test.txt 文件设置 Sticky Bit 权限（仅所有者可删除）", "c": ["chmod +t /root/sticky_test.txt"], "k": [], "cmd": "chmod"}, {"id": "128", "q": "将 /root/chown_test.txt 文件的属主修改为 chown_user", "c": ["chown chown_user /root/chown_test.txt"], "k": [], "cmd": "chown"}, {"id": "129", "q": "同时将 /root/chown_ug.txt 文件的属主和属组都改为 root", "c": ["chown root:root /root/chown_ug.txt"], "k": [], "cmd": "chown"}, {"id": "130", "q": "将 /root/chgrp_test.txt 文件的属组修改为 chgrp_grp", "c": ["chgrp chgrp_grp /root/chgrp_test.txt"], "k": [], "cmd": "chgrp"}, {"id": "131", "q": "为 /etc/hostname 创建一个硬链接 /root/hardlink.txt", "c": ["ln /etc/hostname /root/hardlink.txt"], "k": [], "cmd": "ln"}, {"id": "132", "q": "为 /etc/passwd 创建一个软链接 /root/softlink.txt", "c": ["ln -s /etc/passwd /root/softlink.txt"], "k": [], "cmd": "ln"}, {"id": "133", "q": "为 /etc/hostname 创建一个软链接 /root/hostname_link", "c": ["ln -s /etc/hostname /root/hostname_link"], "k": [], "cmd": "ln"}, {"id": "295", "q": "把 /root/a600.txt 的权限设置为：只有所有者能读写，同组用户和其他用户没有任何权限（用数字表示法）。", "c": ["chmod 600 /root/a600.txt"], "k": [], "cmd": "chmod"}, {"id": "296", "q": "把 /root/a640.txt 的权限设置为：所有者读写、同组用户只读、其他用户没有任何权限（用数字表示法）。", "c": ["chmod 640 /root/a640.txt"], "k": [], "cmd": "chmod"}, {"id": "297", "q": "把 /root/a660.txt 的权限设置为：所有者与同组用户都能读写，其他用户没有任何权限（用数字表示法）。", "c": ["chmod 660 /root/a660.txt"], "k": [], "cmd": "chmod"}, {"id": "298", "q": "把目录 /root/d750 的权限设置为：所有者读写执行、同组用户读和执行、其他用户没有任何权限（用数字表示法）。", "c": ["chmod 750 /root/d750"], "k": [], "cmd": "chmod"}, {"id": "299", "q": "把目录 /root/d775 的权限设置为：所有者与同组用户都可读写执行，其他用户可读可执行但不能修改（用数字表示法）。", "c": ["chmod 775 /root/d775"], "k": [], "cmd": "chmod"}, {"id": "300", "q": "把 /root/a444.txt 设置为所有用户都只能读取，谁都不能修改和执行（用数字表示法）。", "c": ["chmod 444 /root/a444.txt"], "k": [], "cmd": "chmod"}, {"id": "301", "q": "把 /root/a555.txt 设置为所有用户都可读、可执行，但都不能修改内容（用数字表示法）。", "c": ["chmod 555 /root/a555.txt"], "k": [], "cmd": "chmod"}, {"id": "302", "q": "用数字表示法把 /root/a711.txt 设置为：所有者可读写执行，其他用户只能执行（能运行但读不到内容、也改不了）。", "c": ["chmod 711 /root/a711.txt"], "k": [], "cmd": "chmod"}, {"id": "303", "q": "把 /root/a666.txt 设置为所有用户都可读可写（用数字表示法）。", "c": ["chmod 666 /root/a666.txt"], "k": [], "cmd": "chmod"}, {"id": "304", "q": "把 /root/a760.txt 设置为：所有者读写执行、同组用户读写、其他用户没有任何权限（用数字表示法）。", "c": ["chmod 760 /root/a760.txt"], "k": [], "cmd": "chmod"}, {"id": "305", "q": "用文字表示法把 /root/w305.txt 设置为所有用户都只能读（等价于 444）。", "c": ["chmod a=r /root/w305.txt"], "k": [], "cmd": "chmod"}, {"id": "306", "q": "用文字表示法把 /root/w306.txt 设置为所有用户都可读、可写、可执行。", "c": ["chmod a=rwx /root/w306.txt"], "k": [], "cmd": "chmod"}, {"id": "307", "q": "用文字表示法去掉 /root/w307.txt 所有用户的执行权限（该文件当前权限为 775）。", "c": ["chmod a-x /root/w307.txt"], "k": [], "cmd": "chmod"}, {"id": "308", "q": "用文字表示法让 /root/w308.txt 只保留所有者可读写执行，同组用户和其他用户没有任何权限（该文件当前权限为 777）。", "c": ["chmod u=rwx,go= /root/w308.txt"], "k": [], "cmd": "chmod"}, {"id": "309", "q": "用一条 chmod 文字表示法命令把 /root/w309.txt 设为：所有者读写、同组只读、其他用户没有任何权限（当前权限 777）。", "c": ["chmod u=rw,g=r,o= /root/w309.txt"], "k": [], "cmd": "chmod"}, {"id": "310", "q": "用文字表示法给 /root/w310.txt 的所有者和同组用户都加上写权限（当前权限 644，其他用户保持只读）。", "c": ["chmod ug+w /root/w310.txt"], "k": [], "cmd": "chmod"}, {"id": "311", "q": "用文字表示法把 /root/w311.txt 的属主权限设为读写执行并加上 SUID 位，同组和其他用户保持只读（权限应显示为 rwsr--r--）。", "c": ["chmod u=rwxs,g=r,o=r /root/w311.txt"], "k": [], "cmd": "chmod"}, {"id": "312", "q": "用文字表示法把 /root/w312.txt 的同组权限设为读写执行并加上 SGID 位，所有者保持读写、其他用户保持只读（权限应显示为 rw-rwsr--）。", "c": ["chmod u=rw,g=rws,o=r /root/w312.txt"], "k": [], "cmd": "chmod"}, {"id": "313", "q": "用文字表示法把目录 /root/d313 设成所有用户都可读写执行，并给其他用户加上 Sticky 位（权限应显示为 rwxrwxrwt，效果等同 /tmp）。", "c": ["chmod a=rwx,o+t /root/d313"], "k": [], "cmd": "chmod"}, {"id": "314", "q": "用一条文字表示法命令把 /root/w314.txt 设为：所有者读写执行、同组读和执行、其他用户没有任何权限（当前权限 777）。", "c": ["chmod u=rwx,g=rx,o= /root/w314.txt"], "k": [], "cmd": "chmod"}, {"id": "315", "q": "给 /root/s4711.txt 设置 SUID 权限，同时要求所有者可读写执行、同组用户和其他用户只能执行（用数字表示法）。", "c": ["chmod 4711 /root/s4711.txt"], "k": [], "cmd": "chmod"}, {"id": "316", "q": "把目录 /root/d2770 设为 2770：所有者与同组用户可读写执行、其他用户没有任何权限，并让同组用户在此目录下新建的文件自动继承该目录的属组（SGID）。", "c": ["chmod 2770 /root/d2770"], "k": [], "cmd": "chmod"}, {"id": "317", "q": "把目录 /root/d1777 设为 1777：所有用户都可读写执行，但每个人只能删除自己创建的文件（Sticky 位，与 /tmp 相同）。", "c": ["chmod 1777 /root/d1777"], "k": [], "cmd": "chmod"}, {"id": "318", "q": "用数字表示法给 /root/s4644.txt 设置 SUID 位，但所有者本身没有执行权限（权限最后应显示为 rwSr--r--，注意是大写 S）。", "c": ["chmod 4644 /root/s4644.txt"], "k": [], "cmd": "chmod"}, {"id": "319", "q": "用数字表示法把 /root/s6755.txt 同时设置 SUID 和 SGID：所有者读写执行、同组读和执行、其他用户读和执行（权限应为 rwsr-sr-x）。", "c": ["chmod 6755 /root/s6755.txt"], "k": [], "cmd": "chmod"}, {"id": "320", "q": "用一条命令把 /root/c320.txt 的属主改为 examuser、属组改为 examgrp。", "c": ["chown examuser:examgrp /root/c320.txt"], "k": [], "cmd": "chown"}, {"id": "321", "q": "只把 /root/c321.txt 的属组改为 examgrp，属主保持 root 不变。", "c": ["chown :examgrp /root/c321.txt"], "k": [], "cmd": "chown"}, {"id": "322", "q": "用一条 chown 命令把 /root/c322a.txt 和 /root/c322b.txt 的属主都改为 examuser。", "c": ["chown examuser /root/c322a.txt /root/c322b.txt"], "k": [], "cmd": "chown"}, {"id": "323", "q": "把目录 /root/cdir323 的属主改为 examuser（目录里的内容不用处理）。", "c": ["chown examuser /root/cdir323"], "k": [], "cmd": "chown"}, {"id": "324", "q": "把 /root/c324.txt 的属主改为 examuser2、属组改为 examgrp2。", "c": ["chown examuser2:examgrp2 /root/c324.txt"], "k": [], "cmd": "chown"}, {"id": "325", "q": "把 /root/c325.txt 的属组改为 examgrp，属主保持 root（命令里要明确写出属主和属组）。", "c": ["chown root:examgrp /root/c325.txt"], "k": [], "cmd": "chown"}, {"id": "326", "q": "把 /root/c326.txt 的属主改为 examuser，并把权限设为所有者读写、同组只读、其他用户没有任何权限。", "c": ["chown examuser /root/c326.txt", "chmod 640 /root/c326.txt"], "k": [], "cmd": "chown"}, {"id": "327", "q": "把 /root/g327.txt 的所属组改为 examgrp。", "c": ["chgrp examgrp /root/g327.txt"], "k": [], "cmd": "chgrp"}, {"id": "328", "q": "用一条 chgrp 命令把 /root/g328a.txt 和 /root/g328b.txt 的所属组都改为 examgrp。", "c": ["chgrp examgrp /root/g328a.txt /root/g328b.txt"], "k": [], "cmd": "chgrp"}, {"id": "329", "q": "把目录 /root/gdir329 的所属组改为 examgrp。", "c": ["chgrp examgrp /root/gdir329"], "k": [], "cmd": "chgrp"}, {"id": "330", "q": "把 /root/g330.txt 的所属组改为 examgrp2（属主保持 root）。", "c": ["chgrp examgrp2 /root/g330.txt"], "k": [], "cmd": "chgrp"}, {"id": "331", "q": "把 /root/report331.txt 设为所有者读写、同组只读、其他用户没有任何权限，同时把它的所属组改为 examgrp。", "c": ["chmod 640 /root/report331.txt", "chgrp examgrp /root/report331.txt"], "k": [], "cmd": "chmod"}, {"id": "332", "q": "把目录 /root/share332 设为所有用户可读写执行并带 Sticky 位（rwxrwxrwt），再把它的所属组改为 examgrp。", "c": ["chmod 1777 /root/share332", "chgrp examgrp /root/share332"], "k": [], "cmd": "chmod"}, {"id": "333", "q": "把目录 /root/d333 的属主改为 examu33、属组改为 grp33，权限设为所有者读写执行、同组读和执行、其他用户无权限。", "c": ["chown examu33:grp33 /root/d333", "chmod 750 /root/d333"], "k": [], "cmd": "chown"}, {"id": "334", "q": "用数字表示法把 /root/app334.sh 设为：所有者可读写执行、同组用户可读和执行、其他用户只能执行（不能读也不能改）。", "c": ["chmod 751 /root/app334.sh"], "k": [], "cmd": "chmod"}, {"id": "335", "q": "为 /etc/group 创建一个硬链接 /root/group_hard.txt，然后查看这个硬链接的索引节点号。", "c": ["ln /etc/group /root/group_hard.txt", "ls -li /root/group_hard.txt"], "k": [], "cmd": "ln"}, {"id": "337", "q": "为 /root/keep.txt 创建硬链接 /root/keep_ln.txt，然后删除源文件 /root/keep.txt，再用 cat 查看 /root/keep_ln.txt——内容。", "c": ["ln /root/keep.txt /root/keep_ln.txt", "rm /root/keep.txt", "cat /root/keep_ln.txt"], "k": [], "cmd": "ln"}, {"id": "338", "q": "分别给 /root/n1.txt 和 /root/n2.txt 各创建一个硬链接 /root/n1_h.txt、/root/n2_h.txt，然后查看两个硬链接文件的连接数（第 2 列）都应显示为 2。", "c": ["ln /root/n1.txt /root/n1_h.txt", "ln /root/n2.txt /root/n2_h.txt", "ls -l /root/n1_h.txt /root/n2_h.txt"], "k": [], "cmd": "ln"}, {"id": "339", "q": "尝试为目录 /root/Documents 创建硬链接 /root/docs_hard，观察屏幕上的报错信息——ln 命令不允许对目录创建硬链接。", "c": ["ln /root/Documents /root/docs_hard"], "k": [], "cmd": "ln"}, {"id": "340", "q": "为目录 /root/Documents 创建一个软链接 /root/docs_link。", "c": ["ln -s /root/Documents /root/docs_link"], "k": [], "cmd": "ln"}, {"id": "341", "q": "为 /root/app.conf 创建软链接 /root/app_link.conf，然后查看，输出中应能看到 app_link.conf -> /root/app.conf。", "c": ["ln -s /root/app.conf /root/app_link.conf", "ls -l /root/app_link.conf"], "k": [], "cmd": "ln"}, {"id": "342", "q": "为 /root/data.txt 创建软链接 /root/data_soft.txt，然后查看确认这个软链接的权限是 lrwxrwxrwx。", "c": ["ln -s /root/data.txt /root/data_soft.txt", "ls -l /root/data_soft.txt"], "k": [], "cmd": "ln"}, {"id": "343", "q": "为 /root/conf.txt 创建软链接 /root/conf_link.txt，然后只删除这个软链接，源文件 /root/conf.txt 必须保留。", "c": ["ln -s /root/conf.txt /root/conf_link.txt", "rm /root/conf_link.txt"], "k": [], "cmd": "rm"}, {"id": "344", "q": "为 /root/log_src.txt 创建软链接 /root/log_link.txt，然后删除源文件 /root/log_src.txt。此时软链接文件本身仍然存在，但已指向一个不存在的目标。", "c": ["ln -s /root/log_src.txt /root/log_link.txt", "rm /root/log_src.txt"], "k": [], "cmd": "rm"}, {"id": "345", "q": "先把 /etc/passwd 复制为 /root/cp_pass.txt，再为 /root/cp_pass.txt 创建硬链接 /root/hard_pass.txt，查看新建两个文件的incode号：复制出来的文件 inode 号与硬链接不同，而硬链接与源文件相同。", "c": ["cp /etc/passwd /root/cp_pass.txt", "ln /root/cp_pass.txt /root/hard_pass.txt", "ls -li /root/cp_pass.txt /root/hard_pass.txt"], "k": [], "cmd": "cp"}, {"id": "346", "q": "为 /root/Documents 目录创建一个软链接，位置放在 /tmp 目录下，名字为 docs_tmp。", "c": ["ln -s /root/Documents /tmp/docs_tmp"], "k": [], "cmd": "ln"}, {"id": "347", "q": "/root/run.sh 的当前权限是 740（rwxr-----），为它创建硬链接 /root/run_link.sh，用查看命令确认硬链接的权限应与源文件完全相同。", "c": ["ln /root/run.sh /root/run_link.sh", "ls -l /root/run_link.sh"], "k": [], "cmd": "ln"}, {"id": "348", "q": "为 /root/tmpfile.txt 创建硬链接 /root/tmpfile_h.txt，确认两个文件的连接数都是 2，然后把两个文件名都删除——只有连接数减到 0，文件的数据才会真正被回收。", "c": ["ln /root/tmpfile.txt /root/tmpfile_h.txt", "ls -l /root/tmpfile.txt /root/tmpfile_h.txt", "rm /root/tmpfile.txt /root/tmpfile_h.txt"], "k": [], "cmd": "rm"}]}, {"id": "u6", "name": "打包压缩解压", "short": "打包压缩", "num": "六", "items": [{"id": "349", "q": "用 tar 命令把 /etc/hostname 打包成 /root/archive.tar（不压缩）", "c": ["tar -cvf /root/archive.tar /etc/hostname"], "k": [], "cmd": "tar"}, {"id": "350", "q": "用 tar 命令把 /etc/hostname 和 /etc/hosts 两个文件一起打包成 /root/multi.tar", "c": ["tar -cvf /root/multi.tar /etc/hostname /etc/hosts"], "k": [], "cmd": "tar"}, {"id": "351", "q": "用 tar 命令查看 /root/list.tar 包内包含哪些文件（该包已存在，不要重建）", "c": ["tar -tvf /root/list.tar"], "k": [], "cmd": "tar"}, {"id": "352", "q": "用 tar 命令把 /root/arc.tar 解包到当前目录（包已存在，只需解包）", "c": ["tar -xvf /root/arc.tar"], "k": [], "cmd": "tar"}, {"id": "353", "q": "用 tar 命令把 /etc/hostname 压缩打包成 /root/archive.tar.gz（gzip 压缩，一步完成）", "c": ["tar -czvf /root/archive.tar.gz /etc/hostname"], "k": [], "cmd": "tar"}, {"id": "354", "q": "用 tar 命令把 /root/arcz.tar.gz 解压到当前目录（包已存在，只需解压）", "c": ["tar -xzvf /root/arcz.tar.gz"], "k": [], "cmd": "tar"}, {"id": "359", "q": "把 /etc/hostname 压缩为 /root/host.zip", "c": ["zip /root/host.zip /etc/hostname"], "k": [], "cmd": "zip"}, {"id": "360", "q": "把 /etc/hostname 和 /etc/hosts 一起压缩为 /root/two.zip", "c": ["zip /root/two.zip /etc/hostname /etc/hosts"], "k": [], "cmd": "zip"}, {"id": "361", "q": "把目录 /root/ziptest 递归压缩为 /root/dir.zip（目录已存在）", "c": ["zip -r /root/dir.zip /root/ziptest"], "k": [], "cmd": "zip"}, {"id": "362", "q": "用 unzip 命令查看 /root/test.zip 压缩包里包含哪些文件（不解压，包已存在）", "c": ["unzip -l /root/test.zip"], "k": [], "cmd": "unzip"}, {"id": "363", "q": "用 unzip 命令把 /root/unzip_test.zip 解压到当前目录（包已存在，只需解压）", "c": ["unzip /root/unzip_test.zip"], "k": [], "cmd": "unzip"}, {"id": "364", "q": "把 /root/gztest.txt 压缩为 gz 格式（原文件已存在）", "c": ["gzip /root/gztest.txt"], "k": [], "cmd": "gzip"}, {"id": "365", "q": "递归压缩目录 /root/gzdir 下的所有文件为 gz 格式（目录已存在）", "c": ["gzip -r /root/gzdir"], "k": [], "cmd": "gzip"}, {"id": "366", "q": "用 gunzip 命令把 /root/gztest2.txt.gz 解压还原（包已存在，只需解压）", "c": ["gunzip /root/gztest2.txt.gz"], "k": [], "cmd": "gunzip"}]}, {"id": "u7", "name": "存储管理", "short": "存储管理", "num": "七", "items": [{"id": "151", "q": "查看系统磁盘分区信息", "c": ["fdisk -l"], "k": [], "cmd": "fdisk"}, {"id": "152", "q": "将 /dev/sdb1 格式化为 ext4 文件系统", "c": ["mkfs.ext4 /dev/sdb1"], "k": [], "cmd": "mkfs"}, {"id": "153", "q": "将 /dev/sdb1 挂载到 /mnt 目录（文件系统类型为 ext4）", "c": ["mount /dev/sdb1 /mnt"], "k": [], "cmd": "mount"}, {"id": "154", "q": "将已挂载到 /mnt 的设备卸载", "c": ["umount /mnt"], "k": [], "cmd": "umount"}, {"id": "155", "q": "查看各磁盘分区的使用情况", "c": ["df -h"], "k": [], "cmd": "df"}, {"id": "156", "q": "查看所有文件系统的使用情况（包括特殊文件系统）", "c": ["df -a"], "k": [], "cmd": "df"}, {"id": "157", "q": "查看各分区 inode 的使用情况", "c": ["df -i"], "k": [], "cmd": "df"}, {"id": "158", "q": "查看各分区使用的文件系统类型", "c": ["df -T"], "k": [], "cmd": "df"}, {"id": "159", "q": "统计 /root 目录占用空间大小", "c": ["du /root"], "k": [], "cmd": "du"}, {"id": "160", "q": "显示 /root 目录下所有文件和子目录的大小", "c": ["du -a /root"], "k": [], "cmd": "du"}, {"id": "161", "q": "以字节为单位只显示 /root 目录的总大小（需同时用 -s 汇总和 -b 字节两个选项）", "c": ["du -sb /root"], "k": [], "cmd": "du"}, {"id": "399", "q": "用 fdisk 交互方式在 /dev/sdb 上创建第 1 个主分区 /dev/sdb1，大小 20G，保存分区表", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "n"}, {"t": "in", "v": "p"}, {"t": "in", "v": "1"}, {"t": "in", "v": "+20G"}, {"t": "in", "v": "w"}], "cmd": "fdisk"}, {"id": "400", "q": "用 fdisk 交互方式在 /dev/sdb 上创建逻辑分区 /dev/sdb5，大小 10G，创建后保存分区表。", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "n"}, {"t": "in", "v": "e"}, {"t": "in", "v": "1"}, {"t": "in", "v": "+30G"}, {"t": "in", "v": "n"}, {"t": "in", "v": "l"}, {"t": "in", "v": "5"}, {"t": "in", "v": "+10G"}, {"t": "in", "v": "w"}], "cmd": "fdisk"}, {"id": "401", "q": "用 fdisk 交互方式在 /dev/sdb 上新建大小为 20G 的分区 /dev/sdb1，用 p 查看分区表确认后再保存退出", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "n"}, {"t": "in", "v": "p"}, {"t": "in", "v": "1"}, {"t": "in", "v": "+20G"}, {"t": "in", "v": "p"}, {"t": "in", "v": "w"}], "cmd": "fdisk"}, {"id": "402", "q": "用 fdisk 交互方式在 /dev/sdb 上创建大小为 2G 的分区，并把类型改为 swap，保存后 /dev/sdb1 应为 swap", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "n"}, {"t": "in", "v": "p"}, {"t": "in", "v": "1"}, {"t": "in", "v": "+2G"}, {"t": "in", "v": "t"}, {"t": "in", "v": "1"}, {"t": "in", "v": "82"}, {"t": "in", "v": "w"}], "cmd": "fdisk"}, {"id": "403", "q": "用 fdisk 交互方式在 /dev/sdb 上尝试新建一个 20G 分区后不保存直接退出，最终 /dev/sdb 上不应有任何分区", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "n"}, {"t": "in", "v": "p"}, {"t": "in", "v": "1"}, {"t": "in", "v": "+20G"}, {"t": "in", "v": "q"}], "cmd": "fdisk"}, {"id": "404", "q": "在 /dev/sdb 上创建两个分区：/dev/sdb1 大小 20G、/dev/sdb2 大小 10G，创建后保存分区表", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "n"}, {"t": "in", "v": "p"}, {"t": "in", "v": "1"}, {"t": "in", "v": "+20G"}, {"t": "in", "v": "n"}, {"t": "in", "v": "p"}, {"t": "in", "v": "2"}, {"t": "in", "v": "+10G"}, {"t": "in", "v": "w"}], "cmd": "fdisk"}, {"id": "405", "q": "用 fdisk 命令方式查看 /dev/sdb 的分区表（判分要求画面出现分区表表头）", "c": ["fdisk -l /dev/sdb"], "k": [], "cmd": "fdisk"}, {"id": "406", "q": "用 fdisk 的查看选项列出系统识别到的所有磁盘分区信息", "c": ["fdisk -l"], "k": [], "cmd": "fdisk"}, {"id": "407", "q": "用 mkfs.ext4 的方式把 /dev/sdb1 格式化为 ext4 文件系统", "c": ["mkfs.ext4 /dev/sdb1"], "k": [], "cmd": "mkfs"}, {"id": "408", "q": "用 mkfs 的 -t 选项把 /dev/sdb1 格式化为 xfs 文件系统（判分看分区文件系统类型）", "c": ["mkfs -t xfs /dev/sdb1"], "k": [], "cmd": "mkfs"}, {"id": "409", "q": "先创建大小为 20G 的 /dev/sdb1 分区，再将其格式化为 ext4（分多行执行任意命令，最终该分区大小 20G 且文件系统为 ext4）", "c": ["fdisk /dev/sdb", "mkfs.ext4 /dev/sdb1"], "k": [{"t": "in", "v": "n"}, {"t": "in", "v": "p"}, {"t": "in", "v": "1"}, {"t": "in", "v": "+20G"}, {"t": "in", "v": "w"}], "cmd": "mkfs"}, {"id": "410", "q": "查看系统当前已挂载的文件系统", "c": ["mount"], "k": [], "cmd": "mount"}, {"id": "411", "q": "先把 /dev/sdb1 格式化为 ext4，再挂载到 /mnt/c 目录", "c": ["mkfs.ext4 /dev/sdb1", "mkdir -p /mnt/c", "mount /dev/sdb1 /mnt/c"], "k": [], "cmd": "mount"}, {"id": "412", "q": "先把 /dev/sdb1 格式化为 ext4 并挂载到 /mnt/d（目录需先创建），再把 /mnt/d 卸载", "c": ["mkfs.ext4 /dev/sdb1", "mkdir -p /mnt/d", "mount /dev/sdb1 /mnt/d", "umount /mnt/d"], "k": [], "cmd": "umount"}, {"id": "462", "q": "用 fdisk 交互方式删除 /dev/sdb 上已有的第 1 个分区 /dev/sdb1，删除后保存分区表（最终该分区应不存在）。", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "d"}, {"t": "in", "v": "w"}], "cmd": "fdisk"}, {"id": "463", "q": "/dev/sdb 上已有 /dev/sdb1(20G) 和 /dev/sdb2(10G) 两个分区。用 fdisk 交互方式删除最后一个分区 /dev/sdb2，并保存分区表；/dev/sdb1 必须保留且仍为 20G", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "d"}, {"t": "in", "v": "w"}], "cmd": "fdisk"}]}, {"id": "u8", "name": "进程服务软件包", "short": "进程服务包", "num": "八", "items": [{"id": "27", "q": "查看当前正在运行的进程", "c": ["ps"], "k": [], "cmd": "ps"}, {"id": "28", "q": "查看系统中所有进程的详细信息", "c": ["ps aux"], "k": [], "cmd": "ps"}, {"id": "164", "q": "动态查看进程状态，实时显示进程状态", "c": ["top"], "k": [], "cmd": "top"}, {"id": "165", "q": "以树状结构显示进程间的父子关系", "c": ["pstree"], "k": [], "cmd": "pstree"}, {"id": "166", "q": "在进程列表中查找包含 \"ssh\" 关键字的进程，并同时显示进程名", "c": ["pgrep -l ssh"], "k": [], "cmd": "pgrep"}, {"id": "167", "q": "以较高优先级（nice 值 10）运行 sleep 60 秒", "c": ["nice -n 10 sleep 60"], "k": [], "cmd": "nice"}, {"id": "171", "q": "列出所有可用的信号名称", "c": ["kill -l"], "k": [], "cmd": "kill"}, {"id": "172", "q": "强制终止进程号为 1234 的进程", "c": ["kill -9 1234"], "k": [], "cmd": "kill"}, {"id": "173", "q": "终止所有名为 nginx 的进程", "c": ["killall nginx"], "k": [], "cmd": "killall"}, {"id": "174", "q": "启动 sshd 服务", "c": ["systemctl start sshd"], "k": [], "cmd": "systemctl"}, {"id": "175", "q": "停止 sshd 服务", "c": ["systemctl stop sshd"], "k": [], "cmd": "systemctl"}, {"id": "176", "q": "查看 sshd 服务的当前运行状态", "c": ["systemctl status sshd"], "k": [], "cmd": "systemctl"}, {"id": "177", "q": "设置 sshd 服务在系统启动时自动运行", "c": ["systemctl enable sshd"], "k": [], "cmd": "systemctl"}, {"id": "178", "q": "取消 sshd 服务的开机自启动", "c": ["systemctl disable sshd"], "k": [], "cmd": "systemctl"}, {"id": "179", "q": "重启 sshd 服务", "c": ["systemctl restart sshd"], "k": [], "cmd": "systemctl"}, {"id": "376", "q": "显示当前终端上的所有进程（包括其他用户启动的进程）", "c": ["ps a"], "k": [], "cmd": "ps"}, {"id": "377", "q": "以用户为中心的格式显示系统中的进程（USER/PID/%CPU/%MEM 等列）", "c": ["ps u"], "k": [], "cmd": "ps"}, {"id": "378", "q": "显示系统中所有进程，包括没有控制终端的进程", "c": ["ps xa"], "k": [], "cmd": "ps"}, {"id": "379", "q": "向进程 1234 发送默认的终止信号（TERM，信号 15）", "c": ["kill 1234"], "k": [], "cmd": "kill"}, {"id": "380", "q": "向进程 1234 明确发送信号 15（SIGTERM）", "c": ["kill -15 1234"], "k": [], "cmd": "kill"}, {"id": "381", "q": "用信号名 TERM 终止进程 1234", "c": ["kill -TERM 1234"], "k": [], "cmd": "kill"}, {"id": "382", "q": "用信号名 KILL 强制终止进程 1234", "c": ["kill -KILL 1234"], "k": [], "cmd": "kill"}, {"id": "385", "q": "一次向进程 1234 和 1500 发送默认终止信号", "c": ["kill 1234 1500"], "k": [], "cmd": "kill"}, {"id": "386", "q": "以用户格式显示当前终端上的所有进程", "c": ["ps au"], "k": [], "cmd": "ps"}, {"id": "387", "q": "以 STAT 格式显示所有进程，包括无终端进程", "c": ["ps ax"], "k": [], "cmd": "ps"}, {"id": "388", "q": "以用户格式显示所有进程", "c": ["ps ux"], "k": [], "cmd": "ps"}, {"id": "390", "q": "终止名为 sshd 的远程登录服务进程（任意命令均可，判分只看进程是否还在）", "c": ["killall sshd"], "k": [], "cmd": "killall"}, {"id": "391", "q": "终止名为 udev 的设备管理进程", "c": ["killall udev"], "k": [], "cmd": "killall"}, {"id": "392", "q": "用 PID 直接终止 crond 进程", "c": ["kill 1023"], "k": [], "cmd": "kill"}, {"id": "393", "q": "用信号 9（SIGKILL）强制终止 sshd 进程（必须用 -9，不能用 TERM 等其他信号）", "c": ["kill -9 890"], "k": [], "cmd": "kill"}, {"id": "394", "q": "终止 crond 和 sshd 两个进程（可分多行执行任意命令，两个进程都要消失）", "c": ["killall crond sshd"], "k": [], "cmd": "kill"}, {"id": "395", "q": "先查到 sshd 进程的 PID 再把该进程终止（分步执行，最终 sshd 必须不存在）", "c": ["pgrep sshd", "kill 890"], "k": [], "cmd": "pgrep"}, {"id": "396", "q": "先查看进程列表找到 crond 的 PID 并终止它（任意方式，最终 crond 必须不存在）", "c": ["ps -ef", "kill 1023"], "k": [], "cmd": "ps"}, {"id": "397", "q": "同时终止 crond、sshd、udev 三个进程（命令不限，三个进程都要消失）", "c": ["killall crond sshd udev"], "k": [], "cmd": "killall"}, {"id": "398", "q": "用 TERM 信号（信号 15）终止 PID 1023 的进程（必须用 TERM，不能用 -9 等其他信号）", "c": ["kill -TERM 1023"], "k": [], "cmd": "kill"}, {"id": "180", "q": "列出系统中已安装的所有 RPM 软件包", "c": ["rpm -qa"], "k": [], "cmd": "rpm"}, {"id": "181", "q": "查询系统中是否已安装 bash 软件包", "c": ["rpm -q bash"], "k": [], "cmd": "rpm"}, {"id": "182", "q": "是用命令rpm查看 bash 软件包的详细信息", "c": ["rpm -qi bash"], "k": [], "cmd": "rpm"}, {"id": "183", "q": "是用命令rpm查看 bash 软件包安装了哪些文件", "c": ["rpm -ql bash"], "k": [], "cmd": "rpm"}, {"id": "184", "q": "使用rpm卸载 vim-enhanced 软件包", "c": ["rpm -e vim-enhanced"], "k": [], "cmd": "rpm"}, {"id": "185", "q": "安装本地 RPM 包 /tmp/pkg.rpm", "c": ["rpm -ivh /tmp/pkg.rpm"], "k": [], "cmd": "rpm"}, {"id": "186", "q": "升级本地 RPM 包 /tmp/pkg.rpm", "c": ["rpm -Uvh /tmp/pkg.rpm"], "k": [], "cmd": "rpm"}, {"id": "187", "q": "安装 nginx 软件包", "c": ["yum install -y nginx"], "k": [], "cmd": "yum"}, {"id": "188", "q": "列出 yum 仓库中所有可用的软件包", "c": ["yum list"], "k": [], "cmd": "yum"}, {"id": "189", "q": "是用命令yum查看 bash 软件包的详细信息", "c": ["yum info bash"], "k": [], "cmd": "yum"}, {"id": "190", "q": "检查系统中已安装软件包是否有可用更新", "c": ["yum check-update"], "k": [], "cmd": "yum"}, {"id": "191", "q": "更新系统中所有可升级的软件包", "c": ["yum update -y"], "k": [], "cmd": "yum"}, {"id": "192", "q": "卸载 nginx 软件包", "c": ["yum remove -y nginx"], "k": [], "cmd": "yum"}, {"id": "193", "q": "清理 yum 下载的缓存文件", "c": ["yum clean all"], "k": [], "cmd": "yum"}, {"id": "484", "q": "用带文件名方式启动 vim 编辑 /root/vim_start.txt：终端应进入全屏编辑界面，底部状态行显示该文件名，最后不保存强制退出。（vim/vi 均可，绝对路径或相对路径均可）", "c": ["vim /root/vim_start.txt"], "k": [{"t": "vim", "v": ":"}, {"t": "vim", "v": "q!"}], "cmd": "vim"}, {"id": "485", "q": "用不带文件名方式启动 vi（只输入 vi）：终端应进入 VIM 全屏编辑界面并显示版本欢迎信息，随后退出。", "c": ["vi"], "k": [{"t": "vim", "v": ":"}, {"t": "vim", "v": "q!"}], "cmd": "vim"}, {"id": "486", "q": "用 vim 新建 /root/vim_create.txt，写入两行内容 first line 和 second line，保存并退出。", "c": ["vim /root/vim_create.txt"], "k": [{"t": "vim", "v": "i"}, {"t": "vim", "v": "first line"}, {"t": "vim", "v": "second line"}, {"t": "vim", "v": "Esc"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "wq"}], "cmd": "vim"}, {"id": "487", "q": "/root/vim_append.txt 原有一行 original。用 vim 打开后跳到文件末尾追加一行 appended，保存退出。", "c": ["vim /root/vim_append.txt"], "k": [{"t": "vim", "v": "G"}, {"t": "vim", "v": "i"}, {"t": "vim", "v": "appended"}, {"t": "vim", "v": "Esc"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "wq"}], "cmd": "vim"}, {"id": "488", "q": "用 vim 打开 /root/vim_open.txt，在当前行下方新开一行并写入 open-line，保存退出。", "c": ["vim /root/vim_open.txt"], "k": [{"t": "vim", "v": "G"}, {"t": "vim", "v": "o"}, {"t": "vim", "v": "open-line"}, {"t": "vim", "v": "Esc"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "wq"}], "cmd": "vim"}, {"id": "489", "q": "用 vim 新建 /root/vim_mode.txt，文件内容为hello,再返回命令模式，最后不保存强制退出。", "c": ["vim /root/vim_mode.txt"], "k": [{"t": "vim", "v": "i"}, {"t": "vim", "v": "hello"}, {"t": "vim", "v": "Esc"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "q!"}], "cmd": "vim"}, {"id": "490", "q": "用 vim 新建 /root/vim_wq.txt，写入内容 saved-by-w 后先保存但不退出，再退出编辑器。", "c": ["vim /root/vim_wq.txt"], "k": [{"t": "vim", "v": "i"}, {"t": "vim", "v": "saved-by-w"}, {"t": "vim", "v": "Esc"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "w"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "q"}], "cmd": "vim"}, {"id": "491", "q": "/root/vim_no_save.txt 原内容为 KEEP。用 vim 打开后随意修改，最后强制退出放弃所有修改，使文件内容保持不变。", "c": ["vim /root/vim_no_save.txt"], "k": [{"t": "vim", "v": "i"}, {"t": "vim", "v": "modified"}, {"t": "vim", "v": "Esc"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "q!"}], "cmd": "vim"}, {"id": "492", "q": "/root/vim_dd.txt 有三行：first、second、third。用 vim 打开后删除第一行，保存退出，使文件只保留 second 和 third。", "c": ["vim /root/vim_dd.txt"], "k": [{"t": "vim", "v": "dd"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "wq"}], "cmd": "vim"}, {"id": "493", "q": "/root/vim_replace.txt 原内容为 OLD。用 vim 打开后进入取代模式把该行改为 NEW，保存退出。", "c": ["vim /root/vim_replace.txt"], "k": [{"t": "vim", "v": "R"}, {"t": "vim", "v": "NEW"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "wq"}], "cmd": "vim"}]}, {"id": "u9", "name": "管道和重定向操作命令", "short": "管道重定向", "num": "九", "items": [{"id": "36", "q": "查找 /etc/passwd 中包含 root 的内容（使用管道）", "c": ["cat /etc/passwd | grep root"], "k": [], "cmd": "grep"}, {"id": "280", "q": "用 cat 把 /etc/hostname 和 /etc/hosts 两个文件的内容依次输出，并保存到 /root/hostinfo.txt。", "c": ["cat /etc/hostname /etc/hosts > /root/hostinfo.txt"], "k": [], "cmd": "cat"}, {"id": "282", "q": "把 /etc/passwd 的前 2 行内容保存到 /root/passwd_head.txt。", "c": ["head -n 2 /etc/passwd > /root/passwd_head.txt"], "k": [], "cmd": "head"}, {"id": "283", "q": "从第 3 行开始显示 /root/fruits.txt 直到文件末尾，并把这段内容保存到 /root/fruit_tail.txt（要求一条命令完成，不要手动输入内容）。", "c": ["tail -n +3 /root/fruits.txt > /root/fruit_tail.txt"], "k": [], "cmd": "tail"}, {"id": "284", "q": "只取出 /root/fruits.txt 的第 3 行，把结果保存到 /root/line3.txt（可用管道把 head 与 tail 组合起来）。", "c": ["head -n 3 /root/fruits.txt | tail -n 1 > /root/line3.txt"], "k": [], "cmd": "head"}, {"id": "288", "q": "统计 /root/fruits.txt 的字节数，并把统计结果保存到 /root/fruits_bytes.txt。", "c": ["wc -c /root/fruits.txt > /root/fruits_bytes.txt"], "k": [], "cmd": "wc"}, {"id": "293", "q": "在 /root/todo.txt 中查找包含“管道”的行，要求显示该行的行号，并把结果保存到 /root/todo_grep.txt。", "c": ["grep -n \"管道\" /root/todo.txt > /root/todo_grep.txt"], "k": [], "cmd": "grep"}, {"id": "294", "q": "在 /etc/passwd 中找出所有不含 nologin 的行（即拥有可登录 shell 的用户），并把结果保存到 /root/real_users.txt。", "c": ["grep -v nologin /etc/passwd > /root/real_users.txt"], "k": [], "cmd": "grep"}, {"id": "336", "q": "为 /root/sync.txt 创建硬链接 /root/sync_bak.txt，然后通过 sync_bak.txt 向文件追加一行 v2（用 echo 配合 >> 追加），要求查看 /root/sync.txt 时也能看到这一行——硬链接共享同一份数据。", "c": ["ln /root/sync.txt /root/sync_bak.txt", "echo v2 >> /root/sync_bak.txt", "cat /root/sync.txt"], "k": [], "cmd": "ln"}, {"id": "415", "q": "用管道统计 /etc/passwd 的行数（只输出一个数字）", "c": ["cat /etc/passwd | wc -l"], "k": [], "cmd": "wc"}, {"id": "416", "q": "用管道从 /etc/passwd 中筛出包含 root 的行，并把结果送给 wc 统计行数", "c": ["cat /etc/passwd | grep root | wc -l"], "k": [], "cmd": "grep"}, {"id": "417", "q": "用管道从 cat /etc/passwd 的输出中忽略大小写查找 ROOT（结果应仍匹配到 root 用户那一行）", "c": ["cat /etc/passwd | grep -i ROOT"], "k": [], "cmd": "grep"}, {"id": "418", "q": "用管道把 find 在 /etc 下查到的 .repo 文件交给 wc 统计文件个数（只输出一个数字）", "c": ["find /etc -name \"*.repo\" | wc -l"], "k": [], "cmd": "find"}, {"id": "419", "q": "查看一个不存在的目录 /no/dir，用错误重定向把命令的错误信息保存到 /root/err.txt（屏幕上不应显示错误信息）。", "c": ["ls /no/dir 2> /root/err.txt"], "k": [], "cmd": "ls"}, {"id": "420", "q": "日志文件 /root/err.log 中已有内容“=== 检查开始 ===”，查看不存在的目录 /no/dir，用错误重定向追加方式把错误信息追加到该文件末尾（不能覆盖原有内容）。", "c": ["ls /no/dir 2>> /root/err.log"], "k": [], "cmd": "ls"}, {"id": "421", "q": "文件 /root/plan.txt 中已有一行 apple，用输出重定向追加方式把一行 banana 追加到文件末尾（保留原有内容，不能用覆盖方式重写整个文件）。", "c": ["echo banana >> /root/plan.txt"], "k": [], "cmd": "echo"}, {"id": "422", "q": "文件 /root/etc-list.txt 中已有旧内容“old backup”，把 ls /etc 命令的显示结果追加到该文件末尾（原有内容不能丢失）。", "c": ["ls /etc >> /root/etc-list.txt"], "k": [], "cmd": "ls"}, {"id": "423", "q": "不小心把 ls 写成了 lss，系统会提示“命令未找到”。执行 lss，把错误信息保存到 /root/cmd-err.txt。", "c": ["lss 2> /root/cmd-err.txt"], "k": [], "cmd": "ls"}]}, {"id": "u10", "name": "shell操作", "short": "shell 操作", "num": "十", "items": [{"id": "424", "q": "分别用 SHELL 和 HOME 环境变量输出当前使用的 Shell 程序路径和用户主目录。", "c": ["echo $SHELL", "echo $HOME"], "k": [], "cmd": "echo"}, {"id": "425", "q": "定义本地变量 name，值为 zhangsan，然后在屏幕输出 name 的值。", "c": ["name=zhangsan", "echo $name"], "k": [], "cmd": "echo"}, {"id": "426", "q": "定义两个变量 name=zhangsan、age=20，用一条 echo 输出句子“My name is zhangsan 20”（两个变量嵌入同一句中）。", "c": ["name=zhangsan", "age=20", "echo \"My name is $name $age\""], "k": [], "cmd": "echo"}, {"id": "427", "q": "先定义变量 fruit 值为 apple 并输出，然后删除该变量，再输出 fruit 验证已为空值。", "c": ["fruit=apple", "echo $fruit", "unset fruit", "echo $fruit"], "k": [], "cmd": "unset"}, {"id": "428", "q": "用 export 定义环境变量 appspath，值为 /usr/local，然后输出 appspath。", "c": ["export appspath=/usr/local", "echo $appspath"], "k": [], "cmd": "export"}, {"id": "429", "q": "用 export 定义环境变量 CITY，值为 shanghai，然后执行 env 查看，确认环境变量列表中出现了 CITY=shanghai。", "c": ["export CITY=shanghai", "env"], "k": [], "cmd": "export"}, {"id": "430", "q": "先输出可执行文件的搜索路径，再把新路径 /root/aa 追加到环境变量PATH中，最后再次查看确认PATH末尾多出了 :/root/aa。", "c": ["echo $PATH", "PATH=$PATH:/root/aa", "echo $PATH"], "k": [], "cmd": "echo"}, {"id": "431", "q": "切换到 /etc 目录，然后输出环境变量 PWD 验证当前目录，再输出环境变量 OLDPWD 验证它记录的是切换前的工作目录 /root。", "c": ["cd /etc", "echo $PWD", "echo $OLDPWD"], "k": [], "cmd": "cd"}, {"id": "434", "q": "用命令替换 $() 把 hostname 的执行结果嵌入到一句输出中，输出应显示“主机名: localhost”。", "c": ["echo \"主机名: $(hostname)\""], "k": [], "cmd": "echo"}, {"id": "435", "q": "用反引号实现命令替换：执行 echo 显示命令 cat /root/fruits.txt | wc -l 的执行结果  输出的内容为：行数5。", "c": ["echo 行数`cat /root/fruits.txt | wc -l`"], "k": [], "cmd": "echo"}, {"id": "436", "q": "单引号会屏蔽元字符功能：定义 NUM=100 后，执行 echo 命令验证单引号是否会屏蔽元字符$。", "c": ["NUM=100", "echo '$NUM'"], "k": [], "cmd": "echo"}, {"id": "437", "q": "双引号不会屏蔽元字符功能：定义 NUM=100 后，执行 echo 命令验证双引号是否会屏蔽元字符$。", "c": ["NUM=100", "echo \"$NUM\""], "k": [], "cmd": "echo"}, {"id": "438", "q": "列出 /etc 目录下所有以 .conf 结尾的文件。", "c": ["ls /etc/*.conf"], "k": [], "cmd": "ls"}, {"id": "439", "q": "列出 /etc 下以 passw 开头、共 6 个字符的文件。", "c": ["ls /etc/passw?"], "k": [], "cmd": "ls"}, {"id": "440", "q": "列出 /etc 下第一个字符不是 a、且以 .conf 结尾的文件。", "c": ["ls /etc/[!a]*.conf"], "k": [], "cmd": "ls"}, {"id": "441", "q": "用“;”连接符顺序执行多条命令：一条命令里先切换到 /etc，再显示当前目录。", "c": ["cd /etc; pwd"], "k": [], "cmd": "cd"}, {"id": "442", "q": "用“&&”连接符实现逻辑与：一条命令里先创建 /root/mydir 目录，成功后立即切换到该目录并执行 pwd 确认。", "c": ["mkdir -p /root/mydir && cd /root/mydir && pwd"], "k": [], "cmd": "mkdir"}, {"id": "443", "q": "用“||”连接符实现逻辑或：一条命令里尝试切换到不存在的目录 /root/fallback，失败后立即创建 /root/fallback 目录。", "c": ["cd /root/fallback || mkdir /root/fallback"], "k": [], "cmd": "mkdir"}, {"id": "444", "q": "分别用 USER 和 HOME 环境变量输出当前用户名和当前用户主目录。", "c": ["echo $USER", "echo $HOME"], "k": [], "cmd": "echo"}, {"id": "445", "q": "定义本地变量 user，值为 lisi，然后在屏幕输出 user 的值。", "c": ["user=lisi", "echo $user"], "k": [], "cmd": "echo"}, {"id": "446", "q": "定义两个变量 user=lisi、score=88，用一条 echo 输出句子“My name is lisi 88”（两个变量嵌入同一句中）。", "c": ["user=lisi", "score=88", "echo \"My name is $user $score\""], "k": [], "cmd": "echo"}, {"id": "447", "q": "先定义变量 color 值为 blue 并输出，然后删除该变量，再输出 color 验证已为空值。", "c": ["color=blue", "echo $color", "unset color", "echo $color"], "k": [], "cmd": "unset"}, {"id": "448", "q": "用 export 定义环境变量 libdir，值为 /opt/app，然后输出 libdir。", "c": ["export libdir=/opt/app", "echo $libdir"], "k": [], "cmd": "export"}, {"id": "449", "q": "用 export 定义环境变量 DEPT，值为 beijing，然后执行 env 查看，确认环境变量列表中出现了 DEPT=beijing。", "c": ["export DEPT=beijing", "env"], "k": [], "cmd": "export"}, {"id": "450", "q": "先输出可执行文件的搜索路径，再把新路径 /root/bb 追加到环境变量PATH中，最后再次查看确认PATH末尾多出了 :/root/bb。", "c": ["echo $PATH", "PATH=$PATH:/root/bb", "echo $PATH"], "k": [], "cmd": "echo"}, {"id": "451", "q": "切换到 /var 目录，然后输出环境变量 PWD 验证当前目录，再输出环境变量 OLDPWD 验证它记录的是切换前的工作目录 /root。", "c": ["cd /var", "echo $PWD", "echo $OLDPWD"], "k": [], "cmd": "cd"}, {"id": "452", "q": "用命令替换 $() 把 whoami 的执行结果嵌入到一句输出中，输出应显示“当前用户: root”。", "c": ["echo \"当前用户: $(whoami)\""], "k": [], "cmd": "echo"}, {"id": "453", "q": "用反引号实现命令替换：执行 echo 显示命令 cat /root/hello.sh | wc -l 的执行结果  输出的内容为：行数3。", "c": ["echo 行数`cat /root/hello.sh | wc -l`"], "k": [], "cmd": "echo"}, {"id": "454", "q": "单引号会屏蔽元字符功能：定义 COUNT=200 后，执行 echo 命令验证单引号是否会屏蔽元字符$。", "c": ["COUNT=200", "echo '$COUNT'"], "k": [], "cmd": "echo"}, {"id": "455", "q": "双引号不会屏蔽元字符功能：定义 COUNT=200 后，执行 echo 命令验证双引号是否会屏蔽元字符$。", "c": ["COUNT=200", "echo \"$COUNT\""], "k": [], "cmd": "echo"}, {"id": "456", "q": "列出 /etc/yum.repos.d 目录下所有以 .repo 结尾的文件。", "c": ["ls /etc/yum.repos.d/*.repo"], "k": [], "cmd": "ls"}, {"id": "457", "q": "列出 /etc 下以 grou 开头、共 5 个字符的文件。", "c": ["ls /etc/grou?"], "k": [], "cmd": "ls"}, {"id": "458", "q": "列出 /etc/yum.repos.d 目录下第一个字符不是 C、且以 .repo 结尾的文件。", "c": ["ls /etc/yum.repos.d/[!C]*.repo"], "k": [], "cmd": "ls"}, {"id": "459", "q": "用“;”连接符顺序执行多条命令：一条命令里先切换到 /var，再显示当前目录。", "c": ["cd /var; pwd"], "k": [], "cmd": "cd"}, {"id": "460", "q": "用“&&”连接符实现逻辑与：一条命令里先创建 /root/webdir 目录，成功后立即切换到该目录并执行 pwd 确认。", "c": ["mkdir -p /root/webdir && cd /root/webdir && pwd"], "k": [], "cmd": "mkdir"}, {"id": "461", "q": "用“||”连接符实现逻辑或：一条命令里尝试切换到不存在的目录 /root/rescue，失败后立即创建 /root/rescue 目录。", "c": ["cd /root/rescue || mkdir /root/rescue"], "k": [], "cmd": "mkdir"}]}, {"id": "u11", "name": "易错题", "short": "易错题", "num": "十一", "items": [{"id": "378", "q": "显示系统中所有进程，包括没有控制终端的进程", "c": ["ps xa"], "k": [], "cmd": "ps"}, {"id": "388", "q": "以用户格式显示所有进程", "c": ["ps ux"], "k": [], "cmd": "ps"}, {"id": "453", "q": "用反引号实现命令替换：执行 echo 显示命令 cat /root/hello.sh | wc -l 的执行结果  输出的内容为：行数3。", "c": ["echo 行数`cat /root/hello.sh | wc -l`"], "k": [], "cmd": "echo"}, {"id": "160", "q": "显示 /root 目录下所有文件和子目录的大小", "c": ["du -a /root"], "k": [], "cmd": "du"}, {"id": "236", "q": "先把当前主组临时切换到 g44，再恢复原来的主组，并用 id 验证", "c": ["newgrp g44", "newgrp -", "id"], "k": [], "cmd": "newgrp"}, {"id": "164", "q": "动态查看进程状态，实时显示进程状态", "c": ["top"], "k": [], "cmd": "top"}, {"id": "435", "q": "用反引号实现命令替换：执行 echo 显示命令 cat /root/fruits.txt | wc -l 的执行结果  输出的内容为：行数5。", "c": ["echo 行数`cat /root/fruits.txt | wc -l`"], "k": [], "cmd": "echo"}, {"id": "400", "q": "用 fdisk 交互方式在 /dev/sdb 上创建逻辑分区 /dev/sdb5，大小 10G，创建后保存分区表。", "c": ["fdisk /dev/sdb"], "k": [{"t": "in", "v": "n"}, {"t": "in", "v": "e"}, {"t": "in", "v": "1"}, {"t": "in", "v": "+30G"}, {"t": "in", "v": "n"}, {"t": "in", "v": "l"}, {"t": "in", "v": "5"}, {"t": "in", "v": "+10G"}, {"t": "in", "v": "w"}], "cmd": "fdisk"}, {"id": "72", "q": "将用户 examuser21 的附属组设置为 examgrp6 ", "c": ["gpasswd -a examuser21 examgrp6"], "k": [], "cmd": "gpasswd"}, {"id": "159", "q": "统计 /root 目录占用空间大小", "c": ["du /root"], "k": [], "cmd": "du"}, {"id": "348", "q": "为 /root/tmpfile.txt 创建硬链接 /root/tmpfile_h.txt，确认两个文件的连接数都是 2，然后把两个文件名都删除——只有连接数减到 0，文件的数据才会真正被回收。", "c": ["ln /root/tmpfile.txt /root/tmpfile_h.txt", "ls -l /root/tmpfile.txt /root/tmpfile_h.txt", "rm /root/tmpfile.txt /root/tmpfile_h.txt"], "k": [], "cmd": "rm"}, {"id": "107", "q": "查看文件/etc/passwd最后50字节", "c": ["tail -c 50 /etc/passwd"], "k": [], "cmd": "tail"}, {"id": "203", "q": "创建组 g09（GID 为 2000），再创建用户 examu09，指定 UID 为 2000、主组为 g09", "c": ["groupadd -g 2000 g09", "useradd -u 2000 -g g09 examu09"], "k": [], "cmd": "useradd"}, {"id": "450", "q": "先输出可执行文件的搜索路径，再把新路径 /root/bb 追加到环境变量PATH中，最后再次查看确认PATH末尾多出了 :/root/bb。", "c": ["echo $PATH", "PATH=$PATH:/root/bb", "echo $PATH"], "k": [], "cmd": "echo"}, {"id": "493", "q": "/root/vim_replace.txt 原内容为 OLD。用 vim 打开后进入取代模式把该行改为 NEW，保存退出。", "c": ["vim /root/vim_replace.txt"], "k": [{"t": "vim", "v": "R"}, {"t": "vim", "v": "NEW"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "wq"}], "cmd": "vim"}, {"id": "490", "q": "用 vim 新建 /root/vim_wq.txt，写入内容 saved-by-w 后先保存但不退出，再退出编辑器。", "c": ["vim /root/vim_wq.txt"], "k": [{"t": "vim", "v": "i"}, {"t": "vim", "v": "saved-by-w"}, {"t": "vim", "v": "Esc"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "w"}, {"t": "vim", "v": ":"}, {"t": "vim", "v": "q"}], "cmd": "vim"}, {"id": "55", "q": "先设置用户 examuser13 的密码，密码任意。使用 passwd 删除用户 examuser13 的密码, 然后 passwd -S 查状态", "c": ["passwd examuser13", "passwd -d examuser13", "passwd -S examuser13"], "k": [{"t": "in", "v": "123"}, {"t": "in", "v": "123"}], "cmd": "passwd"}, {"id": "302", "q": "用数字表示法把 /root/a711.txt 设置为：所有者可读写执行，其他用户只能执行（能运行但读不到内容、也改不了）。", "c": ["chmod 711 /root/a711.txt"], "k": [], "cmd": "chmod"}, {"id": "377", "q": "以用户为中心的格式显示系统中的进程（USER/PID/%CPU/%MEM 等列）", "c": ["ps u"], "k": [], "cmd": "ps"}, {"id": "412", "q": "先把 /dev/sdb1 格式化为 ext4 并挂载到 /mnt/d（目录需先创建），再把 /mnt/d 卸载", "c": ["mkfs.ext4 /dev/sdb1", "mkdir -p /mnt/d", "mount /dev/sdb1 /mnt/d", "umount /mnt/d"], "k": [], "cmd": "umount"}, {"id": "387", "q": "以 STAT 格式显示所有进程，包括无终端进程", "c": ["ps ax"], "k": [], "cmd": "ps"}, {"id": "216", "q": "把用户 examu23 的密码设为 Abc@1234，并用 passwd -S 确认状态为 PS", "c": ["echo \"Abc@1234\" | passwd --stdin examu23", "passwd -S examu23"], "k": [], "cmd": "passwd"}, {"id": "386", "q": "以用户格式显示当前终端上的所有进程", "c": ["ps au"], "k": [], "cmd": "ps"}, {"id": "392", "q": "用 PID 直接终止 crond 进程", "c": ["kill 1023"], "k": [], "cmd": "kill"}, {"id": "206", "q": "创建用户 examu12（不指定主组），验证系统自动创建了同名组 examu12", "c": ["useradd examu12", "grep examu12 /etc/group"], "k": [], "cmd": "useradd"}, {"id": "430", "q": "先输出可执行文件的搜索路径，再把新路径 /root/aa 追加到环境变量PATH中，最后再次查看确认PATH末尾多出了 :/root/aa。", "c": ["echo $PATH", "PATH=$PATH:/root/aa", "echo $PATH"], "k": [], "cmd": "echo"}, {"id": "458", "q": "列出 /etc/yum.repos.d 目录下第一个字符不是 C、且以 .repo 结尾的文件。", "c": ["ls /etc/yum.repos.d/[!C]*.repo"], "k": [], "cmd": "ls"}, {"id": "105", "q": "查看/etc/passwd前 100 字节", "c": ["head -c 100 /etc/passwd"], "k": [], "cmd": "head"}, {"id": "202", "q": "创建组 g08a 和 g08b，创建用户 examu08 同时加入这两个附加组", "c": ["groupadd g08a", "groupadd g08b", "useradd -G g08a,g08b examu08"], "k": [], "cmd": "useradd"}, {"id": "116", "q": "快速查找passwd文件的路径", "c": ["locate passwd"], "k": [], "cmd": "locate"}, {"id": "434", "q": "用命令替换 $() 把 hostname 的执行结果嵌入到一句输出中，输出应显示“主机名: localhost”。", "c": ["echo \"主机名: $(hostname)\""], "k": [], "cmd": "echo"}, {"id": "376", "q": "显示当前终端上的所有进程（包括其他用户启动的进程）", "c": ["ps a"], "k": [], "cmd": "ps"}, {"id": "452", "q": "用命令替换 $() 把 whoami 的执行结果嵌入到一句输出中，输出应显示“当前用户: root”。", "c": ["echo \"当前用户: $(whoami)\""], "k": [], "cmd": "echo"}, {"id": "416", "q": "用管道从 /etc/passwd 中筛出包含 root 的行，并把结果送给 wc 统计行数", "c": ["cat /etc/passwd | grep root | wc -l"], "k": [], "cmd": "grep"}, {"id": "234", "q": "把用户 examu42a 和 examu42b 一次都加入组 g42", "c": ["gpasswd -M examu42a,examu42b g42"], "k": [], "cmd": "gpasswd"}]}], "total": 448};
-const data_total = DATA.total || DATA.units.reduce((n,u)=>n+u.items.length,0);
-const KEY = 'linux-unit-mastered-v1';
-const SKEY = 'linux-unit-ui-v1';
-let mastered = {};
-try { mastered = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { mastered = {}; }
-let ui = {};
-try { ui = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch(e) { ui = {}; }
-
-const state = {
-  unit: ui.unit || 'u1',
-  mode: ui.mode || 'show',
-  theme: ui.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-};
-const $ = s => document.querySelector(s);
-const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-
-if (state.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
-
-function saveUI(){ try { localStorage.setItem(SKEY, JSON.stringify(state)); } catch(e){} }
-function saveMastered(){ try { localStorage.setItem(KEY, JSON.stringify(mastered)); } catch(e){} }
-
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 1400);
-}
-
-function copyText(txt){
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(()=>toast('已复制：' + txt)).catch(()=>fallbackCopy(txt));
-  } else fallbackCopy(txt);
-}
-function fallbackCopy(txt){
-  const ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); toast('已复制：' + txt); } catch(e) { toast('复制失败，请长按选择'); }
-  document.body.removeChild(ta);
-}
-
-function unitById(id){ return DATA.units.find(u => u.id === id) || DATA.units[0]; }
-function allItems(){ return DATA.units.flatMap(u => u.items); }
-function uniqueIds(){ return new Set(allItems().map(x => x.id)); }
-function unitDone(u){ return u.items.every(it => mastered[it.id]); }
-
-function renderChips(){
-  const box = $('#chips'); box.innerHTML = '';
-  DATA.units.forEach(u => {
-    const c = el('button', 'chip' + (u.id === state.unit ? ' active' : '') + (unitDone(u) ? ' done' : ''));
-    c.appendChild(el('span', 'dot'));
-    c.appendChild(el('b', null, u.num + ' ' + u.short));
-    c.appendChild(el('span', null, String(u.items.length)));
-    c.onclick = () => { state.unit = u.id; saveUI(); render(); };
-    box.appendChild(c);
-  });
-  const act = box.querySelector('.chip.active');
-  if (act) { box.scrollLeft = Math.max(0, act.offsetLeft - (box.clientWidth - act.offsetWidth) / 2); }
-}
-
-function answerNode(it){
-  const wrap = el('div', 'answer' + (state.mode === 'quiz' ? ' hidden' : ''));
-  if (it.c && it.c.length) {
-    it.c.forEach(cmd => {
-      const row = el('div', 'cmdrow');
-      row.appendChild(el('code', 'cmd', cmd));
-      const b = el('button', 'copy', '复制');
-      b.onclick = (e) => { e.stopPropagation(); copyText(cmd); };
-      row.appendChild(b);
-      wrap.appendChild(row);
-    });
-  }
-  if (it.k && it.k.length) {
-    const kbox = el('div', 'keys');
-    kbox.appendChild(el('span', 'lbl', it.k[0].t === 'vim' ? '按键' : '交互输入'));
-    const seq = el('span', 'seq');
-    seq.textContent = it.k.map(x => x.v).join(' → ');
-    kbox.appendChild(seq);
-    wrap.appendChild(kbox);
-  }
-  if (!it.c.length && !it.k.length) wrap.appendChild(el('div', 'keys', '（无答案）'));
-  return wrap;
-}
-
-function render(){
-  const list = $('#list'); list.innerHTML = '';
-  const q = ($('#search').value || '').trim().toLowerCase();
-  const u = unitById(state.unit);
-
-  // search across all units if keyword present
-  let pool, titleText, countText;
-  if (q) {
-    pool = [];
-    DATA.units.forEach(un => un.items.forEach(it => {
-      const hay = (it.q + ' ' + it.c.join(' ') + ' ' + it.k.map(k=>k.v).join(' ')).toLowerCase();
-      if (hay.includes(q)) pool.push({it, un});
-    }));
-    titleText = '搜索结果';
-    countText = '匹配 ' + pool.length + ' 题';
-  } else {
-    pool = u.items.map(it => ({it, un: u}));
-    titleText = u.num + '、' + u.name;
-    countText = '共 ' + u.items.length + ' 题';
-  }
-
-  const head = el('div', 'unithead');
-  head.appendChild(el('h1', null, titleText));
-  head.appendChild(el('span', null, countText));
-  list.appendChild(head);
-
-  // progress for current view
-  const ids = q ? pool.map(p => p.it.id) : u.items.map(x => x.id);
-  const done = ids.filter(id => mastered[id]).length;
-  const pw = el('div', 'progresswrap');
-  const bar = el('div', 'bar'); const fill = el('i'); fill.style.width = (ids.length ? (done / ids.length * 100) : 0) + '%';
-  bar.appendChild(fill); pw.appendChild(bar);
-  pw.appendChild(el('span', 'pct', done + ' / ' + ids.length));
-  if (!q) list.appendChild(pw);
-
-  if (!pool.length) {
-    list.appendChild(el('div', 'empty', q ? '没有找到匹配的题目，换个关键词试试' : '这个单元暂无题目'));
-  }
-
-  pool.forEach((p, idx) => {
-    const it = p.it, un = p.un;
-    const card = el('div', 'card' + (mastered[it.id] ? ' mastered' : ''));
-    card.dataset.id = it.id;
-
-    const h = el('div', 'qhead');
-    h.appendChild(el('div', 'qnum', String(idx + 1)));
-    h.appendChild(el('div', 'qtext', it.q));
-    const mark = el('button', 'mark', mastered[it.id] ? '✓' : '○');
-    mark.title = '标记为已掌握';
-    mark.onclick = (e) => {
-      e.stopPropagation();
-      if (mastered[it.id]) delete mastered[it.id]; else mastered[it.id] = 1;
-      saveMastered(); render();
-    };
-    h.appendChild(mark);
-    card.appendChild(h);
-
-    const meta = el('div', 'qmeta');
-    if (q) meta.appendChild(el('span', 'tag', un.num + ' ' + un.name));
-    if (it.cmd) meta.appendChild(el('span', 'tag', it.cmd));
-    card.appendChild(meta);
-
-    const ans = answerNode(it);
-    card.appendChild(ans);
-    if (state.mode === 'quiz') {
-      const btn = el('button', 'showbtn', '显示答案');
-      btn.onclick = (e) => { e.stopPropagation(); ans.classList.toggle('hidden'); btn.textContent = ans.classList.contains('hidden') ? '显示答案' : '收起答案'; };
-      card.appendChild(btn);
-    }
-    list.appendChild(card);
-  });
-
-  // chips + counts
-  renderChips();
-  const uniq = uniqueIds();
-  const doneAll = [...uniq].filter(id => mastered[id]).length;
-  $('#sub').textContent = '共 ' + DATA.units.length + ' 个单元 · ' + uniq.size + ' 道不重复题目 · 已掌握 ' + doneAll;
-  $('#footInfo').innerHTML = '已掌握 <b>' + doneAll + '</b> / ' + uniq.size + ' · 点题目右上角 □ 标记掌握';
-  updateModeButtons();
-}
-
-function updateModeButtons(){
-  $('#modeShow').classList.toggle('active', state.mode === 'show');
-  $('#modeQuiz').classList.toggle('active', state.mode === 'quiz');
-}
-
-$('#modeShow').onclick = () => { state.mode = 'show'; saveUI(); render(); };
-$('#modeQuiz').onclick = () => { state.mode = 'quiz'; saveUI(); render(); };
-$('#search').addEventListener('input', () => { render(); });
-$('#themeBtn').onclick = () => {
-  state.theme = state.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', state.theme === 'light' ? 'light' : '');
-  saveUI();
-};
-$('#resetBtn').onclick = () => {
-  if (confirm('确定要清空所有「已掌握」标记吗？')) {
-    mastered = {}; saveMastered(); render(); toast('进度已重置');
-  }
-};
-render();
+(function(){
+  var theme = localStorage.getItem('study-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  if (theme === 'light') document.documentElement.setAttribute('data-theme','light');
+  var btn = document.getElementById('themeBtn');
+  if (btn) btn.onclick = function(){
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    var next = cur === 'light' ? 'dark' : 'light';
+    if (next === 'light') document.documentElement.setAttribute('data-theme','light');
+    else document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('study-theme', next);
+  };
+})();
 </script>
+
 </body>
 </html>
