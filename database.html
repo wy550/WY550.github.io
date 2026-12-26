@@ -85,6 +85,33 @@ details.qa .ans ul{margin:4px 0;padding-left:20px}
 .crumb{display:inline-flex;align-items:center;gap:6px;color:var(--fg2);font-size:12.5px;text-decoration:none;margin-bottom:6px}
 .crumb:hover{color:var(--acc)}
 .foot{margin:24px 4px 8px;color:var(--fg2);font-size:12px;text-align:center}
+/* ---- polish ---- */
+body{background:radial-gradient(900px 420px at 50% -140px,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+header{border-bottom:1px solid var(--line);box-shadow:0 10px 30px -26px rgba(0,0,0,.8)}
+html[data-theme="light"] header{box-shadow:0 10px 30px -28px rgba(16,24,40,.35)}
+.title{letter-spacing:.3px}
+.kcard{box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 30px -26px rgba(0,0,0,.7);border-radius:16px;
+  padding:14px 15px;transition:border-color .15s}
+html[data-theme="light"] .kcard{box-shadow:0 1px 2px rgba(16,24,40,.04),0 14px 30px -26px rgba(16,24,40,.28)}
+.kcard:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.sechead h2{position:relative;padding-left:12px}
+.sechead h2::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:4px;height:17px;border-radius:3px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.sechead .cnt{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.kcard h3{display:flex;align-items:center;gap:8px;letter-spacing:.2px}
+.kcard h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);flex:0 0 auto}
+details.qa{border-radius:12px;transition:border-color .15s,background .15s}
+details.qa[open]{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--card)}
+details.qa summary{font-size:14.5px;line-height:1.6}
+.codewrap pre{border-radius:12px}
+.codewrap .copy{transition:.15s}
+.codewrap .copy:hover{color:var(--acc);border-color:var(--acc)}
+.tblwrap table{border-radius:10px}
+.chip{transition:.15s}
+.chip:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc)}
+.chip.active{box-shadow:0 6px 16px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
+.iconbtn{transition:.15s}
+.iconbtn:hover{border-color:var(--acc);color:var(--acc)}
 </style>
 </head>
 <body>
