@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>编程基础题库 · 练习</title>
+<style>
+:root{
+  --bg:#11131a; --bg2:#181b24; --card:#1d2130; --line:#2b3245;
+  --fg:#e6e9f2; --fg2:#9aa3b8; --acc:#5eead4; --acc2:#38bdf8;
+  --ok:#34d399; --warn:#fbbf24; --pink:#f472b6; --radius:14px;
+  --codebg:#0d1017; --codefg:#a7f3d0;
+}
+html[data-theme="light"]{
+  --bg:#f3f5f9; --bg2:#ffffff; --card:#ffffff; --line:#dfe4ee;
+  --fg:#131722; --fg2:#5b6478; --acc:#0f766e; --acc2:#0369a1;
+  --ok:#047857; --warn:#b45309; --pink:#be185d;
+  --codebg:#f0f7f6; --codefg:#0b5d54;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:15.5px;line-height:1.75;padding-bottom:40px;-webkit-text-size-adjust:100%;
+}
+header{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);padding:10px 14px 9px;
+}
+.tbar{display:flex;align-items:center;gap:10px}
+.title{font-size:17px;font-weight:800;flex:1;letter-spacing:.2px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--fg);
+  width:38px;height:38px;border-radius:11px;font-size:17px;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.sub{font-size:12px;color:var(--fg2);margin-top:2px}
+.searchwrap{margin-top:9px;position:relative}
+.searchwrap input{width:100%;border:1px solid var(--line);background:var(--bg2);color:var(--fg);
+  border-radius:12px;padding:11px 38px 11px 13px;font-size:15px;outline:none}
+.searchwrap input:focus{border-color:var(--acc)}
+.searchwrap .sicon{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--fg2)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--fg2);
+  padding:8px 13px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.active{background:var(--acc);border-color:var(--acc);color:#04211c;font-weight:700}
+html[data-theme="light"] .chip.active{color:#fff}
+main{padding:14px 12px 10px;max-width:860px;margin:0 auto}
+.sec{margin-bottom:26px;scroll-margin-top:170px}
+.sechead{display:flex;align-items:baseline;gap:10px;margin:4px 4px 10px}
+.sechead h2{font-size:18px;margin:0;font-weight:800}
+.sechead .cnt{font-size:12.5px;color:var(--fg2)}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px;margin-bottom:11px;overflow-wrap:anywhere}
+.kcard h3{font-size:15.5px;margin:2px 0 8px;font-weight:800}
+.kcard p{margin:6px 0}
+.kcard ul,.kcard ol{margin:6px 0;padding-left:22px}
+.kcard li{margin:3px 0}
+code{font-family:Consolas,Menlo,"Courier New",monospace;font-size:.92em}
+p code,li code,td code,summary code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--acc)}
+html[data-theme="light"] p code,html[data-theme="light"] li code,html[data-theme="light"] td code{color:var(--acc)}
+.codewrap{position:relative;margin:8px 0}
+.codewrap pre{margin:0;background:var(--codebg);border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;overflow-x:auto;font-size:13px;line-height:1.55;color:var(--codefg)}
+.codewrap pre code{white-space:pre;background:none;border:none;padding:0;color:inherit;font-size:13px}
+.codewrap .copy{position:absolute;right:7px;top:7px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--fg2);border-radius:8px;padding:5px 8px;font-size:11.5px;cursor:pointer;opacity:.9}
+.tblwrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:700;white-space:nowrap}
+.note{margin:9px 0;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card));
+  border-radius:8px;padding:9px 11px;font-size:14px}
+.note b{color:var(--warn)}
+details.qa{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:8px 0;background:var(--bg2)}
+details.qa summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"▸ ";color:var(--acc)}
+details.qa[open] summary::before{content:"▾ "}
+details.qa .ans{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:14.5px}
+details.qa .ans p{margin:5px 0}
+details.qa .ans ul{margin:4px 0;padding-left:20px}
+.crumb{display:inline-flex;align-items:center;gap:6px;color:var(--fg2);font-size:12.5px;text-decoration:none;margin-bottom:6px}
+.crumb:hover{color:var(--acc)}
+.foot{margin:24px 4px 8px;color:var(--fg2);font-size:12px;text-align:center}
+/* ---- polish ---- */
+body{background:radial-gradient(900px 420px at 50% -140px,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+header{border-bottom:1px solid var(--line);box-shadow:0 10px 30px -26px rgba(0,0,0,.8)}
+html[data-theme="light"] header{box-shadow:0 10px 30px -28px rgba(16,24,40,.35)}
+.title{letter-spacing:.3px}
+.kcard{box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 30px -26px rgba(0,0,0,.7);border-radius:16px;
+  padding:14px 15px;transition:border-color .15s}
+html[data-theme="light"] .kcard{box-shadow:0 1px 2px rgba(16,24,40,.04),0 14px 30px -26px rgba(16,24,40,.28)}
+.kcard:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.sechead h2{position:relative;padding-left:12px}
+.sechead h2::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:4px;height:17px;border-radius:3px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.sechead .cnt{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.kcard h3{display:flex;align-items:center;gap:8px;letter-spacing:.2px}
+.kcard h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);flex:0 0 auto}
+details.qa{border-radius:12px;transition:border-color .15s,background .15s}
+details.qa[open]{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--card)}
+details.qa summary{font-size:14.5px;line-height:1.6}
+.codewrap pre{border-radius:12px}
+.codewrap .copy{transition:.15s}
+.codewrap .copy:hover{color:var(--acc);border-color:var(--acc)}
+.tblwrap table{border-radius:10px}
+.chip{transition:.15s}
+.chip:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc)}
+.chip.active{box-shadow:0 6px 16px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
+.iconbtn{transition:.15s}
+.iconbtn:hover{border-color:var(--acc);color:var(--acc)}
+.banklink{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;
+  background:color-mix(in srgb,var(--acc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));
+  border-radius:14px;padding:12px 14px;margin:0 0 14px;color:var(--fg)}
+.banklink b{display:block;font-size:14.5px;line-height:1.5}
+.banklink span{font-size:12.5px;color:var(--fg2)}
+.banklink em{font-style:normal;color:var(--acc);font-weight:700;font-size:13px;white-space:nowrap}
+
+.statbar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;
+  color:var(--fg2);margin:2px 4px 12px}
+.onlyw{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.onlyw input{accent-color:var(--acc);width:15px;height:15px}
+.qmeta{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--fg2)}
+.badge{border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+.b-single{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.b-multi{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.b-judge{color:var(--acc2);border-color:color-mix(in srgb,var(--acc2) 45%,var(--line))}
+.b-scope{color:var(--pink);border-color:color-mix(in srgb,var(--pink) 45%,var(--line))}
+.qtext{font-size:15px;font-weight:600;line-height:1.65;margin-bottom:10px;letter-spacing:.2px;overflow-wrap:anywhere}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);
+  border-radius:11px;font-size:14px;line-height:1.55;cursor:pointer;background:var(--bg2);transition:.12s}
+.opt:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.opt .optlab{font-weight:800;color:var(--fg2);flex:0 0 auto;min-width:14px}
+.opt .optxt{flex:1;overflow-wrap:anywhere}
+.opt.picked{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--card))}
+.opt.picked .optlab{color:var(--acc)}
+.opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.correct .optlab{color:var(--ok)}
+.opt.wrong{border-color:#ef4444;background:color-mix(in srgb,#ef4444 12%,var(--card))}
+.opt.wrong .optlab{color:#ef4444}
+.verdict{margin-top:12px;padding:8px 11px;border-radius:10px;font-size:13.5px;font-weight:600}
+.verdict.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
+.verdict.no{color:#f87171;background:color-mix(in srgb,#ef4444 10%,transparent);
+  border:1px solid color-mix(in srgb,#ef4444 40%,var(--line))}
+.verdict.info{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line))}
+.explain{margin-top:9px;font-size:13.5px;color:var(--fg2);line-height:1.7}
+.explain b{color:var(--fg)}
+.qfoot{margin-top:10px;display:flex;gap:16px;justify-content:flex-end}
+.linkbtn{background:none;border:0;color:var(--acc);font-size:13px;cursor:pointer;padding:2px 0;font-family:inherit}
+.linkbtn:hover{text-decoration:underline}
+.mrow{margin-top:11px;display:flex;justify-content:flex-end}
+.btn.primary{background:var(--acc);color:#04211c;border:0;border-radius:10px;padding:8px 16px;
+  font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+html[data-theme="light"] .btn.primary{color:#fff}
+.emptybox{padding:40px 10px;text-align:center;color:var(--fg2);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="tbar">
+    <div style="flex:1">
+      <div class="title">编程基础题库</div>
+      <div class="sub">TypeScript · HTML / CSS · 共 180 题</div>
+    </div>
+    <button class="iconbtn" id="themeBtn" title="切换深浅色">◐</button>
+  </div>
+  <div class="searchwrap">
+    <input id="search" type="search" placeholder="搜索题目、选项…" autocomplete="off">
+    <span class="sicon">⌕</span>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <div class="statbar"><span id="count"></span>
+    <label class="onlyw"><input type="checkbox" id="onlyWrong"> 只看错题</label></div>
+  <div id="list"></div>
+  <div class="emptybox" id="empty" style="display:none">没有符合条件的题目</div>
+</main>
+<script id="bankData" type="application/json">[{"g": "基础类型", "t": "single", "q": "下列哪一个是 TypeScript 的原始基础类型？", "o": ["number", "Number", "Object", "Array"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "基础类型", "t": "single", "q": "声明变量 let flag: boolean;，下面赋值正确的是？", "o": ["flag = 1", "flag = \"true\"", "flag = false", "flag = null"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "基础类型", "t": "single", "q": "关于 null 和 undefined，说法正确的是？", "o": ["二者完全相同", "undefined 表示未定义，null 表示空对象引用", "null 是字符串", "undefined 只能赋值给 any"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "let x: undefined = undefined; 在默认配置下，该写法", "o": ["语法错误", "合法", "必须开启 strict", "只能在函数内写"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "any 类型的主要特点是？", "o": ["完全禁止赋值", "可以赋值给任意类型，也可接收任意类型", "只能存数字", "编译后自动删除"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "unknown 与 any 的区别是？", "o": ["unknown 更安全，使用前通常需要收窄类型", "unknown 就是 any 的别名", "any 不能赋值给别的类型", "unknown 可以直接调用任意方法"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "基础类型", "t": "single", "q": "表示 “没有返回值” 的函数，返回值类型应写为？", "o": ["null", "void", "never", "undefined 且必须写"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "never 类型适合表示？", "o": ["普通字符串", "永远不会正常结束的函数返回值", "可选属性", "数字数组"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "字符串数组的正确写法是？", "o": ["string[]", "[string]", "array\u003cstring\u003e 是唯一写法", "string{}"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "基础类型", "t": "single", "q": "元组 [string, number] 的含义是？", "o": ["任意长度数组", "固定长度、第 1 项字符串、第 2 项数字", "对象类型", "联合类型"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "type Status = \"a\" | \"b\"; 属于？", "o": ["枚举类型", "字符串字面量联合类型", "元组", "交叉类型"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "let id: number | string; 表示？", "o": ["id 必须同时是数字和字符串", "id 可以是数字或字符串", "id 是数组", "id 类型错误"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "symbol 类型通常用于？", "o": ["大整数", "创建唯一的标识值", "布尔判断", "替代字符串全部场景"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "基础类型", "t": "single", "q": "bigint 用于表示？", "o": ["超大整数", "小数", "对象", "函数"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "基础类型", "t": "single", "q": "定义可选属性 name，正确写法是？", "o": ["name: string", "? name: string", "name?: string", "name = string"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "基础类型", "t": "single", "q": "只读属性在接口中的关键字是？", "o": ["static", "const", "final", "readonly"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "基础类型", "t": "single", "q": "把变量断言为字符串，正确语法是？", "o": ["string(value) 一定是类型断言", "@string value", "value: string =", "\u003cstring\u003evalue（或 value as string）"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "基础类型", "t": "single", "q": "enum Color { Red, Green } 默认情况下，Red 的值是？", "o": ["\"Red\"", "1", "0", "undefined"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "基础类型", "t": "single", "q": "交叉类型 A \u0026 B 表示？", "o": ["同时满足 A 和 B 的结构", "A 或 B", "A 继承 B 的值", "取反"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "基础类型", "t": "single", "q": "在严格模式下，未明确赋值且没有默认值的变量默认会？", "o": ["自动为 any 不报错", "可能触发 “使用前未赋值” 检查", "自动为 0", "自动为 null"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "函数与对象", "t": "single", "q": "下列函数声明写法正确的是（ ）", "o": ["function add(a, b) -\u003e number {}", "function add(a: number, b: number): number {}", "function add(a: number, b: number) =\u003e number {}", "function add(number a, number b) {}"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "函数与对象", "t": "single", "q": "关于函数的可选参数，下列说法正确的是（ ）", "o": ["可选参数必须写在必选参数前面", "可选参数默认值是空字符串", "一个函数最多只能有一个可选参数", "可选参数使用 ? 标记，通常放在参数名后"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "函数与对象", "t": "single", "q": "函数参数设置默认值后，该参数（ ）", "o": ["调用时不传也可以，类型会自动包含默认值对应类型", "仍然必须显式传入", "会变成 never 类型", "不能再传入其他值"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "函数与对象", "t": "single", "q": "收集任意多个数字参数的剩余参数，正确写法是（ ）", "o": ["...nums: number", "nums: ...number[]", "...nums: number[]", "...nums: [number]"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "函数与对象", "t": "single", "q": "表示 “接收一个数字、返回字符串” 的函数类型是（ ）", "o": ["(x: number) -\u003e string", "(x: number) =\u003e string", "function(number): string", "x: number =\u003e string"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "函数与对象", "t": "single", "q": "关于箭头函数的 this，下列说法正确的是（ ）", "o": ["箭头函数没有自己的 this，继承外层作用域", "箭头函数的 this 永远指向 window", "可以用 call 自由修改箭头函数的 this", "箭头函数和普通函数的 this 规则完全相同"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "函数与对象", "t": "single", "q": "TypeScript 函数重载主要用于（ ）", "o": ["提高函数运行速度", "自动生成函数实现", "把多个函数合并成一个变量", "为同一函数声明多组参数与返回值类型"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "函数与对象", "t": "single", "q": "一个函数没有 return 语句，也不返回任何值，其返回值类型通常标注为（ ）", "o": ["never", "null", "void", "undefined 且必须显式写"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "函数与对象", "t": "single", "q": "const user = { name: 'Tom', age: 20 }; 推断出的类型是（ ）", "o": ["{ name: string; age: number }", "any", "object 且无具体属性", "{ name: number; age: string }"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "函数与对象", "t": "single", "q": "在 interface User 中定义可选的手机号属性，正确写法是（ ）", "o": ["phone: string", "phone = string", "phone?: string", "?phone: string"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "函数与对象", "t": "single", "q": "接口中用 readonly 修饰属性后，该属性（ ）", "o": ["可以在任意位置重复修改", "初始化后不能再重新赋值", "只能在函数内部修改", "会自动变成私有属性"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "函数与对象", "t": "single", "q": "定义 “键为字符串、值为数字” 的对象索引签名，正确的是（ ）", "o": ["[key: number]: string", "key: string: number", "[string]: number", "[key: string]: number"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "函数与对象", "t": "single", "q": "关于 type 和 interface 描述对象，下列说法正确的是（ ）", "o": ["二者完全不能用于对象", "interface 不能被类实现", "type 可以描述对象类型，也能做联合、交叉等", "type 不能写可选属性"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "函数与对象", "t": "single", "q": "对象中方法的简写类型写法正确的是（ ）", "o": ["sayHi(): void", "sayHi -\u003e void", "sayHi: void()", "void sayHi()"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "函数与对象", "t": "single", "q": "对对象解构并重命名，正确的是（ ）", "o": ["const { name = userName } = user", "const { name: userName } = user", "const { name -\u003e userName } = user", "const userName: name = user"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "函数与对象", "t": "single", "q": "访问可能为 null 的嵌套对象属性，最适合使用（ ）", "o": ["强制类型断言", "any", "可选链 ?.", "never"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "函数与对象", "t": "single", "q": "函数接收对象参数并解构，类型标注正确的是（ ）", "o": ["function print({ name }: { name: string }) {}", "function print({ name }: string) {}", "function print(name: object =) {}", "function print({ name }: any[]) {}"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "函数与对象", "t": "single", "q": "关于普通函数声明 function f() {}，下列说法正确的是（ ）", "o": ["不会被提升", "只能在文件末尾调用", "不能写类型", "存在函数声明提升，可在声明前调用"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "函数与对象", "t": "single", "q": "参数类型为 string | number，在函数内判断 typeof x === 'string' 后，该分支中 x 被收窄为（ ）", "o": ["number", "string", "any", "never"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "函数与对象", "t": "single", "q": "const obj2 = { ...obj1 }; 这种对象展开通常实现的是（ ）", "o": ["深拷贝所有层级", "删除对象属性", "浅拷贝对象一层", "把对象转成数组"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "类", "t": "single", "q": "声明一个类所使用的关键字是（ ）", "o": ["interface", "class", "struct", "enum"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "类", "t": "single", "q": "关于类构造函数的返回值类型，下列说法正确的是（ ）", "o": ["必须标注为 void", "必须标注为类名", "不需要标注，也不能标注返回类型", "必须标注为 any"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "类", "t": "single", "q": "类成员在书写时不加访问修饰符，其默认访问级别是（ ）", "o": ["public", "private", "protected", "readonly"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "类", "t": "single", "q": "用 private 修饰的成员可以被谁访问（ ）", "o": ["任何位置都可以", "子类内部可以", "类的实例在外部可以", "只有声明它的类内部可以"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "类", "t": "single", "q": "用 protected 修饰的成员（ ）", "o": ["只能在本类内部访问", "在任何位置都能访问", "在本类和子类内部都能访问，外部不行", "只能在子类外部访问"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "类", "t": "single", "q": "用 readonly 修饰的属性允许被赋值的位置是（ ）", "o": ["声明处和构造函数中", "类的任意方法中", "任何位置", "完全不能赋值"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "类", "t": "single", "q": "在子类的构造函数中调用父类的构造函数，正确写法是（ ）", "o": ["parent ()", "super ()", "this ()", "base ()"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "类", "t": "single", "q": "子类重写了父类的方法之后，如果仍想调用父类原来的实现，应使用（ ）", "o": ["this. 方法名 ()", "父类名. 方法名 ()", "super. 方法名 ()", "无法调用"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "类", "t": "single", "q": "抽象类（abstract class）能否直接被实例化（）", "o": ["可以，和普通类一样", "可以，但必须传入参数", "可以，只需 new 之后强制类型转换", "不能直接实例化，只能被继承或作为类型使用"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "类", "t": "single", "q": "抽象方法必须声明在（ ）", "o": ["任意类中", "接口中", "抽象类中", "普通函数中"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "类", "t": "single", "q": "一个类用 implements 实现接口时，必须（ ）", "o": ["只实现接口中的一个成员", "继承接口的所有默认值", "把接口改成抽象类", "实现接口中定义的所有成员，否则会编译报错"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "类", "t": "single", "q": "类实现接口时，接口中定义的属性或方法不能被实现为（ ）", "o": ["public 成员", "private 成员", "只读属性", "getter"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "类", "t": "single", "q": "构造函数参数写成 constructor (public name: string) 的作用是（ ）", "o": ["自动创建同名属性并完成赋值", "只声明参数，不创建属性", "创建私有属性 name", "编译报错"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "类", "t": "single", "q": "用 static 修饰的成员（ ）", "o": ["通过实例对象访问", "只能通过 this 访问", "只能通过 super 访问", "通过类名访问，不属于某个实例"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "类", "t": "single", "q": "定义 getter 所用的关键字是（ ）", "o": ["get", "setter", "property", "getValue"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "类", "t": "single", "q": "判断某个对象是否由某个类创建，应使用（ ）", "o": ["typeof", "instanceof", "in", "=="], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "类", "t": "single", "q": "关于 “类名可以用作类型”，正确的说法是（ ）", "o": ["类名只能当值使用", "必须配合 typeof 才能当类型", "只能用 any 替代", "类名既可以当值使用，也可以当类型使用"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "类", "t": "single", "q": "用 # 声明的私有字段（如 #count）与用 private 修饰符相比主要区别是（）", "o": ["两者完全等价", "# 字段只能在构造函数中使用", "# 是真正的运行时私有字段，外部无法访问", "private 才是运行时私有"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "类", "t": "single", "q": "TypeScript 中一个类可以继承几个父类（ ）", "o": ["一个", "两个", "多个", "不限"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "类", "t": "single", "q": "定义泛型类 class Box\u003cT\u003e，创建实例时，说法正确的是（ ）", "o": ["必须省略类型参数", "可以显式传入类型参数，也可省略而由 TypeScript 推断", "只能用 any 作为类型参数", "不能传类型参数"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "泛型", "t": "single", "q": "泛型最核心的作用是（ ）", "o": ["提升代码运行速度", "替代所有接口", "让类型可以参数化，在复用代码的同时保留类型检查", "把 TypeScript 编译成 JavaScript"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "泛型", "t": "single", "q": "下列泛型函数的定义语法正确的是（ ）", "o": ["function fn\u003cT\u003e(x: T): T { }", "function fn(x\u003cT\u003e): T { }", "function fn\u003cT\u003e(x): T { }", "function\u003cT\u003e fn (x: T): T { }"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "泛型", "t": "single", "q": "为泛型参数添加约束所使用的关键字是（ ）", "o": ["implements", "keyof", "as", "extends"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "泛型", "t": "single", "q": "调用泛型函数时，以下哪种情况可以省略类型实参（ ）", "o": ["任何时候都不能省略", "当类型参数能根据传入的实参自动推断出来时", "只有当返回值为 void 时", "只有类中的泛型方法能省略"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "泛型", "t": "single", "q": "写法 \u003cT extends string\u003e 的含义是（ ）", "o": ["T 只能是 any", "T 与 string 无关", "T 必须满足 string 这一类型约束", "T 必须是字面量 'string'"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "泛型", "t": "single", "q": "对于类型 T，keyof T 得到的是（ ）", "o": ["T 所有属性名组成的联合类型", "T 所有属性值组成的联合类型", "一个数组类型", "一个布尔类型"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "泛型", "t": "single", "q": "声明 \u003cK extends keyof T\u003e 通常用于（ ）", "o": ["限制 K 必须是数字", "在运行时判断 K 是否存在", "把 K 自动变成 any", "约束 K 必须是 T 的某个属性名"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "泛型", "t": "single", "q": "下列泛型接口的定义写法正确的是（ ）", "o": ["interface Box {value: T}", "interface Box\u003cT\u003e { value: T }", "interface\u003cT\u003e Box {value: T}", "interface Box (T) { value: T }"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "泛型", "t": "single", "q": "为泛型参数设置默认类型，正确写法是（ ）", "o": ["function fn\u003cT = string\u003e(x: T) { }", "function fn(x: T) { }", "function fn\u003cT ? string\u003e(x: T) { }", "function fn\u003cT =\u003e string\u003e(x: T) { }"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "泛型", "t": "single", "q": "已有泛型类 class Box\u003cT\u003e {}，创建元素为数字的实例，正确写法是（ ）", "o": ["Box\u003cnumber\u003e()", "new Box\u003cT\u003e()", "new Box\u003cnumber\u003e()", "new Box (number)"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "泛型", "t": "single", "q": "某个函数需要两个类型参数，正确写法是（ ）", "o": ["fn\u003cT; U\u003e()", "fn\u003cT, U\u003e()", "fn\u003cT \u0026 U\u003e()", "fn\u003cT | U\u003e()"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "泛型", "t": "single", "q": "关于泛型与 any 的区别，说法正确的是（ ）", "o": ["二者完全等价", "any 比泛型更安全", "泛型只在运行时才起作用", "泛型能保留类型之间的关联并参与检查，any 会放弃类型检查"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "泛型", "t": "single", "q": "Array\u003cT\u003e 与 T[] 的关系是（ ）", "o": ["完全不同，不能互换", "T [] 只能存对象", "二者表示同一种数组类型", "Array\u003cT\u003e 只能存一个元素"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "泛型", "t": "single", "q": "传入的类型实参不满足泛型约束时，结果是（ ）", "o": ["在编译阶段报类型错误", "只有运行时才报错", "被自动转换为 any", "约束被自动忽略"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "泛型", "t": "single", "q": "关于泛型参数名 T，下列说法正确的是（ ）", "o": ["T 是保留关键字，不能修改", "T 只能是类的类型", "T 会生成一个运行时变量", "T 只是约定俗成的名称，可替换为其他合法标识符"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "泛型", "t": "single", "q": "泛型函数返回值标注为 T[]，表示（ ）", "o": ["返回任意类型", "返回元素类型为 T 的数组", "返回一个 T 类型的对象", "返回字符串"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "泛型", "t": "single", "q": "下列属于泛型工具类型的是（ ）", "o": ["Partial\u003cT\u003e", "String", "Object", "Function"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "泛型", "t": "single", "q": "泛型约束中的 extends 与类实现接口的 implements，区别是（ ）", "o": ["二者完全等价", "extends 用于类实现接口", "implements 用于泛型约束", "extends 用于泛型约束和类继承，implements 用于类实现接口"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "泛型", "t": "single", "q": "在 .tsx 文件中书写泛型箭头函数时，为避免与 JSX 标签冲突，推荐写法是（ ）", "o": ["\u003cT\u003e(x: T) =\u003e x", "\u003cT,\u003e(x: T) =\u003e x", "(x: T) =\u003e T", "function\u003cT\u003e(x: T)"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "泛型", "t": "single", "q": "关于类实现泛型接口，说法正确的是（ ）", "o": ["实现时必须把类型参数写成 any", "泛型接口不能被类实现", "类可以用 implements Box\u003cstring\u003e 的形式指定具体类型参数", "泛型接口只能用于函数"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "装饰器", "t": "single", "q": "关于装饰器的本质，下列说法正确的是（ ）", "o": ["一种运行时才生效的语法糖，主要用来提升性能", "本质是一个函数（表达式），在类定义阶段对类或类成员进行增强", "一种新增的数据类型", "一种模块加载机制"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "装饰器", "t": "single", "q": "使用旧版（实验性）装饰器语法，需要在 tsconfig.json 中开启的编译选项是（）", "o": ["strict", "allowJs", "noImplicitAny", "experimentalDecorators"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "装饰器", "t": "single", "q": "类装饰器接收到的参数是（ ）", "o": ["类的构造函数", "类的原型对象", "类的实例对象", "类名这个字符串"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "装饰器", "t": "single", "q": "方法装饰器接收的三个参数依次是（ ）", "o": ["descriptor、propertyKey、target", "target、descriptor、propertyKey", "target、propertyKey、descriptor", "propertyKey、target、descriptor"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "装饰器", "t": "single", "q": "属性装饰器接收到的参数是（ ）", "o": ["只有属性名", "target（静态成员为构造函数，实例成员为原型）和属性名", "descriptor 和 target", "只有 descriptor"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "装饰器", "t": "single", "q": "类装饰器如果返回了一个值，这个返回值的含义是（ ）", "o": ["返回值会被忽略", "作为该类的新属性", "作为构造函数的默认参数", "返回一个新的构造函数，用来替换原来的类"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "装饰器", "t": "single", "q": "关于类装饰器的执行时机，正确的是（ ）", "o": ["在类定义（声明）时执行一次，不是每次 new 时执行", "每 new 一个实例时执行一次", "只在调用被装饰的方法时执行", "编译完成后就不会被执行"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "装饰器", "t": "single", "q": "同一个目标上叠加多个装饰器时，执行顺序是（ ）", "o": ["严格从上到下依次执行", "顺序随机，不可预期", "由近到远，即从下往上（由内向外）依次执行", "只执行最上面的一个"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "装饰器", "t": "single", "q": "用方法装饰器增强原方法，通常的正确做法是（ ）", "o": ["直接给原型重新赋值新函数即可，不需要处理 descriptor", "在构造函数中替换方法", "只能用类装饰器实现，方法装饰器做不到", "先保存 descriptor.value，再重写 descriptor.value，最后返回 descriptor"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "装饰器", "t": "single", "q": "方法装饰器中，descriptor 里保存原方法本身的属性是（ ）", "o": ["get", "value", "writable", "configurable"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "装饰器", "t": "single", "q": "在装饰器中调用原方法并保证 this 指向正确，常用写法是（ ）", "o": ["original (args)", "original.call (args, this)", "original.apply (this, args)", "this.original (args)"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "装饰器", "t": "single", "q": "参数装饰器接收的第三个参数表示（ ）", "o": ["该参数在参数列表中的索引", "该参数的默认值", "该参数的类型名称字符串", "该方法的参数总个数"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "装饰器", "t": "single", "q": "装饰一个访问器（get /set）时，descriptor 上应操作的是（ ）", "o": ["value", "writable", "enumerable", "get /set 属性"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "装饰器", "t": "single", "q": "关于新版（标准 / Stage 3）装饰器，说法正确的是（ ）", "o": ["写法与旧版完全一样", "第二个参数是 context 对象，签名与旧版不同", "新版不需要任何编译配置", "新版只能用于装饰类"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "装饰器", "t": "single", "q": "在类装饰器中给类的实例增加一个成员，正确写法是（ ）", "o": ["constructor.prototype.tag = 'x'", "constructor.tag = 'x'，实例上就能访问", "this.tag = 'x'", "constructor.constructor.tag = 'x'"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "装饰器", "t": "single", "q": "下列哪个目标不能直接使用 TypeScript 装饰器（ ）", "o": ["类", "类的方法", "普通函数声明", "类的属性"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "装饰器", "t": "single", "q": "关于 emitDecoratorMetadata 选项，说法正确的是（ ）", "o": ["开启后装饰器会自动执行", "它是使用装饰器语法的必需项", "开启后就不需要 experimentalDecorators 了", "它会让编译结果带上类型元数据，配合 reflect-metadata 可在运行时读取类型信息"], "l": ["A", "B", "C", "D"], "a": "D", "e": ""}, {"g": "装饰器", "t": "single", "q": "方法装饰器返回 undefined 时意味着（ ）", "o": ["沿用原来的 descriptor，等价于不做替换", "该方法被删除", "编译报错", "该方法返回值变为 void"], "l": ["A", "B", "C", "D"], "a": "A", "e": ""}, {"g": "装饰器", "t": "single", "q": "想让一个类的每个实例都拥有额外的初始化数据，比较标准的做法是（ ）", "o": ["在类装饰器里直接修改原类构造函数的源码", "类装饰器返回一个继承原类的新类，在构造函数或字段中初始化", "在属性装饰器里给实例赋值", "在方法装饰器里完成初始化"], "l": ["A", "B", "C", "D"], "a": "B", "e": ""}, {"g": "装饰器", "t": "single", "q": "关于装饰器与实例的关系，说法正确的是（ ）", "o": ["对已经创建好的实例会立即生效并重新装饰", "装饰器会为每个实例单独复制一份装饰逻辑", "装饰器在类定义阶段作用于类本身，已存在的实例不会被 “重新装饰”", "每 new 一个实例都会重新执行一次类装饰器"], "l": ["A", "B", "C", "D"], "a": "C", "e": ""}, {"g": "TS 判断", "t": "judge", "q": "TypeScript 是 JavaScript 的超集，最终可以编译为 JavaScript。", "a": "正确", "e": "TypeScript 在 JavaScript 基础上增加了静态类型、接口、泛型等特性，编译后会生成普通 JavaScript 代码。"}, {"g": "TS 判断", "t": "judge", "q": "TypeScript 代码只能在浏览器中运行，不能在 Node.js 中运行。", "a": "错误", "e": "TypeScript 可以编译为 JavaScript 后在 Node.js 中运行，也可以通过 ts-node 等工具直接执行。"}, {"g": "TS 判断", "t": "judge", "q": "string 类型的变量可以直接赋值为数字。", "a": "错误", "e": "string 与 number 是不同的基础类型，把数字赋值给字符串变量会产生类型错误。"}, {"g": "TS 判断", "t": "judge", "q": "any 类型可以关闭部分类型检查，但滥用会降低 TypeScript 的类型保护能力。", "a": "正确", "e": "any 允许任意赋值和调用，相当于绕过类型检查，因此应尽量少用。"}, {"g": "TS 判断", "t": "judge", "q": "unknown 比 any 更安全，因为使用前通常需要先进行类型判断。", "a": "正确", "e": "unknown 表示未知类型，不能直接访问属性或调用方法，需要通过 typeof、类型守卫等方式收窄类型。"}, {"g": "TS 判断", "t": "judge", "q": "void 表示函数没有返回值，而 never 表示函数永远不会正常返回。", "a": "正确", "e": "void 用于描述无返回值的函数；never 常用于抛出异常或无限循环的函数。"}, {"g": "TS 判断", "t": "judge", "q": "可选属性 name?: string 表示该属性可以不存在，也可以为 undefined。", "a": "正确", "e": "? 表示属性可选，对象中可以不写该属性。"}, {"g": "TS 判断", "t": "judge", "q": "接口中的方法必须在实现类中使用 public 关键字显式声明。", "a": "错误", "e": "类实现接口时，方法默认是 public，不需要必须显式写出 public。"}, {"g": "TS 判断", "t": "judge", "q": "泛型可以让函数在保持类型关系的同时，兼容多种类型。", "a": "正确", "e": "例如 identity\u003cT\u003e(value: T): T 可以保证参数类型和返回值类型一致。"}, {"g": "TS 判断", "t": "judge", "q": "泛型约束 T extends string 表示 T 必须是字符串或字符串的子类型。", "a": "正确", "e": "extends 在泛型中表示约束，即 T 必须满足指定类型的结构。"}, {"g": "TS 判断", "t": "judge", "q": "联合类型 string | number 的变量可以直接调用字符串的 toUpperCase() 方法。", "a": "错误", "e": "联合类型需要先缩小类型范围，例如通过 typeof 判断后，才能安全调用只属于字符串的方法。"}, {"g": "TS 判断", "t": "judge", "q": "类型断言 value as string 会在运行时把 value 转换成字符串。", "a": "错误", "e": "类型断言只影响编译期的类型检查，不会改变运行时的数据类型。"}, {"g": "TS 判断", "t": "judge", "q": "readonly 修饰的属性在对象初始化之后不能再重新赋值。", "a": "正确", "e": "readonly 只限制赋值操作，不会像 const 一样限制所有对象内部的修改，例如数组内容仍可能变化。"}, {"g": "TS 判断", "t": "judge", "q": "类的 private 成员只能在当前类内部访问。", "a": "正确", "e": "private 是访问修饰符，类外部不能直接访问，子类也不能直接访问。"}, {"g": "TS 判断", "t": "judge", "q": "子类可以覆盖父类的方法，并且方法名、参数和返回类型需要符合继承要求。", "a": "正确", "e": "方法重写需要保持兼容，否则 TypeScript 可能报类型不兼容错误。"}, {"g": "TS 判断", "t": "judge", "q": "抽象类可以直接通过 new 创建实例。", "a": "错误", "e": "抽象类不能直接实例化，只能由子类继承并实现其中的抽象成员。"}, {"g": "TS 判断", "t": "judge", "q": "enum 既可以定义数字枚举，也可以定义字符串枚举。", "a": "正确", "e": "例如 enum Color { Red, Green } 是数字枚举，enum Color { Red = \"RED\" } 是字符串枚举。"}, {"g": "TS 判断", "t": "judge", "q": "函数的剩余参数 ...args: number[] 必须放在参数列表的最后。", "a": "正确", "e": "剩余参数用于接收多个参数，它后面不能再出现普通参数。"}, {"g": "TS 判断", "t": "judge", "q": "在 TypeScript 中，函数重载只需要写多个函数声明，不需要编写函数实现。", "a": "错误", "e": "函数重载可以有多个声明，但必须有一个兼容所有重载签名的实现函数。"}, {"g": "TS 判断", "t": "judge", "q": "keyof T 表示获取类型 T 所有属性名组成的联合类型。", "a": "正确", "e": "例如 keyof { name: string; age: number } 的结果是 \"name\" | \"age\"。"}, {"g": "tsconfig 判断", "t": "judge", "q": "target 用于指定编译后 JavaScript 的目标版本。", "a": "正确", "e": "target 决定输出的 JavaScript 语法版本，如 ES5、ES2015、ESNext。"}, {"g": "tsconfig 判断", "t": "judge", "q": "module 用于设置编译后代码的模块规范。", "a": "正确", "e": "module 可设置为 CommonJS、ESNext、AMD、UMD 等模块格式。"}, {"g": "tsconfig 判断", "t": "judge", "q": "strict: true 只会开启 noImplicitAny，不会影响其他严格检查项。", "a": "错误", "e": "strict: true 会同时开启 noImplicitAny、strictNullChecks、strictFunctionTypes、strictBindCallApply 等多项检查。"}, {"g": "tsconfig 判断", "t": "judge", "q": "outDir 用于指定编译后文件的输出目录。", "a": "正确", "e": "编译器会把生成的 .js、.d.ts、.map 等文件输出到 outDir 指定的目录。"}, {"g": "tsconfig 判断", "t": "judge", "q": "include 用于排除不参与编译的文件或目录。", "a": "错误", "e": "include 用于指定需要包含在编译中的文件或目录；排除文件应使用 exclude。"}, {"g": "tsconfig 判断", "t": "judge", "q": "exclude 默认会排除 node_modules 目录。", "a": "正确", "e": "如果没有特别配置，exclude 默认包含 node_modules、bower_components、jspm_packages 和 outDir。"}, {"g": "tsconfig 判断", "t": "judge", "q": "noEmit: true 表示编译时不生成 JavaScript 文件。", "a": "正确", "e": "noEmit 只进行类型检查，不输出编译产物，常用于类型检查工具或开发阶段。"}, {"g": "tsconfig 判断", "t": "judge", "q": "sourceMap: true 可以生成用于调试的 source map 文件。", "a": "正确", "e": "开启后会生成 .js.map 文件，方便在浏览器或编辑器中调试原始 TypeScript 代码。"}, {"g": "tsconfig 判断", "t": "judge", "q": "rootDir 的作用是指定编译输出文件的根目录。", "a": "错误", "e": "rootDir 指定的是源码根目录，用于控制输出目录结构；输出目录由 outDir 指定。"}, {"g": "tsconfig 判断", "t": "judge", "q": "esModuleInterop 主要用于改善 ES Module 与 CommonJS 之间的导入兼容。", "a": "正确", "e": "开启后，使用 import 导入 CommonJS 模块时可以更方便地使用默认导入，并自动处理 __importDefault 等兼容逻辑。"}, {"g": "tsconfig 判断", "t": "judge", "q": "declaration: true 会生成 .d.ts 类型声明文件。", "a": "正确", "e": "开启后，编译器会为导出的代码生成类型声明文件，常用于发布第三方库。"}, {"g": "tsconfig 判断", "t": "judge", "q": "experimentalDecorators 用于支持装饰器语法，开启后即可使用所有新版装饰器特性。", "a": "错误", "e": "experimentalDecorators 支持的是实验性装饰器，不等同于已经稳定的 ECMAScript 装饰器；新版装饰器还可能需要 decorators 配置。"}, {"g": "tsconfig 判断", "t": "judge", "q": "lib 用于指定编译时可用的内置类型库，例如 DOM、ES2020。", "a": "正确", "e": "lib 决定代码可以使用哪些标准 API 和类型，如 Math、Promise、document 等。"}, {"g": "tsconfig 判断", "t": "judge", "q": "如果没有配置 include，TypeScript 会默认编译当前目录下所有符合条件的 .ts、.tsx 文件。", "a": "正确", "e": "未设置 include 时，默认会包含当前目录及其子目录中的 .ts、.tsx 和 .d.ts 文件。"}, {"g": "tsconfig 判断", "t": "judge", "q": "skipLibCheck 用于跳过第三方声明文件的类型检查，通常可以提高编译速度。", "a": "正确", "e": "它会跳过 .d.ts 文件内部的类型检查，但仍会检查项目代码以及项目代码与声明文件之间的类型关系。"}, {"g": "tsconfig 判断", "t": "judge", "q": "baseUrl 用于设置非相对模块导入的基础路径。", "a": "正确", "e": "例如 baseUrl 设为 \"src\" 后，import { a } from \"utils\" 会从 src/utils 中查找。"}, {"g": "tsconfig 判断", "t": "judge", "q": "paths 必须单独使用，不能与 baseUrl 配合配置路径别名。", "a": "错误", "e": "paths 通常与 baseUrl 配合使用，也可以在不设置 baseUrl 时通过相对路径配置。"}, {"g": "tsconfig 判断", "t": "judge", "q": "jsx 用于配置 JSX 语法的编译方式，例如 react、react-jsx。", "a": "正确", "e": "react 会生成 React.createElement 调用，react-jsx 使用新版 JSX 转换，无需手动导入 React。"}, {"g": "tsconfig 判断", "t": "judge", "q": "tsconfig.json 中的注释可以使用 // 单行注释。", "a": "正确", "e": "TypeScript 对 tsconfig.json 支持 JSONC，即允许使用 // 和 /* */ 注释。"}, {"g": "tsconfig 判断", "t": "judge", "q": "修改 tsconfig.json 后，需要重新执行编译命令，配置才会生效。", "a": "正确", "e": "命令行编译需要重新运行；如果使用 tsc --watch 或 IDE 的语言服务，通常会自动检测配置变化。"}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于 HTML 语义化标签的有（ ）", "o": ["\u003cheader\u003e", "\u003cnav\u003e", "\u003cdiv\u003e", "\u003carticle\u003e"], "l": ["A", "B", "C", "D"], "a": "ABD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于块级元素的有（ ）", "o": ["\u003cdiv\u003e", "\u003cp\u003e", "\u003cspan\u003e", "\u003ch1\u003e"], "l": ["A", "B", "C", "D"], "a": "ABD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于行内元素的有（ ）", "o": ["\u003ca\u003e", "\u003cstrong\u003e", "\u003cli\u003e", "\u003cimg\u003e"], "l": ["A", "B", "C", "D"], "a": "ABD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "关于 id 和 class，下列说法正确的有（ ）", "o": ["id 在同一页面中通常唯一", "class 可以重复使用", "id 选择器使用 . 表示", "class 选择器使用 # 表示"], "l": ["A", "B", "C", "D"], "a": "AB", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于 CSS 引入方式的有（ ）", "o": ["行内样式", "内部样式表", "外部样式表", "数据库样式"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于 CSS 基础选择器的有（ ）", "o": ["元素选择器", "类选择器", "ID 选择器", "伪类选择器"], "l": ["A", "B", "C", "D"], "a": "ABCD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于 CSS 盒模型组成部分的有（ ）", "o": ["content", "padding", "border", "margin"], "l": ["A", "B", "C", "D"], "a": "ABCD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "关于 box-sizing，下列说法正确的有（ ）", "o": ["content-box 中的 width 只包含内容区", "border-box 中的 width 包含内容、内边距和边框", "border-box 不包含内边距", "content-box 中的边框会额外增加元素尺寸"], "l": ["A", "B", "C", "D"], "a": "ABD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列可以使元素隐藏的方式有（ ）", "o": ["display: none", "visibility: hidden", "opacity: 0", "font-size: 0"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于表单控件的有（ ）", "o": ["\u003cinput\u003e", "\u003cselect\u003e", "\u003ctextarea\u003e", "\u003ctable\u003e"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "input 标签中可以使用的 type 值有（ ）", "o": ["password", "checkbox", "radio", "button"], "l": ["A", "B", "C", "D"], "a": "ABCD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "关于超链接，下列说法正确的有（ ）", "o": ["\u003ca\u003e 标签用于创建超链接", "href 用于指定链接地址", "target=\"_blank\" 表示在新窗口打开", "href 只能填写网页地址，不能填写邮箱"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于 position 取值的有（ ）", "o": ["static", "relative", "absolute", "flex"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "关于 relative 定位，下列说法正确的有（ ）", "o": ["元素相对于自身原来的位置偏移", "元素仍然占据原来的空间", "元素会脱离普通文档流", "可以配合 top、left 等属性使用"], "l": ["A", "B", "C", "D"], "a": "ABD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "关于 absolute 定位，下列说法正确的有（ ）", "o": ["元素会脱离普通文档流", "通常相对于最近的已定位祖先元素定位", "元素仍然占据原来的空间", "如果没有已定位祖先，会相对于初始包含块定位"], "l": ["A", "B", "C", "D"], "a": "ABD", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "可以实现水平居中的方法有（ ）", "o": ["给固定宽度的块级元素设置 margin: 0 auto", "父元素使用 Flex 并设置 justify-content: center", "给元素设置 text-align: center，使其内部行内内容居中", "给元素设置 float: left"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于 Flex 容器属性的有（ ）", "o": ["justify-content", "align-items", "flex-direction", "grid-template-columns"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于响应式布局常用技术的有（ ）", "o": ["媒体查询", "百分比宽度", "Flex 布局", "固定像素布局且不设置任何适配规则"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "下列属于 CSS 文本样式属性的有（ ）", "o": ["color", "font-size", "text-align", "background-color"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "HTML/CSS 多选", "t": "multi", "q": "关于图片标签，下列说法正确的有（ ）", "o": ["src 用于指定图片路径", "alt 用于提供替代文本", "width 和 height 可以设置图片尺寸", "图片加载失败时，alt 文本通常不会显示"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列属于 TypeScript 基础类型的有（ ）", "o": ["string", "number", "boolean", "function"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列关于 any 和 unknown 的说法，正确的有（ ）", "o": ["any 可以绕过类型检查", "unknown 不能直接调用方法或访问属性", "unknown 比 any 更安全", "any 和 unknown 完全相同"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列可以表示 “可能没有值” 的类型有（ ）", "o": ["null", "undefined", "never", "void"], "l": ["A", "B", "C", "D"], "a": "AB", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "关于联合类型，下列说法正确的有（ ）", "o": ["string | number 表示可以是字符串或数字", "联合类型需要收窄后才能使用部分方法", "可以使用 typeof 进行类型收窄", "联合类型只能包含两种类型"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列属于类型断言写法的有（ ）", "o": ["value as string", "\u003cstring\u003evalue", "value: string", "string(value)"], "l": ["A", "B", "C", "D"], "a": "AB", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "关于接口，下列说法正确的有（ ）", "o": ["接口可以描述对象结构", "接口可以包含可选属性", "接口可以包含只读属性", "接口可以直接创建实例"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列关于可选属性的写法，正确的有（ ）", "o": ["name?: string", "name: string | undefined", "name? : string", "?name: string"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "TypeScript 类的访问修饰符包括（ ）", "o": ["public", "private", "protected", "static"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "关于 readonly，下列说法正确的有（ ）", "o": ["可以修饰类属性", "通常在构造函数中初始化", "初始化后不能重新赋值", "可以用于限制数组中的元素不可修改"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列关于抽象类的说法，正确的有（ ）", "o": ["使用 abstract 修饰", "不能直接通过 new 创建实例", "可以包含抽象方法", "抽象方法必须有具体实现"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "关于泛型，下列说法正确的有（ ）", "o": ["泛型可以提高代码复用性", "泛型可以保留参数和返回值之间的类型关系", "泛型可以设置默认类型", "泛型只能用于函数，不能用于类和接口"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列属于泛型约束写法的有（ ）", "o": ["\u003cT extends string\u003e", "\u003cT extends number\u003e", "\u003cT extends { name: string }\u003e", "\u003cT = string extends number\u003e"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "关于函数重载，下列说法正确的有（ ）", "o": ["可以声明多个同名函数签名", "必须有兼容所有重载的实现函数", "重载签名可以包含函数体", "实现签名需要能够接收所有重载参数"], "l": ["A", "B", "C", "D"], "a": "ABD", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列关于剩余参数的说法，正确的有（ ）", "o": ["使用 ... 表示", "类型通常写成数组形式", "必须放在参数列表最后", "可以出现在普通参数之前"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "关于枚举，下列说法正确的有（ ）", "o": ["可以定义数字枚举", "可以定义字符串枚举", "枚举成员可以有固定值", "枚举只能在运行时使用，不能用于类型标注"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列属于 TypeScript 内置工具类型的有（ ）", "o": ["Partial\u003cT\u003e", "Required\u003cT\u003e", "Pick\u003cT, K\u003e", "map\u003cT\u003e"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "Partial\u003cT\u003e 的作用可以包括（ ）", "o": ["将 T 的所有属性变为可选", "常用于更新对象部分字段", "将 T 的属性全部设为必填", "用于删除 T 的所有属性"], "l": ["A", "B", "C", "D"], "a": "AB", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "关于 keyof，下列说法正确的有（ ）", "o": ["可以获取类型的属性名联合类型", "返回值通常是字符串字面量联合类型", "可以与 Pick 配合使用", "只能用于数组类型"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "下列关于 tsconfig.json 的说法，正确的有（ ）", "o": ["target 用于指定编译目标版本", "outDir 用于指定输出目录", "strict: true 会开启多项严格检查", "include 用于排除不需要编译的文件"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "TS 多选", "t": "multi", "q": "关于装饰器，下列说法正确的有（ ）", "o": ["可以用于类、方法、属性和参数", "可以为类或方法增加额外功能", "使用实验性装饰器时需要开启 experimentalDecorators", "装饰器只能修改数据，不能影响类的行为"], "l": ["A", "B", "C", "D"], "a": "ABC", "e": ""}, {"g": "编程题", "t": "scope", "q": "函数", "code": "// 函数：参数 / 返回值 / 可选参数 / 剩余参数 / 重载\nfunction add(a: number, b: number): number { return a + b; }\nfunction greet(name: string, msg = \"你好\"): string { return `${msg}，${name}`; }\nconst sum = (...nums: number[]): number =\u003e nums.reduce((a, b) =\u003e a + b, 0);\n\nfunction fn(x: string): string;\nfunction fn(x: number): number;\nfunction fn(x: any): any { return x; }"}, {"g": "编程题", "t": "scope", "q": "接口", "code": "interface User {\n  readonly id: number;\n  name: string;\n  age?: number;          // 可选属性\n  say(msg: string): void;\n}\nconst u: User = { id: 1, name: \"Tom\", say: (m) =\u003e console.log(m) };\n// u.id = 2;            // ✗ readonly 不能改\n\ninterface Shape { area(): number; }\nclass Circle implements Shape {\n  constructor(private r: number) {}\n  area(): number { return Math.PI * this.r * this.r; }\n}"}, {"g": "编程题", "t": "scope", "q": "类", "code": "class Animal {\n  protected name: string;\n  constructor(name: string) { this.name = name; }\n  speak(): void { console.log(this.name); }\n}\nclass Dog extends Animal {\n  private age: number;\n  constructor(name: string, age: number) { super(name); this.age = age; }\n  speak(): void { super.speak(); console.log(this.age); }\n  get info(): string { return `${this.name}:${this.age}`; }\n}\nconst d = new Dog(\"wangcai\", 3); d.speak();\n\nabstract class Shape { abstract area(): number; }   // 抽象类不能 new"}, {"g": "编程题", "t": "scope", "q": "泛型", "code": "function identity\u003cT\u003e(v: T): T { return v; }\n\nfunction getProp\u003cT, K extends keyof T\u003e(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\ninterface Box\u003cT\u003e { value: T; }\nclass Store\u003cT\u003e {\n  items: T[] = [];\n  add(item: T): void { this.items.push(item); }\n}\ntype PartialUser = Partial\u003cUser\u003e;    // 所有属性变可选"}, {"g": "编程题", "t": "scope", "q": "装饰器", "code": "// tsconfig.json 需开启:\n// \"experimentalDecorators\": true, \"emitDecoratorMetadata\": true\nfunction logClass(target: any) { console.log(\"类:\", target.name); }\n\nfunction logMethod(target: any, key: string, desc: PropertyDescriptor) {\n  const original = desc.value;\n  desc.value = function (...args: any[]) {\n    console.log(\"调用 \" + key);\n    return original.apply(this, args);\n  };\n  return desc;\n}\n\n@logClass\nclass Demo {\n  @logMethod\n  run(x: number): number { return x * 2; }\n}\nnew Demo().run(5);"}]</script>
+<script>
+(function(){
+  var QS = JSON.parse(document.getElementById('bankData').textContent);
+  var listEl = document.getElementById('list');
+  var emptyEl = document.getElementById('empty');
+  var cntEl = document.getElementById('count');
+  var search = document.getElementById('search');
+  var chipsEl = document.getElementById('chips');
+  var onlyWrongEl = document.getElementById('onlyWrong');
+  var KEY = 'frontend-bank-v1';
+  var TYPE_LABEL = {single:'单选', multi:'多选', judge:'判断', scope:'编程题'};
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { saved = {}; }
+  var state = QS.map(function(q, i){
+    var s = saved[i] || {};
+    return {answered: !!s.answered, correct: !!s.correct,
+            picked: (s.picked === undefined ? null : s.picked),
+            revealed: false, tmp: []};
+  });
+
+  function saveState(){
+    var o = {};
+    state.forEach(function(s, i){ if (s.answered) o[i] = {answered:true, correct:s.correct, picked:s.picked}; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){}
+  }
+  function esc(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  var groups = [];
+  QS.forEach(function(q){ if (groups.indexOf(q.g) < 0) groups.push(q.g); });
+  var TOTAL = 0;
+  QS.forEach(function(q){ if (q.t !== 'scope') TOTAL++; });
+  var curGroup = '';
+  var h = '<button class="chip active" data-g="">全部</button>';
+  groups.forEach(function(g){ h += '<button class="chip" data-g="' + esc(g) + '">' + esc(g) + '</button>'; });
+  chipsEl.innerHTML = h;
+
+  function makeCard(q, i){
+    var st = state[i], t = q.t;
+    var h = '<div class="kcard qcard" data-i="' + i + '">';
+    h += '<div class="qmeta"><span class="badge b-' + t + '">' + TYPE_LABEL[t] + '</span>'
+       + '<span class="gname">' + esc(q.g) + '</span></div>';
+    h += '<div class="qtext">' + esc(q.q) + '</div>';
+    if (t === 'scope') {
+      h += '<div class="codewrap"><button class="copy" type="button">复制</button><pre><code>'
+         + esc(q.code || '') + '</code></pre></div></div>';
+      return h;
+    }
+    var opts = t === 'judge' ? ['正确', '错误'] : (q.o || []);
+    var letters = t === 'judge' ? null : (q.l || ['A','B','C','D']);
+    var isMulti = t === 'multi';
+    var ans = q.a || '';
+    var ansList = isMulti ? ans.split('') : [ans];
+    h += '<div class="opts">';
+    opts.forEach(function(o, k){
+      var lab = t === 'judge' ? o : letters[k];
+      var cls = 'opt';
+      if (st.answered) {
+        if (isMulti) {
+          if (ansList.indexOf(lab) >= 0) cls += ' correct';
+          else if (st.picked && st.picked.indexOf(lab) >= 0) cls += ' wrong';
+        } else {
+          if (lab === ans) cls += ' correct';
+          else if (st.picked === lab && !st.correct) cls += ' wrong';
+        }
+      } else if (st.revealed) {
+        if (ansList.indexOf(lab) >= 0) cls += ' correct';
+      } else if (isMulti && st.tmp.indexOf(lab) >= 0) {
+        cls += ' picked';
+      }
+      h += '<div class="' + cls + '" data-lab="' + esc(lab) + '">'
+         + (t === 'judge' ? '' : '<span class="optlab">' + esc(lab) + '</span>')
+         + '<span class="optxt">' + esc(o) + '</span></div>';
+    });
+    h += '</div>';
+
+    if (isMulti && !st.answered) {
+      h += '<div class="mrow"><button class="btn primary" data-act="submit" data-i="' + i + '">提交本题</button></div>';
+    }
+    if (st.answered) {
+      var ansText = isMulti ? ansList.join('、') : ans;
+      h += '<div class="verdict ' + (st.correct ? 'ok' : 'no') + '">'
+         + (st.correct ? '✓ 回答正确' : '✗ 回答错误，正确答案：' + esc(ansText)) + '</div>';
+      if (q.e) h += '<div class="explain"><b>解析：</b>' + esc(q.e) + '</div>';
+      h += '<div class="qfoot"><button class="linkbtn" data-act="redo" data-i="' + i + '">重做</button></div>';
+    } else {
+      if (st.revealed) {
+        h += '<div class="verdict info">正确答案：' + esc(isMulti ? ansList.join('、') : ans) + '</div>';
+        if (q.e) h += '<div class="explain"><b>解析：</b>' + esc(q.e) + '</div>';
+      }
+      h += '<div class="qfoot"><button class="linkbtn" data-act="reveal" data-i="' + i + '">'
+         + (st.revealed ? '隐藏答案' : '显示答案') + '</button></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function render(){
+    var kw = (search.value || '').trim().toLowerCase();
+    var onlyWrong = onlyWrongEl.checked;
+    var out = [], shown = 0;
+    QS.forEach(function(q, i){
+      if (curGroup && q.g !== curGroup) return;
+      if (onlyWrong && !(state[i].answered && !state[i].correct)) return;
+      if (kw) {
+        var tx = (q.q + ' ' + (q.o ? q.o.join(' ') : '') + ' ' + (q.e || '')).toLowerCase();
+        if (tx.indexOf(kw) < 0) return;
+      }
+      out.push(makeCard(q, i)); shown++;
+    });
+    listEl.innerHTML = out.join('');
+    emptyEl.style.display = shown ? 'none' : '';
+    var answered = 0, correct = 0;
+    state.forEach(function(s){ if (s.answered) { answered++; if (s.correct) correct++; } });
+    cntEl.textContent = '已答 ' + answered + ' / ' + TOTAL + ' · 答对 ' + correct;
+  }
+
+  listEl.addEventListener('click', function(e){
+    var actBtn = e.target.closest('[data-act]');
+    if (actBtn) {
+      var idx = +actBtn.getAttribute('data-i');
+      var act = actBtn.getAttribute('data-act');
+      var q = QS[idx], st = state[idx];
+      if (act === 'submit') {
+        if (!st.tmp.length) return;
+        st.answered = true;
+        st.picked = st.tmp.slice();
+        st.correct = st.picked.slice().sort().join('') === (q.a || '').split('').sort().join('');
+        saveState(); render(); return;
+      }
+      if (act === 'reveal') { st.revealed = !st.revealed; render(); return; }
+      if (act === 'redo') {
+        state[idx] = {answered:false, correct:false, picked:null, revealed:false, tmp:[]};
+        saveState(); render(); return;
+      }
+    }
+    var opt = e.target.closest('.opt');
+    if (!opt) return;
+    var card = e.target.closest('.qcard'); if (!card) return;
+    var i = +card.getAttribute('data-i');
+    var qq = QS[i], ss = state[i];
+    if (ss.answered) return;
+    var lab = opt.getAttribute('data-lab');
+    if (qq.t === 'multi') {
+      var pos = ss.tmp.indexOf(lab);
+      if (pos >= 0) ss.tmp.splice(pos, 1); else ss.tmp.push(lab);
+      render(); return;
+    }
+    ss.answered = true;
+    ss.picked = lab;
+    ss.correct = (lab === qq.a);
+    saveState(); render();
+  });
+
+  search.addEventListener('input', render);
+  onlyWrongEl.addEventListener('change', render);
+  chipsEl.addEventListener('click', function(e){
+    var c = e.target.closest('.chip'); if (!c) return;
+    curGroup = c.getAttribute('data-g') || '';
+    Array.prototype.forEach.call(chipsEl.children, function(x){ x.classList.toggle('active', x === c); });
+    c.scrollIntoView({inline:'center', block:'nearest'});
+    render();
+  });
+
+  // theme toggle + copy button
+  var theme = localStorage.getItem('study-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  var tbtn = document.getElementById('themeBtn');
+  tbtn.onclick = function(){
+    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    if (next === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('study-theme', next);
+  };
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.copy'); if (!b) return;
+    var pre = b.parentElement.querySelector('pre');
+    var txt = pre ? pre.textContent : '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){ b.textContent='已复制'; setTimeout(function(){b.textContent='复制';},900); });
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

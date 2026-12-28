@@ -112,6 +112,12 @@ details.qa summary{font-size:14.5px;line-height:1.6}
 .chip.active{box-shadow:0 6px 16px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
 .iconbtn{transition:.15s}
 .iconbtn:hover{border-color:var(--acc);color:var(--acc)}
+.banklink{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;
+  background:color-mix(in srgb,var(--acc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));
+  border-radius:14px;padding:12px 14px;margin:0 0 14px;color:var(--fg)}
+.banklink b{display:block;font-size:14.5px;line-height:1.5}
+.banklink span{font-size:12.5px;color:var(--fg2)}
+.banklink em{font-style:normal;color:var(--acc);font-weight:700;font-size:13px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -130,7 +136,7 @@ details.qa summary{font-size:14.5px;line-height:1.6}
   <div class="chips" id="chips"><button class="chip active" data-sec="sec-html">HTML 基础</button><button class="chip" data-sec="sec-css">CSS 选择器与盒模型</button><button class="chip" data-sec="sec-layout">布局与响应式</button><button class="chip" data-sec="sec-jsbase">JavaScript 基础</button><button class="chip" data-sec="sec-jsdata">数组/字符串/ES6</button><button class="chip" data-sec="sec-dom">DOM 与事件</button><button class="chip" data-sec="sec-bom">BOM / 异步 / 存储</button><button class="chip" data-sec="sec-frame">jQuery 与 Vue 基础</button><button class="chip" data-sec="sec-qa">高频简答题（必背）</button><button class="chip" data-sec="sec-code">常考代码题（带答案）</button><button class="chip" data-sec="sec-mock">模拟选择/判断题</button></div>
 </header>
 <main>
-<section class="sec" id="sec-html"><div class="sechead"><h2>HTML 基础</h2><span class="cnt">6 张卡片</span></div><div class="kcard"><h3>文档基本结构</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>&lt;!DOCTYPE html&gt;
+<a class="banklink" href="frontend-bank.html"><div><b>编程基础题库</b><span>TypeScript 单选 / 判断 / 多选 + HTML·CSS 多选，共 180 题，做题即判对错</span></div><em>进入刷题 →</em></a><section class="sec" id="sec-html"><div class="sechead"><h2>HTML 基础</h2><span class="cnt">6 张卡片</span></div><div class="kcard"><h3>文档基本结构</h3><div class="codewrap"><button class="copy" type="button">复制</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="zh-CN"&gt;
 &lt;head&gt;
     &lt;meta charset="UTF-8"&gt;
