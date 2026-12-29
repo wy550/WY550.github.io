@@ -144,6 +144,22 @@ html[data-theme="light"] .cmd{background:#f0f7f6;border-color:#c9e2dd;color:#0b5
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (min-width:640px){ body{font-size:16.5px} .qtext{font-size:16px} }
+
+.modes{flex-wrap:wrap}
+.ansrow{display:flex;gap:8px;margin-top:10px}
+.ansin{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg2);color:var(--fg);
+  border-radius:10px;padding:9px 11px;font-size:14px;font-family:Consolas,Menlo,monospace}
+.ansin:focus{outline:none;border-color:var(--acc)}
+.ansbtn{border:1px solid var(--acc);background:var(--acc);color:#04211c;border-radius:10px;
+  padding:9px 15px;font-size:13.5px;font-weight:700;cursor:pointer}
+.ansres{margin-top:9px;padding:8px 11px;border-radius:9px;font-size:13.5px;line-height:1.65}
+.ansres.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line))}
+.ansres.no{color:#f87171;background:color-mix(in srgb,#ef4444 10%,transparent);
+  border:1px solid color-mix(in srgb,#ef4444 45%,var(--line))}
+.ansres code{font-family:Consolas,Menlo,monospace;font-size:.95em}
+.anskeys{margin-top:7px;font-size:12.5px;color:var(--fg2);line-height:1.8}
+.anskeys code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--acc)}
 </style>
 </head>
 <body>
@@ -164,6 +180,7 @@ html[data-theme="light"] .cmd{background:#f0f7f6;border-color:#c9e2dd;color:#0b5
   <div class="modes">
     <button class="mode active" id="modeShow">看答案</button>
     <button class="mode" id="modeQuiz">自测（先想再看）</button>
+    <button class="mode" id="modeAnswer">作答练习</button>
   </div>
 </header>
 <main id="list"></main>
@@ -182,6 +199,9 @@ let mastered = {};
 try { mastered = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { mastered = {}; }
 let ui = {};
 try { ui = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch(e) { ui = {}; }
+const AKEY = 'linux-unit-answers-v1';
+let answersByItem = {};
+try { answersByItem = JSON.parse(localStorage.getItem(AKEY) || '{}'); } catch(e) { answersByItem = {}; }
 
 const state = {
   unit: ui.unit || 'u1',
@@ -190,6 +210,9 @@ const state = {
 };
 const $ = s => document.querySelector(s);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const escHtml = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const normCmd = s => String(s == null ? '' : s).trim().replace(/\s+/g, ' ');
+function saveAnswers(){ try { localStorage.setItem(AKEY, JSON.stringify(answersByItem)); } catch(e){} }
 
 if (state.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
 
@@ -331,6 +354,47 @@ function render(){
       btn.onclick = (e) => { e.stopPropagation(); ans.classList.toggle('hidden'); btn.textContent = ans.classList.contains('hidden') ? '显示答案' : '收起答案'; };
       card.appendChild(btn);
     }
+    if (state.mode === 'answer') {
+      ans.classList.add('hidden');
+      const res = answersByItem[it.id];
+      if (res) {
+        const r = el('div', 'ansres ' + (res.ok ? 'ok' : 'no'));
+        r.innerHTML = res.ok
+          ? '✓ 正确：<code>' + escHtml(res.v) + '</code>'
+          : '✗ 不正确。正确答案：<code>' + it.c.map(escHtml).join('</code> 或 <code>') + '</code>';
+        card.appendChild(r);
+        if (it.k && it.k.length) {
+          const kk = el('div', 'anskeys');
+          kk.innerHTML = '交互/按键输入：' + it.k.map(x => '<code>' + escHtml(x.v) + '</code>').join(' → ');
+          card.appendChild(kk);
+        }
+        const redo = el('button', 'showbtn', '重做');
+        redo.onclick = (e) => {
+          e.stopPropagation();
+          delete answersByItem[it.id]; saveAnswers(); render();
+        };
+        card.appendChild(redo);
+      } else {
+        const row = el('div', 'ansrow');
+        const inp = el('input', 'ansin');
+        inp.placeholder = (it.k && it.k.length) ? '输入命令（交互题写启动命令即可）' : '输入命令后回车';
+        inp.autocomplete = 'off'; inp.spellcheck = false;
+        const submit = () => {
+          const raw = (inp.value || '').trim();
+          if (!raw) { toast('先输入命令'); return; }
+          const ok = (it.c || []).some(c => normCmd(c) === normCmd(raw));
+          answersByItem[it.id] = { ok: ok, v: raw };
+          saveAnswers();
+          render();
+          if (ok) toast('✓ 回答正确');
+        };
+        const sb = el('button', 'ansbtn', '提交');
+        sb.onclick = (e) => { e.stopPropagation(); submit(); };
+        inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } };
+        row.appendChild(inp); row.appendChild(sb);
+        card.appendChild(row);
+      }
+    }
     list.appendChild(card);
   });
 
@@ -346,10 +410,12 @@ function render(){
 function updateModeButtons(){
   $('#modeShow').classList.toggle('active', state.mode === 'show');
   $('#modeQuiz').classList.toggle('active', state.mode === 'quiz');
+  $('#modeAnswer').classList.toggle('active', state.mode === 'answer');
 }
 
 $('#modeShow').onclick = () => { state.mode = 'show'; saveUI(); render(); };
 $('#modeQuiz').onclick = () => { state.mode = 'quiz'; saveUI(); render(); };
+$('#modeAnswer').onclick = () => { state.mode = 'answer'; saveUI(); render(); };
 $('#search').addEventListener('input', () => { render(); });
 $('#themeBtn').onclick = () => {
   state.theme = state.theme === 'light' ? 'dark' : 'light';
